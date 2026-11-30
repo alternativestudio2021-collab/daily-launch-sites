@@ -110,7 +110,7 @@ footer{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);font-si
 <header class="bill">
   <div class="tag">2026.12.01 ご利用分から ― 料金改定</div>
   <h1>12月1日の値上げ<br>家族の回線 差額帳</h1>
-  <p class="lead">ドコモは12月1日の利用分から、受付を終えた旧プランを中心に月110〜550円の値上げをします。ahamoは大盛りオプションが11月30日で終わり、40GB・60GB・120GBの段階制になります。手続きをしなくても、既存の契約に自動で適用されます。家族の回線を並べて、月と1年でいくら変わるかを出します。</p>
+  <p class="lead" id="heroLead">ドコモは12月1日の利用分から、受付を終えた旧プランを中心に月110〜550円の値上げをします。ahamoは大盛りオプションが11月30日で終わり、40GB・60GB・120GBの段階制になります。手続きをしなくても、既存の契約に自動で適用されます。家族の回線を並べて、月と1年でいくら変わるかを出します。</p>
   <div class="rows">
     <div><span>eximo・5Gギガホ系</span><b>+550円/月</b></div>
     <div><span>irumo 3・6・9GB・5Gギガライト系</span><b>+330円/月</b></div>
@@ -340,7 +340,7 @@ render();ahamo();
 (function(){try{var el=document.getElementById('leftDays');if(!el)return;var now=new Date();var end=new Date(2026,10,30,23,59,59);var start=new Date(2026,11,1);
 var d=Math.ceil((end-now)/86400000);
 if(now<start){el.textContent='11月30日まで、あと'+d+'日です。ahamo 大盛りオプションの終了とドコモ mini の新規受付終了は、どちらもこの日と報じられています。今のうちに家族のプラン名と使用量を見ておいてください。';}
-else{el.innerHTML='12月1日の改定は始まっています。上の項目は11月中の確認用です。いま確かめるのは<a href="#bill12">12月分の最初の請求</a>です。';}
+else{var hl=document.getElementById('heroLead');if(hl){hl.textContent='ドコモは12月1日の利用分から、受付を終えた旧プランを中心に月110〜550円の値上げをしました。ahamoは大盛りオプションが11月30日で終わり、40GB・60GB・120GBの段階制になっています。手続きをしなくても、既存の契約に自動で適用されています。家族の回線を並べて、月と1年でいくら変わるかを出します。';}el.innerHTML='12月1日の改定は始まっています。上の項目は11月中の確認用です。いま確かめるのは<a href="#bill12">12月分の最初の請求</a>です。';}
 }catch(e){}})();
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "59431ea6e48b47b49215d824ddbbe573"}'></script><!-- End Cloudflare Web Analytics -->
