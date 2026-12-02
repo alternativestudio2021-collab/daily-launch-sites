@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PHP 8.2 は12月31日まで 年内の引っ越し段取り帳|WordPressの版から上げ先・当日の手順・戻し方</title>
+<meta name="description" content="PHP 8.2のセキュリティサポートは2026年12月31日で終わります。WordPressの版といまのPHPを選ぶと、上げ先(8.3/8.4/8.5)と先にWordPressを上げる必要があるか、残り日数を出します。プラグインの棚卸し、切り替え当日の10の手順、戻し方メモ、制作会社への依頼文も1ページで。">
+<link rel="canonical" href="https://alternativestudio2021-collab.github.io/daily-launch-sites/day046-php82-hikkoshi/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="PHP 8.2 は12月31日まで 年内の引っ越し段取り帳">
+<meta property="og:description" content="WordPressの版といまのPHPから、上げ先と順番、残り日数、当日の手順と戻し方をまとめます。小さなお店・個人のサイト向け。">
+<meta property="og:url" content="https://alternativestudio2021-collab.github.io/daily-launch-sites/day046-php82-hikkoshi/">
+<meta property="og:site_name" content="毎日ひとつの小さな道具箱">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"PHP 8.2はいつまで使えますか?","acceptedAnswer":{"@type":"Answer","text":"PHP 8.2のセキュリティサポートは2026年12月31日で終わります。2027年以降に見つかった脆弱性には公式の修正版が出ません。サイトが急に止まるわけではありませんが、年内に8.3以上へ切り替える計画を立ててください。"}},
+{"@type":"Question","name":"8.3と8.4、どちらに上げればよいですか?","acceptedAnswer":{"@type":"Answer","text":"PHP 8.3のセキュリティサポートは2027年12月31日まで、8.4は2028年12月31日まで、8.5は2029年12月31日までです。WordPressは6.4以上で8.3、6.8以上で8.4、6.9以上で8.5を正式に対応としています。8.2からの差が小さいのは8.3ですが、来年もう一度上げる手間を考えると、WordPressが6.8以上なら8.4も選べます。"}},
+{"@type":"Question","name":"レンタルサーバーが自動で上げてくれますか?","acceptedAnswer":{"@type":"Answer","text":"同じ系列の小さな更新(8.2.xの番号)はサーバー会社が行うことが多い一方、8.2から8.3のような系列をまたぐ切り替えは、利用者が管理画面で行う形が一般的です。エックスサーバーのマニュアルにも、稼働中のサイトのPHPバージョンは自動では変わらないとあります。"}},
+{"@type":"Question","name":"切り替えて表示が崩れたら、どうやって戻しますか?","acceptedAnswer":{"@type":"Answer","text":"多くのレンタルサーバーでは、切り替えたのと同じ画面で元の版を選び直せば戻ります。戻す前に、どの画面でどの版から変えたかを控えておくと迷いません。このページの『戻し方メモ』に書いて印刷しておけます。"}},
+{"@type":"Question","name":"WordPressを使っていないサイトも関係ありますか?","acceptedAnswer":{"@type":"Answer","text":"関係があります。PHPで動くもの(EC-CUBE、Laravel、自作のフォームなど)はすべて、PHPのサポート期限の影響を受けます。WordPressの対応表の代わりに、それぞれの対応バージョンを作者や制作会社に確かめてください。"}}
+]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=JetBrains+Mono:wght@500;800&display=swap">
+<style>
+/* 期限シールの帳面。版ごとの「使用期限」を横棒で並べ、判定は荷札のタグで出す */
+:root{
+  --bg:#eef1ee; --paper:#fbfcfa; --ink:#14201d; --sub:#5a6763; --rule:#c9d2ce; --hair:#dfe5e2;
+  --teal:#0f5c57; --teal-soft:#d8ebe8; --tag:#e46a1c; --tag-soft:#fde5d3; --ok:#23784a; --ok-soft:#dbf0e2;
+  --ng:#b52a1c; --ng-soft:#f8ddd8; --warn:#9a6a00; --warn-soft:#f8ecc9; --link:#0e5aa7;
+  --f:"BIZ UDPGothic","Hiragino Sans","Noto Sans JP",sans-serif; --m:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1514; --paper:#161e1c; --ink:#e7efec; --sub:#9fb0ab; --rule:#33413d; --hair:#26302d;
+  --teal:#6fc7bd; --teal-soft:#183331; --tag:#ff9a5a; --tag-soft:#3b2414; --ok:#7fd8a2; --ok-soft:#163323;
+  --ng:#ff8a7d; --ng-soft:#3d1a16; --warn:#f0c55b; --warn-soft:#352b10; --link:#8fc3ff; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1514; --paper:#161e1c; --ink:#e7efec; --sub:#9fb0ab; --rule:#33413d; --hair:#26302d;
+  --teal:#6fc7bd; --teal-soft:#183331; --tag:#ff9a5a; --tag-soft:#3b2414; --ok:#7fd8a2; --ok-soft:#163323;
+  --ng:#ff8a7d; --ng-soft:#3d1a16; --warn:#f0c55b; --warn-soft:#352b10; --link:#8fc3ff; color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f);line-height:1.85;font-size:16px}
+a{color:var(--link)}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px 56px}
+.toplink{font-size:13px;margin:0;padding:14px 0 0}.toplink a{color:var(--sub)}
+header.hero{margin:14px 0 22px;background:var(--teal);color:#fff;border-radius:14px;padding:22px 20px 20px;position:relative;overflow:hidden}
+:root[data-theme="dark"] header.hero{color:#0c1614}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) header.hero{color:#0c1614}}
+.hero .kick{font-size:13px;letter-spacing:.1em;margin:0;opacity:.85}
+.hero h1{font-size:clamp(25px,6vw,38px);line-height:1.35;margin:6px 0 12px;font-weight:700}
+.hero h1 .v{font-family:var(--m);font-weight:800}
+.hero p{margin:0;max-width:40em}
+.seal{position:absolute;right:-6px;top:14px;transform:rotate(8deg);background:var(--tag);color:#fff;font-family:var(--m);font-weight:800;padding:8px 18px 8px 14px;border-radius:6px 0 0 6px;font-size:14px;line-height:1.3;text-align:center;box-shadow:0 2px 0 rgba(0,0,0,.15)}
+.seal b{display:block;font-size:22px}
+@media (max-width:560px){.seal{position:static;display:inline-block;transform:rotate(-2deg);margin:0 0 10px;border-radius:6px}}
+.count{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.count div{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:10px;padding:6px 12px;font-size:13px}
+.count b{font-family:var(--m);font-size:22px;margin-right:4px}
+section.card{background:var(--paper);border:1px solid var(--rule);border-radius:12px;padding:18px 18px 16px;margin:0 0 18px}
+h2{font-size:20px;margin:0 0 10px;display:flex;align-items:baseline;gap:10px;line-height:1.45}
+h2 .n{font-family:var(--m);font-weight:800;color:var(--tag);font-size:15px;border:2px solid var(--tag);border-radius:999px;padding:0 8px;flex:none}
+.lead{color:var(--sub);font-size:14px;margin:0 0 12px}
+/* timeline */
+.tl{position:relative;margin:10px 0 4px;font-size:13px}
+.tl .row{display:grid;grid-template-columns:40px 1fr 78px;align-items:center;gap:8px;margin:6px 0}
+.tl .ver{font-family:var(--m);font-weight:800;text-align:right}
+.tl .track{position:relative;height:22px;background:var(--hair);border-radius:4px}
+.tl .bar{position:absolute;top:0;bottom:0;border-radius:4px;display:flex;align-items:center;padding:0 6px;font-family:var(--m);font-size:11px;color:#fff;white-space:nowrap;overflow:hidden}
+.tl .bar.act{background:var(--teal)}.tl .bar.sec{background:color-mix(in srgb,var(--teal) 55%,var(--hair))}
+.tl .bar.end{background:var(--ng)}
+.tl .axis{display:grid;grid-template-columns:40px 1fr 78px;gap:8px;color:var(--sub);font-family:var(--m);font-size:11px}
+.tl .ticks{position:relative;height:16px}
+.tl .ticks span{position:absolute;transform:translateX(-50%)}
+.tl .now{position:absolute;top:-4px;bottom:18px;width:2px;background:var(--tag);pointer-events:none}
+.tl .end{font-family:var(--m);font-size:11px;color:var(--sub);white-space:nowrap}
+.tl .end.x{color:var(--ng)}
+.tl .now::after{content:"今日";white-space:nowrap;position:absolute;top:-16px;left:-12px;font-size:11px;color:var(--tag);font-weight:700}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--sub);margin-top:6px}
+.legend i{display:inline-block;width:12px;height:10px;border-radius:2px;margin-right:4px;vertical-align:middle}
+/* form */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:600px){.grid{grid-template-columns:1fr}}
+label.f{display:block;font-weight:700;font-size:14px}
+label.f small{display:block;font-weight:400;color:var(--sub)}
+select,input[type=text],input[type=date],textarea{width:100%;font:inherit;font-size:16px;padding:9px 10px;border:1px solid var(--rule);border-radius:8px;background:var(--paper);color:var(--ink);margin-top:4px}
+textarea{min-height:120px;resize:vertical}
+button{font:inherit;font-weight:700;border-radius:8px;padding:10px 16px;border:2px solid var(--teal);background:var(--teal);color:#fff;cursor:pointer}
+:root[data-theme="dark"] button{color:#0c1614}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) button{color:#0c1614}}
+button.ghost{background:transparent;color:var(--teal)}
+.out{margin-top:14px}
+.tagbox{border:2px solid var(--rule);border-radius:10px;padding:14px;margin:10px 0;position:relative}
+.tagbox .t{display:inline-block;font-weight:700;font-size:13px;padding:2px 10px;border-radius:999px;margin-bottom:6px}
+.tagbox.ng{border-color:var(--ng);background:var(--ng-soft)}.tagbox.ng .t{background:var(--ng);color:#fff}
+.tagbox.warn{border-color:var(--warn);background:var(--warn-soft)}.tagbox.warn .t{background:var(--warn);color:#fff}
+.tagbox.ok{border-color:var(--ok);background:var(--ok-soft)}.tagbox.ok .t{background:var(--ok);color:#fff}
+.tagbox h3{margin:0 0 4px;font-size:18px}
+.tagbox p{margin:4px 0}
+.mono{font-family:var(--m);font-weight:800}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{border-bottom:1px solid var(--hair);padding:7px 6px;text-align:left;vertical-align:top}
+th{color:var(--sub);font-weight:700;font-size:13px}
+.tbl{overflow-x:auto}
+.plg td select{margin:0;padding:5px 6px;font-size:14px}
+.prio{font-weight:700;font-size:12px;border-radius:999px;padding:1px 8px;white-space:nowrap}
+.p1{background:var(--ng-soft);color:var(--ng)}.p2{background:var(--warn-soft);color:var(--warn)}.p3{background:var(--ok-soft);color:var(--ok)}
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:30px 1fr;gap:8px;padding:9px 0;border-bottom:1px dashed var(--hair)}
+ol.steps li::before{content:counter(s);font-family:var(--m);font-weight:800;color:var(--teal);font-size:18px;text-align:right}
+ol.steps label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+ol.steps input{margin-top:6px;width:18px;height:18px;flex:none}
+ol.steps .w{display:block;color:var(--sub);font-size:14px}
+.done{color:var(--sub);text-decoration:line-through}
+.progress{font-size:14px;color:var(--sub);margin:8px 0 0}
+.memo{white-space:pre-wrap;font-family:var(--m);font-weight:500;font-size:13px;background:var(--bg);border:1px solid var(--rule);border-radius:8px;padding:12px;margin:10px 0}
+.srv{display:grid;gap:10px}
+.srv div{border-left:4px solid var(--teal);padding:4px 0 4px 12px}
+.srv b{display:block}
+.note{font-size:13px;color:var(--sub)}
+details{border-top:1px solid var(--hair);padding:8px 0}
+summary{cursor:pointer;font-weight:700}
+.others{display:grid;gap:8px;padding:0;margin:0;list-style:none}
+.others a{display:block;border:1px solid var(--rule);border-radius:10px;padding:10px 12px;text-decoration:none;color:var(--ink)}
+.others a span{display:block;color:var(--sub);font-size:13px}
+.src{font-size:13px;padding-left:1.4em}
+.src li{margin:3px 0;word-break:break-all}
+footer{color:var(--sub);font-size:13px;margin-top:24px}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.btns a{display:inline-block;padding:8px 14px;border-radius:8px;border:2px solid var(--teal);color:var(--teal);text-decoration:none;font-weight:700}
+@media print{.noprint,header.hero .count,.toplink{display:none!important}body{background:#fff}section.card{border:none;padding:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<p class="toplink noprint"><a href="../">毎日ひとつの小さな道具箱</a> / Day 046</p>
+
+<header class="hero">
+  <div class="seal">PHP 8.2<b>12/31</b>サポート終了</div>
+  <p class="kick">小さなお店・個人のサイトの持ち主向け</p>
+  <h1><span class="v">PHP 8.2</span> は12月31日まで<br>年内の引っ越し段取り帳</h1>
+  <p>PHP 8.2 のセキュリティサポートは 2026年12月31日で終わり、それ以降に見つかった穴には公式の修正が出ません。8.2 から 8.3 への切り替えは、多くのレンタルサーバーで<strong>自分で管理画面から行う</strong>作業です。WordPressの版といまのPHPから、上げ先と順番を決めて、年末の休みに入る前に済ませます。</p>
+  <div class="count" id="count"></div>
+</header>
+
+<section class="card">
+  <h2><span class="n">01</span>版ごとの使用期限</h2>
+  <p class="lead">PHPは各版とも、公開から2年が通常のサポート、その後の約2年がセキュリティ修正だけの期間です。棒が切れたところで修正が止まります。</p>
+  <div class="tl" id="tl"></div>
+  <div class="legend"><span><i style="background:var(--teal)"></i>通常のサポート</span><span><i style="background:color-mix(in srgb,var(--teal) 55%,var(--hair))"></i>セキュリティ修正だけ</span><span><i style="background:var(--ng)"></i>終了済み</span></div>
+  <p class="note">日付はPHP公式のサポート表に沿った各種まとめ(endoflife.date など)による。8.1 は 2025年12月31日に終了済み、8.1 以前には10月のPHP2Shellの修正も出ていません。[出典 1・2]</p>
+</section>
+
+<section class="card">
+  <h2><span class="n">02</span>あなたの組み合わせで、どこへ上げるか</h2>
+  <p class="lead">いまの版は、WordPressの管理画面「ツール」→「サイトヘルス」→「情報」タブの「サーバー」欄、またはレンタルサーバーの管理画面で見られます。[出典 10]</p>
+  <div class="grid">
+    <label class="f">いまのPHP
+      <select id="php">
+        <option value="7.4">7.4 以前</option><option value="8.0">8.0</option><option value="8.1">8.1</option>
+        <option value="8.2" selected>8.2</option><option value="8.3">8.3</option><option value="8.4">8.4</option><option value="8.5">8.5</option>
+      </select></label>
+    <label class="f">WordPressの版<small>WordPress以外で動いているなら「使っていない」</small>
+      <select id="wp">
+        <option value="old">6.3 以前</option><option value="6.4">6.4〜6.7</option><option value="6.8">6.8</option>
+        <option value="6.9" selected>6.9</option><option value="7.0">7.0</option><option value="7.1">7.1</option><option value="none">使っていない(EC-CUBE・自作など)</option>
+      </select></label>
+    <label class="f">サイトをいじる人
+      <select id="who"><option value="self">自分</option><option value="vendor">制作会社・知人に任せている</option></select></label>
+    <label class="f">切り替えたい日<small>空欄なら、今日から数えた目安を出します</small>
+      <input type="date" id="day"></label>
+  </div>
+  <p class="noprint" style="margin-top:12px"><button type="button" id="judge">上げ先を出す</button></p>
+  <div class="out" id="out" aria-live="polite"></div>
+</section>
+
+<section class="card">
+  <h2><span class="n">03</span>プラグイン・テーマの棚卸し</h2>
+  <p class="lead">切り替えで崩れる原因の多くは、古いプラグインとテーマです。管理画面の「プラグイン」一覧から名前を1行ずつ貼り、それぞれの状態を選ぶと、先に見るべき順に並べます。入力はこの端末の中だけに保存されます。</p>
+  <label class="f">プラグイン・テーマの名前(1行に1つ)
+    <textarea id="plist" placeholder="Contact Form 7&#10;WooCommerce&#10;古いギャラリープラグイン&#10;(テーマ)Cocoon"></textarea></label>
+  <p class="noprint" style="margin-top:10px"><button type="button" class="ghost" id="mk">表にする</button></p>
+  <div class="tbl"><table class="plg" id="ptab" hidden><thead><tr><th>名前</th><th>状態</th><th>見る順</th></tr></thead><tbody></tbody></table></div>
+  <p class="note">「最終更新」と「PHPバージョン(必要な版)」は、WordPress.org のプラグインのページの右欄に出ています。有料プラグインや制作会社が作ったテーマは、配布元に「PHP 8.3(または8.4)で動くか」を聞くのがいちばん確実です。</p>
+</section>
+
+<section class="card">
+  <h2><span class="n">04</span>切り替え当日の10の手順</h2>
+  <p class="lead">チェックはこの端末に残ります。1つのサーバーに複数のサイトがあるなら、1サイトずつ進めます。</p>
+  <ol class="steps" id="steps"></ol>
+  <p class="progress" id="prog"></p>
+</section>
+
+<section class="card">
+  <h2><span class="n">05</span>戻し方メモ(印刷して手元に)</h2>
+  <p class="lead">表示が崩れたときに慌てないよう、切り替える前に書いておきます。多くのサーバーでは、同じ画面で元の版を選び直せば戻ります。[出典 3]</p>
+  <div class="grid">
+    <label class="f">サーバー会社・プラン<input type="text" id="m_srv" placeholder="例:エックスサーバー スタンダード"></label>
+    <label class="f">管理画面の場所<input type="text" id="m_where" placeholder="例:サーバーパネル → PHP Ver.切替"></label>
+    <label class="f">対象のドメイン<input type="text" id="m_dom" placeholder="例:example-shop.jp"></label>
+    <label class="f">切り替え前 → 後<input type="text" id="m_ver" placeholder="例:8.2.30 → 8.3.36"></label>
+    <label class="f">バックアップの置き場所<input type="text" id="m_bk" placeholder="例:サーバーの自動バックアップ+手元PCの /backup/1205"></label>
+    <label class="f">困ったときの連絡先<input type="text" id="m_tel" placeholder="例:制作会社 ○○さん/サーバーのサポート窓口"></label>
+  </div>
+  <div class="memo" id="memo"></div>
+  <div class="btns noprint"><button type="button" class="ghost" id="cpMemo">メモをコピー</button><button type="button" class="ghost" onclick="window.print()">このページを印刷</button></div>
+</section>
+
+<section class="card">
+  <h2><span class="n">06</span>サーバー会社ごとの切り替え場所</h2>
+  <p class="lead">公式の案内で確かめられた分だけ載せています。画面の名前は変わることがあるので、最後は各社のマニュアルで確かめてください。</p>
+  <div class="srv">
+    <div><b>エックスサーバー</b>サーバーパネルの「PHP Ver.切替」で、ドメインごとに「変更後のバージョン」を選んで「変更」。稼働中のサイトの版は自動では変わらない。PHP 8.5 は2026年1月に全プランへ導入、推奨は 8.3 以上。<a href="https://www.xserver.ne.jp/manual/man_program_php_ver.php" rel="noopener">マニュアル</a> [出典 3・4・5]</div>
+    <div><b>お名前.com レンタルサーバー(RSプラン)</b>コントロールパネルの「高度な設定」→「PHP」→「PHPバージョン」。PHP 8.4 を2025年2月から提供。<a href="https://www.onamae.com/news/article/10291" rel="noopener">お知らせ</a> [出典 7]</div>
+    <div><b>ConoHa WING</b>コントロールパネルの「PHP設定」から変更(解説記事による。公式マニュアルで確認してください)。[出典 15]</div>
+    <div><b>ロリポップ!・さくら・そのほか</b>8.1 以下の利用者に切り替えを呼びかける案内が出ています(ロリポップ!、解説記事による)[出典 14]。管理画面の「PHP」「PHPバージョン」の項目を探すか、各社のサポートサイトで「PHP バージョン 変更」と検索してください。</div>
+  </div>
+  <!-- PR枠: レンタルサーバー・保守のA8テキスト広告(owner_actions a8-server-day013)。公式コードが届いたら改変せず「PR」表記つきでここに置く。特定社の推奨・順位づけはしない。 -->
+</section>
+
+<section class="card">
+  <h2><span class="n">07</span>制作会社・知人に頼むときの文面</h2>
+  <p class="lead">任せている人がいるなら、まず期限と希望日を伝えます。年末は依頼が重なりやすいので早めに。</p>
+  <textarea id="req" rows="10"></textarea>
+  <div class="btns noprint"><button type="button" class="ghost" id="cpReq">文面をコピー</button></div>
+</section>
+
+<section class="card">
+  <h2><span class="n">08</span>よくある質問</h2>
+  <details><summary>PHP 8.2はいつまで使えますか?</summary><p>2026年12月31日でセキュリティサポートが終わります。1月1日にサイトが止まるわけではありませんが、その後に見つかった脆弱性は公式には直りません。10月のPHP2Shellのような重大な穴が来年出たとき、8.2には修正版が出ない、ということです。[出典 1・2]</p></details>
+  <details><summary>8.3と8.4、どちらに上げればよいですか?</summary><p>期限は 8.3 が2027年12月31日、8.4 が2028年12月31日、8.5 が2029年12月31日。WordPressは 6.4 以上で 8.3、6.8 以上で 8.4、6.9 以上で 8.5 を正式対応としています。8.2 からの変更が小さいのは 8.3 ですが、来年また上げる手間を考えると、WordPressが 6.8 以上なら 8.4 も候補です。WordPressのホスティング向けの手引きは本番に 8.4 以上を勧めています。[出典 8・9]</p></details>
+  <details><summary>レンタルサーバーが自動で上げてくれますか?</summary><p>8.2.xの番号の更新はサーバー会社が行うことが多い一方、8.2 から 8.3 のような系列をまたぐ切り替えは利用者が行う形が一般的です。エックスサーバーのマニュアルにも、稼働中のサイトの版は自動で変わらないとあります。[出典 3・12]</p></details>
+  <details><summary>切り替えて表示が崩れたら?</summary><p>同じ画面で元の版に戻すのが最初の手です。そのうえで、崩れたページに使っているプラグインやテーマを特定し、更新するか、配布元に対応を聞きます。05 の戻し方メモを先に書いておくと迷いません。</p></details>
+  <details><summary>WordPressを使っていないサイトも関係ありますか?</summary><p>あります。EC-CUBE、Laravel、自作のお問い合わせフォームなど、PHPで動くものはすべて対象です。WordPressの対応表の代わりに、それぞれの対応版を作者・制作会社に確かめてください。</p></details>
+</section>
+
+<section class="card noprint">
+  <h2><span class="n">09</span>ほかの道具</h2>
+  <ul class="others">
+    <li><a href="../day013-php-tenken/">PHP2Shell 点検票(10月の重大な脆弱性)<span>修正版の番号と、置き場所ごとの確認。いまの番号が 8.2.35 以上かも見られます(更新停止)</span></a></li>
+    <li><a href="../day036-roei-kasane/">2026年の大型漏えい 重ね合わせ帳<span>自分の情報がどの漏えいに重なっているかを整理</span></a></li>
+    <li><a href="../day040-tsuho-junbi/">公益通報 12/1改正 小さな会社の見直し帳<span>年内に見直す社内ルールをもう1つ</span></a></li>
+  </ul>
+</section>
+
+<section class="card">
+  <h2><span class="n">10</span>出典</h2>
+  <ol class="src">
+    <li><a href="https://www.php.net/supported-versions.php" rel="noopener">PHP: Supported Versions(php.net)</a></li>
+    <li><a href="https://endoflife.date/PHP" rel="noopener">PHP | endoflife.date</a></li>
+    <li><a href="https://www.xserver.ne.jp/manual/man_program_php_ver.php" rel="noopener">エックスサーバー マニュアル「PHPのバージョンについて」</a></li>
+    <li><a href="https://www.xserver.ne.jp/news_detail.php?view_id=17564" rel="noopener">エックスサーバー「PHP 8.5」導入のお知らせ</a></li>
+    <li><a href="https://www.xserver.ne.jp/news_detail.php?view_id=16195" rel="noopener">エックスサーバー PHP推奨バージョンを「PHP 8.3」へ変更</a></li>
+    <li><a href="https://www.xserver.ne.jp/news_detail.php?view_id=19632" rel="noopener">エックスサーバー PHP 8.2〜PHP 8.5 アップデートのお知らせ(10/19)</a></li>
+    <li><a href="https://www.onamae.com/news/article/10291" rel="noopener">お名前.com レンタルサーバー RSプラン PHP8.4 提供開始</a></li>
+    <li><a href="https://make.wordpress.org/core/2026/05/22/php-support-clarification-2026/" rel="noopener">Make WordPress Core: PHP support clarification, spring 2026 edition</a></li>
+    <li><a href="https://make.wordpress.org/hosting/handbook/server-environment/" rel="noopener">WordPress Hosting Handbook: Server Environment</a></li>
+    <li><a href="https://ja.wordpress.org/support/article/site-health-screen/" rel="noopener">WordPress サポート「サイトヘルス画面」</a></li>
+    <li><a href="https://make.wordpress.org/core/handbook/references/php-compatibility-and-wordpress-versions/" rel="noopener">PHP Compatibility and WordPress Versions</a></li>
+    <li><a href="https://pivo-te.co.jp/article/1350" rel="noopener">ピボーテ「PHPのサポート期限一覧|8.2は2026年12月31日で終了」</a></li>
+    <li><a href="https://ja.wordpress.org/support/update-php/" rel="noopener">WordPress「今すぐ PHP を更新」</a></li>
+    <li><a href="https://innovatopia.jp/cyber-security/cyber-security-news/121431/" rel="noopener">innovaTopia「PHP 8.1以下のWordPressを8.3以上へ 切り替え手順とサポート期限」</a></li>
+    <li><a href="https://www.biz.ne.jp/matome/2003545/" rel="noopener">比較ビズ「WordPressのPHPをバージョンアップする方法」</a></li>
+    <li><a href="https://cielo-design.com/blog/php-8-2-end-of-support-2026-12-31/" rel="noopener">cielo design「PHPを上げたら画面にエラーが出た」</a></li>
+  </ol>
+  <p class="note">2026年12月3日時点の情報です。法律・契約の判断や、個別のサイトの動作保証をするものではありません。サーバー会社の名前は案内のために挙げており、特定の会社を勧めるものではありません。</p>
+</section>
+
+<section class="card noprint">
+  <h2><span class="n">11</span>同じようにサイトを持つ人へ</h2>
+  <textarea id="shareText" rows="3" readonly>PHP 8.2は12月31日でサポート終了。WordPressの版といまのPHPを選ぶと、上げ先と順番、当日の手順と戻し方を出してくれる段取り帳。年末の休みの前に。 https://alternativestudio2021-collab.github.io/daily-launch-sites/day046-php82-hikkoshi/</textarea>
+  <div class="btns"><a id="xBtn" href="#" target="_blank" rel="noopener">Xに書く</a><a id="lineBtn" href="#" target="_blank" rel="noopener">LINEで送る</a><button type="button" class="ghost" id="copyBtn">リンクをコピー</button></div>
+</section>
+
+<footer>毎日ひとつの小さな道具箱 · Day 046 · 2026年12月3日公開</footer>
+</div>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k,d){try{const v=localStorage.getItem('d46_'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('d46_'+k,JSON.stringify(v))}catch(e){}}};
+let reqEdited=false;
+const today=new Date();today.setHours(0,0,0,0);
+const D=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const days=(a,b)=>Math.round((b-a)/86400000);
+const fmt=d=>`${d.getMonth()+1}月${d.getDate()}日(${'日月火水木金土'[d.getDay()]})`;
+// 版ごとの期限(PHP公式のサポート表に沿う)
+const V={
+ '7.4':{rel:'2019-11-28',act:'2021-11-28',sec:'2022-11-28'},
+ '8.0':{rel:'2020-11-26',act:'2022-11-26',sec:'2023-11-26'},
+ '8.1':{rel:'2021-11-25',act:'2023-11-25',sec:'2025-12-31'},
+ '8.2':{rel:'2022-12-08',act:'2024-12-31',sec:'2026-12-31'},
+ '8.3':{rel:'2023-11-23',act:'2025-12-31',sec:'2027-12-31'},
+ '8.4':{rel:'2024-11-21',act:'2026-12-31',sec:'2028-12-31'},
+ '8.5':{rel:'2025-11-20',act:'2027-12-31',sec:'2029-12-31'}
+};
+const END82=D('2026-12-31');
+const left=days(today,END82);
+$('#count').innerHTML=left>=0?`<div><b>${left}</b>日 で 8.2 のサポート終了(12月31日)</div><div><b>${Math.max(0,days(today,D('2026-12-25')))}</b>日 で 12月25日(金)。年末の休み前に戻せる余裕を残す目安</div>`:`<div>8.2 のサポートは <b>${-left}</b>日前に終了しています</div>`;
+
+// timeline
+(function(){
+ const from=D('2021-01-01'),to=D('2030-01-01'),span=to-from;
+ const pct=d=>Math.max(0,Math.min(100,(d-from)/span*100));
+ let h='';
+ ['8.1','8.2','8.3','8.4','8.5'].forEach(v=>{
+   const x=V[v],r=D(x.rel),a=D(x.act),s=D(x.sec);
+   const dead=s<today;
+   h+=`<div class="row"><div class="ver">${v}</div><div class="track">`+
+     (dead?`<div class="bar end" style="left:${pct(r)}%;width:${pct(s)-pct(r)}%"></div>`:
+     `<div class="bar act" style="left:${pct(r)}%;width:${pct(a)-pct(r)}%"></div><div class="bar sec" style="left:${pct(a)}%;width:${pct(s)-pct(a)}%"></div>`)+
+     `</div><div class="end${dead?' x':''}">〜${x.sec.replace(/-/g,'/')}</div></div>`;
+ });
+ let t='';
+ [2022,2024,2026,2028,2030].forEach(y=>{t+=`<span style="left:${pct(D(y+'-01-01'))}%">${y}</span>`});
+ h+=`<div class="axis"><div></div><div class="ticks">${t}</div><div></div></div>`;
+ $('#tl').innerHTML=h;
+ // 今日の線
+ const n=document.createElement('div');n.className='now';
+ n.style.left=`calc(48px + (100% - 134px) * ${pct(today)/100})`;
+ $('#tl').appendChild(n);
+})();
+
+// 判定
+const WPMAX={old:'8.2?',"6.4":'8.3',"6.8":'8.4',"6.9":'8.5',"7.0":'8.5',"7.1":'8.5'};
+function judge(){
+ const php=$('#php').value,wp=$('#wp').value,who=$('#who').value,dv=$('#day').value;
+ store.set('form',{php,wp,who,dv});
+ const x=V[php],sec=D(x.sec);
+ let h='';
+ const dl=days(today,sec);
+ if(sec<today){
+   h+=`<div class="tagbox ng"><span class="t">期限切れ</span><h3>PHP <span class="mono">${php==='7.4'?'7.4 以前':php}</span> はサポート終了済み</h3><p>${x.sec.replace(/-/g,'/')} で修正が止まっています。10月のPHP2Shellの修正版も出ていません。8.2 を飛ばして、直接 8.3 以上へ上げてください。</p></div>`;
+ }else if(php==='8.2'){
+   h+=`<div class="tagbox warn"><span class="t">あと${dl}日</span><h3>PHP <span class="mono">8.2</span> は12月31日で終了</h3><p>年内に 8.3 以上へ。いまの番号が 8.2.35 より前なら、10月の修正も当たっていない可能性があります(<a href="../day013-php-tenken/">Day 13</a>)。</p></div>`;
+ }else{
+   h+=`<div class="tagbox ok"><span class="t">年内は対応不要</span><h3>PHP <span class="mono">${php}</span> は ${x.sec.replace(/-/g,'/')} まで</h3><p>今回の期限には当たりません。次に上げる時期をカレンダーに入れておけば十分です。</p></div>`;
+ }
+ // 上げ先
+ if(php!=='8.3'&&php!=='8.4'&&php!=='8.5'){
+   if(wp==='none'){
+     h+=`<div class="tagbox"><h3>上げ先:まず <span class="mono">8.3</span>(作者・制作会社に確認)</h3><p>WordPress以外は、使っているソフトの対応版がすべてです。EC-CUBE・Laravel などは公式の動作環境に、自作のプログラムは作った人に「8.3(できれば8.4)で動くか」を確かめてから切り替えます。</p></div>`;
+   }else if(wp==='old'){
+     h+=`<div class="tagbox ng"><span class="t">順番に注意</span><h3>先に WordPress を上げてから PHP</h3><p>WordPressが 6.3 以前だと、8.3 は正式対応の範囲に入りません(6.4 以上で 8.3)。<b>①バックアップ → ②WordPress本体を最新へ → ③プラグイン・テーマを更新 → ④PHPを 8.3 へ</b> の順に。WordPress 7.0 以降は PHP 7.4 以上が必要なので、PHPが 7.4 より古いなら、WordPressの更新前に PHP を 7.4〜8.2 の間に一度上げる必要が出ることがあります。迷ったら制作会社に任せる範囲です。[出典 8・11]</p></div>`;
+   }else{
+     const max=WPMAX[wp];
+     const two=(max==='8.4'||max==='8.5');
+     h+=`<div class="tagbox ok"><span class="t">上げ先</span><h3><span class="mono">8.3</span>${two?` か <span class="mono">8.4</span>`:''}</h3><p>WordPress ${wp==='6.4'?'6.4〜6.7':wp} は PHP <span class="mono">${max}</span> まで正式対応。${two?'8.3 は2027年末まで、8.4 は2028年末まで。変更が小さいのは 8.3、来年もう一度上げずに済むのは 8.4 です。プラグインが多い・古いものがあるなら 8.3、少なくて更新が続いているなら 8.4。':'8.4 を選ぶなら、先にWordPressを 6.8 以上に上げます。'} [出典 8]</p></div>`;
+   }
+ }
+ // 日程
+ const target=dv?D(dv):null;
+ const plan=[];
+ const base=target||new Date(Math.min(D('2026-12-25'),new Date(today.getTime()+7*86400000)));
+ const back=n=>{const d=new Date(base);d.setDate(d.getDate()-n);return d<today?today:d};
+ if(!(sec>=today&&(php==='8.3'||php==='8.4'||php==='8.5'))){
+ plan.push([back(7),'プラグイン・テーマの棚卸し(03)と、古いものの更新・入れ替えの判断']);
+ if(who==='vendor')plan.push([today,'制作会社・知人に依頼(07の文面)。希望日と、戻すときの連絡先を決める']);
+ plan.push([back(2),'バックアップを取り、置き場所を戻し方メモ(05)に書く']);
+ plan.push([base,'切り替え(04の手順)。問い合わせや注文が少ない時間帯に']);
+ const after=new Date(base);after.setDate(after.getDate()+1);
+ plan.push([after,'翌日:問い合わせフォームの受信・注文メール・予約など、裏で動くものを確認']);
+ plan.sort((a,b)=>a[0]-b[0]);
+ let warn='';
+ if(target&&target>END82)warn='<p style="color:var(--ng)"><b>選んだ日は 12月31日 より後です。</b>年内に終わる日を選んでください。</p>';
+ else if(target&&target>D('2026-12-27'))warn='<p style="color:var(--warn)"><b>年末ぎりぎりです。</b>サーバー会社や制作会社の窓口が年末年始の休みに入ると、崩れたときに相談しにくくなります。各社の年末年始の営業日を先に確かめてください。</p>';
+ h+=`<div class="tagbox"><h3>日程${target?'':'(切り替え日を入れると、その日から逆算します)'}</h3>${warn}<table><tbody>${plan.map(p=>`<tr><th style="white-space:nowrap">${fmt(p[0])}</th><td>${p[1]}</td></tr>`).join('')}</tbody></table></div>`;
+ }
+ $('#out').innerHTML=h;
+ buildReq();
+}
+$('#judge').addEventListener('click',()=>{judge();$('#out').scrollIntoView({behavior:'smooth',block:'start'})});
+const sv=store.get('form',null);
+if(sv){$('#php').value=sv.php;$('#wp').value=sv.wp;$('#who').value=sv.who;$('#day').value=sv.dv||'';judge()}
+
+// 棚卸し
+const ST={u:['この1年に更新あり・8.3以上に対応と書いてある','p3','あと'],o:['1年以上更新がない','p1','最初'],x:['有料・制作会社製・自作','p2','先に問い合わせ'],n:['使っていない(停止中)','p3','削除を検討']};
+function mkTable(keep){
+ const names=$('#plist').value.split('\n').map(s=>s.trim()).filter(Boolean).slice(0,60);
+ store.set('plist',$('#plist').value);
+ const prev=keep||store.get('pstate',{});
+ const tb=$('#ptab tbody');
+ const order={o:0,x:1,n:2,u:3};
+ const rows=names.map(n=>({n,s:prev[n]||'u'})).sort((a,b)=>order[a.s]-order[b.s]);
+ tb.innerHTML=rows.map((r,i)=>`<tr><td>${esc(r.n)}</td><td><select data-n="${esc(r.n)}">${Object.entries(ST).map(([k,v])=>`<option value="${k}"${k===r.s?' selected':''}>${v[0]}</option>`).join('')}</select></td><td><span class="prio ${ST[r.s][1]}">${ST[r.s][2]}</span></td></tr>`).join('');
+ $('#ptab').hidden=!rows.length;
+ tb.querySelectorAll('select').forEach(s=>s.addEventListener('change',()=>{const st=store.get('pstate',{});st[s.dataset.n]=s.value;store.set('pstate',st);mkTable(st)}));
+}
+$('#mk').addEventListener('click',()=>mkTable());
+const pl=store.get('plist','');if(pl){$('#plist').value=pl;mkTable()}
+
+// 手順
+const STEPS=[
+ ['バックアップを取る','ファイルとデータベースの両方。サーバーの自動バックアップがあっても、手元にも1つ。'],
+ ['WordPress本体・テーマ・プラグインを最新にする','PHPを上げる前に。更新後に表示が崩れていないかを一度見る。'],
+ ['いまの版を控える','サイトヘルスの「情報」→「サーバー」、または管理画面の表示を戻し方メモ(05)へ。'],
+ ['使っていないプラグイン・テーマを消す','停止中でも古いコードは残ります。'],
+ ['確認するページを5つ決める','トップ、よく見られる記事、お問い合わせ、(あれば)カート・予約、管理画面のログイン。'],
+ ['管理画面でPHPの版を切り替える','1つのドメインだけ。複数あるなら1つずつ。'],
+ ['5つのページを開いて確かめる','ブラウザのキャッシュが残ることがあるので、シークレットウィンドウでも開く。'],
+ ['フォームを1回送ってみる','自分あてに送り、受信メールが届くかまで。'],
+ ['崩れたら、同じ画面で元の版に戻す','戻したあと、崩れたページで使っているプラグインを特定する。'],
+ ['記録を残す','日時・前後の版・確かめたページを戻し方メモに追記。次は8.3なら2027年末、8.4なら2028年末。']
+];
+const chk=store.get('steps',{});
+$('#steps').innerHTML=STEPS.map((s,i)=>`<li><label><input type="checkbox" data-i="${i}"${chk[i]?' checked':''}><span class="${chk[i]?'done':''}"><b>${s[0]}</b><span class="w">${s[1]}</span></span></label></li>`).join('');
+function prog(){const c=Object.values(store.get('steps',{})).filter(Boolean).length;$('#prog').textContent=`${c} / ${STEPS.length} 済み`}
+$('#steps').querySelectorAll('input').forEach(b=>b.addEventListener('change',()=>{const st=store.get('steps',{});st[b.dataset.i]=b.checked;store.set('steps',st);b.nextElementSibling.className=b.checked?'done':'';prog()}));
+prog();
+
+// 戻し方メモ
+const MF=['m_srv','m_where','m_dom','m_ver','m_bk','m_tel'];
+const mv=store.get('memo',{});MF.forEach(id=>{if(mv[id])$('#'+id).value=mv[id]});
+function memo(){
+ const v={};MF.forEach(id=>v[id]=$('#'+id).value.trim());store.set('memo',v);
+ const b=s=>s||'________________';
+ $('#memo').textContent=`【PHP 切り替え 戻し方メモ】
+サーバー  : ${b(v.m_srv)}
+場所      : ${b(v.m_where)}
+ドメイン  : ${b(v.m_dom)}
+版        : ${b(v.m_ver)}
+バックアップ: ${b(v.m_bk)}
+連絡先    : ${b(v.m_tel)}
+
+崩れたら
+ 1. 上の「場所」で、切り替え前の版を選び直す
+ 2. 表示が戻ったか、シークレットウィンドウで確認
+ 3. 戻らなければバックアップから復元、または連絡先へ
+ 4. 崩れたページと時刻を書き残す`;
+ buildReq();
+}
+MF.forEach(id=>$('#'+id).addEventListener('input',memo));memo();
+$('#cpMemo').addEventListener('click',()=>{try{navigator.clipboard.writeText($('#memo').textContent);$('#cpMemo').textContent='コピーしました'}catch(e){}});
+
+// 依頼文
+$('#req').addEventListener('input',()=>reqEdited=true);
+function buildReq(){
+ if(reqEdited)return;
+ const php=$('#php').value,dv=$('#day').value,dom=$('#m_dom').value.trim()||'(サイトのアドレス)';
+ const when=dv?fmt(D(dv)):'12月中旬';
+ $('#req').value=`いつもお世話になっております。
+${dom} のPHPについてご相談です。
+
+PHP ${php==='7.4'?'7.4 以前':php} を使っているようですが、PHP 8.2 のセキュリティサポートが 2026年12月31日で終わると知りました。
+年内に 8.3(または 8.4)へ切り替えたいと考えています。
+
+1. いまのPHPの版と、プラグイン・テーマが 8.3/8.4 で動くかの確認
+2. 切り替えの作業と、表示の確認(お問い合わせフォームの送信を含む)
+3. 崩れた場合の戻し方と、年末年始のご連絡先
+
+希望の作業日は ${when} ごろです。お見積りとご都合を教えてください。
+よろしくお願いいたします。`;
+}
+buildReq();
+$('#cpReq').addEventListener('click',()=>{try{navigator.clipboard.writeText($('#req').value);$('#cpReq').textContent='コピーしました'}catch(e){$('#req').select()}});
+
+// share
+const t=$('#shareText').value;
+$('#lineBtn').href='https://line.me/R/share?text='+encodeURIComponent(t);
+$('#xBtn').href='https://twitter.com/intent/tweet?text='+encodeURIComponent(t);
+$('#copyBtn').addEventListener('click',()=>{try{navigator.clipboard.writeText(t);$('#copyBtn').textContent='コピーしました'}catch(e){$('#shareText').select()}});
+})();
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "59431ea6e48b47b49215d824ddbbe573"}'></script><!-- End Cloudflare Web Analytics -->
+</body></html>
