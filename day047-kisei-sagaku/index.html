@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>帰省は車か新幹線か 差額帳 2026-27年末年始|ガソリン175円・休日割引なしの日・指定席の繁忙期で計算</title>
+<meta name="description" content="2026-27年の年末年始の帰省を、車と新幹線で往復いくら違うか計算します。ガソリン補助の縮小(基準価格12/3に172円、12/10に174円、12/17に175円)、高速道路の休日割引が使えない日(12/26・27、1/1〜3、1/9〜11)、指定席の最繁忙期(+400円)を日付から自動で反映。人数別の分かれ目も出ます。">
+<link rel="canonical" href="https://alternativestudio2021-collab.github.io/daily-launch-sites/day047-kisei-sagaku/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="帰省は車か新幹線か 差額帳 2026-27年末年始">
+<meta property="og:description" content="行き帰りの日付と人数、距離と燃費、片道の運賃を入れると、往復の差額と人数別の分かれ目が出ます。ガソリン175円・休日割引なしの日・指定席の繁忙期つき。">
+<meta property="og:url" content="https://alternativestudio2021-collab.github.io/daily-launch-sites/day047-kisei-sagaku/">
+<meta property="og:site_name" content="毎日ひとつの小さな道具箱">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"年末年始は高速道路の休日割引が使えますか?","acceptedAnswer":{"@type":"Answer","text":"NEXCO各社が2026年3月に公表した2026年度のカレンダーでは、2026年12月26日(土)・27日(日)、2027年1月1日(金・祝)〜3日(日)、1月9日(土)〜11日(月・祝)は休日割引の対象外です。12月28日〜31日と1月4日〜8日は平日なので、もともと休日割引はありません。年末年始の帰省ではほぼ割引なしで考えるのが安全です。"}},
+{"@type":"Question","name":"12月のガソリン価格はいくらで計算すればいいですか?","acceptedAnswer":{"@type":"Answer","text":"政府の補助は12月3日から段階的に縮小され、全国平均の基準価格は12月3日に172円、10日に174円、17日に175円へ上がると報じられています。1月以降も月5円程度ずつ引き上げる方針とされていますが、正式に決まっているのは12月分までです。この道具は日付から基準価格を入れますが、地域の店頭価格に書き換えて使ってください。"}},
+{"@type":"Question","name":"新幹線の指定席は年末年始いくら高くなりますか?","acceptedAnswer":{"@type":"Answer","text":"指定席特急料金は最繁忙期が通常期より400円、繁忙期が200円高くなります。東海道・山陽新幹線では12月29日・30日と1月2日・3日が最繁忙期、12月25日〜28日・31日と1月4日が繁忙期と報じられています。JR東日本・北海道・北陸新幹線は12月28日〜1月6日が最繁忙期です。子どもの料金は大人のおよそ半額です。"}},
+{"@type":"Question","name":"往復割引はもう使えませんか?","acceptedAnswer":{"@type":"Answer","text":"JRグループは往復乗車券と往復割引(片道601km以上で1割引)の取り扱いを2026年3月13日で終えています。今年の帰省では、ネット予約の早割や会員価格を個別に確かめる必要があります。"}},
+{"@type":"Question","name":"何人から車のほうが安くなりますか?","acceptedAnswer":{"@type":"Answer","text":"車の費用(ガソリン代と高速料金、駐車場代)は人数が増えてもほとんど変わらず、新幹線は人数分かかるため、人数が増えるほど車が有利になります。この道具の『人数別の分かれ目』の表で、入力した距離と運賃での境目が分かります。運転の負担や渋滞の時間は金額に入らないので、表の横の時間の比較もあわせて見てください。"}}
+]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&family=IBM+Plex+Mono:wght@500;700&display=swap">
+<style>
+/* 切符と給油レシートを並べる帳面。左が車(琥珀)、右が新幹線(藍)。差額は改札のスタンプで出す */
+:root{
+  --bg:#f3efe6; --paper:#fffdf8; --ink:#1d1b18; --sub:#6b645a; --rule:#d9d1c2; --hair:#e9e2d4;
+  --car:#b4610f; --car-soft:#fbe9d2; --rail:#1f3f8f; --rail-soft:#dfe6f7; --stamp:#c22f3a; --stamp-soft:#f8dcdf;
+  --ok:#2c7a4b; --ok-soft:#dcf0e3; --warn:#8a6500; --warn-soft:#f7ebc6; --link:#1e57b3;
+  --f:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif; --m:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#14130f; --paper:#1d1b17; --ink:#ede7dc; --sub:#a89f91; --rule:#3a362f; --hair:#2c2924;
+  --car:#f0a04f; --car-soft:#3a2810; --rail:#8eaaf2; --rail-soft:#1a2440; --stamp:#ff7b84; --stamp-soft:#3d1a1d;
+  --ok:#7fd3a0; --ok-soft:#173323; --warn:#e9c35a; --warn-soft:#342b10; --link:#93bbff; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#14130f; --paper:#1d1b17; --ink:#ede7dc; --sub:#a89f91; --rule:#3a362f; --hair:#2c2924;
+  --car:#f0a04f; --car-soft:#3a2810; --rail:#8eaaf2; --rail-soft:#1a2440; --stamp:#ff7b84; --stamp-soft:#3d1a1d;
+  --ok:#7fd3a0; --ok-soft:#173323; --warn:#e9c35a; --warn-soft:#342b10; --link:#93bbff; color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f);line-height:1.85;font-size:16px}
+a{color:var(--link)}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px 56px}
+.toplink{font-size:13px;margin:0;padding:14px 0 0}.toplink a{color:var(--sub)}
+header.hero{margin:12px 0 22px;padding:22px 0 18px;border-bottom:3px double var(--rule);display:grid;grid-template-columns:1fr auto;gap:16px;align-items:end}
+@media (max-width:620px){header.hero{grid-template-columns:1fr}}
+.hero .kick{margin:0;font-size:13px;letter-spacing:.12em;color:var(--sub)}
+.hero h1{margin:6px 0 10px;font-size:clamp(26px,6.4vw,42px);line-height:1.28;font-weight:900;letter-spacing:.01em}
+.hero h1 .c{color:var(--car)}.hero h1 .r{color:var(--rail)}
+.hero p{margin:0;max-width:36em}
+.ticket{width:230px;border:1.5px solid var(--rail);border-radius:6px;background:repeating-linear-gradient(135deg,var(--rail-soft) 0 6px,var(--paper) 6px 12px);padding:10px 12px;font-family:var(--m);font-size:12px;position:relative;transform:rotate(-2.5deg)}
+.ticket::before,.ticket::after{content:"";position:absolute;top:50%;width:14px;height:14px;border-radius:50%;background:var(--bg);border:1.5px solid var(--rail);transform:translateY(-50%)}
+.ticket::before{left:-8px;border-left-color:transparent;border-bottom-color:transparent;transform:translateY(-50%) rotate(45deg)}
+.ticket::after{right:-8px;border-right-color:transparent;border-top-color:transparent;transform:translateY(-50%) rotate(45deg)}
+.ticket b{display:block;font-size:20px;color:var(--rail)}
+.ticket .p{display:inline-block;margin-top:4px;border:2px solid var(--stamp);color:var(--stamp);border-radius:50%;padding:6px 8px;font-weight:700;transform:rotate(12deg)}
+@media (max-width:620px){.ticket{width:auto;max-width:300px;transform:rotate(-1deg)}}
+section.card{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:18px 18px 16px;margin:0 0 18px}
+h2{font-size:20px;margin:0 0 10px;display:flex;align-items:baseline;gap:10px;line-height:1.45}
+h2 .n{font-family:var(--m);font-weight:700;font-size:14px;color:var(--paper);background:var(--ink);border-radius:3px;padding:0 7px;flex:none}
+.lead{color:var(--sub);font-size:14px;margin:0 0 12px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:640px){.cols{grid-template-columns:1fr}}
+fieldset{border:1px solid var(--rule);border-radius:8px;padding:10px 12px 12px;margin:0}
+fieldset.car{border-top:4px solid var(--car)}fieldset.rail{border-top:4px solid var(--rail)}fieldset.trip{border-top:4px solid var(--ink)}
+legend{font-weight:900;padding:0 6px}
+legend.c{color:var(--car)}legend.r{color:var(--rail)}
+label.f{display:block;font-weight:700;font-size:14px;margin:8px 0 0}
+label.f small{display:block;font-weight:400;color:var(--sub);font-size:12px;line-height:1.6}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+input,select{width:100%;font:inherit;font-size:16px;padding:8px 9px;border:1px solid var(--rule);border-radius:6px;background:var(--paper);color:var(--ink);margin-top:3px}
+input[type=number]{font-family:var(--m)}
+.unit{position:relative}.unit input{padding-right:40px}.unit span{position:absolute;right:10px;bottom:10px;font-size:13px;color:var(--sub)}
+.hint{font-size:12px;color:var(--sub);margin:4px 0 0}
+.pill{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:0 8px;margin:2px 4px 0 0}
+.pill.ng{background:var(--stamp-soft);color:var(--stamp)}.pill.ok{background:var(--ok-soft);color:var(--ok)}.pill.w{background:var(--warn-soft);color:var(--warn)}.pill.r{background:var(--rail-soft);color:var(--rail)}.pill.c{background:var(--car-soft);color:var(--car)}
+/* receipts */
+.verdict{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:4px 0 14px}
+.stampbig{border:3px solid var(--stamp);color:var(--stamp);border-radius:50%;width:112px;height:112px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;transform:rotate(-8deg);flex:none;text-align:center;line-height:1.25;font-size:14px}
+.stampbig b{font-family:var(--m);font-size:20px}
+.stampbig.car{border-color:var(--car);color:var(--car)}.stampbig.rail{border-color:var(--rail);color:var(--rail)}
+.verdict p{margin:0;flex:1;min-width:220px}
+.verdict .big{font-size:22px;font-weight:900;line-height:1.5}
+.rcpts{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:640px){.rcpts{grid-template-columns:1fr}}
+.rcpt{background:var(--paper);border:1px solid var(--rule);padding:14px 14px 10px;font-family:var(--m);font-size:13px;position:relative;
+ -webkit-mask:radial-gradient(circle 6px at 6px 100%,#0000 98%,#000) -6px 0/12px 100% repeat-x;mask:radial-gradient(circle 6px at 6px 100%,#0000 98%,#000) -6px 0/12px 100% repeat-x;padding-bottom:22px}
+.rcpt h3{font-family:var(--f);margin:0 0 6px;font-size:16px;font-weight:900;display:flex;justify-content:space-between}
+.rcpt.car h3{color:var(--car)}.rcpt.rail h3{color:var(--rail)}
+.rcpt .ln{display:flex;justify-content:space-between;gap:8px;border-bottom:1px dotted var(--rule);padding:3px 0}
+.rcpt .ln span:first-child{font-family:var(--f);color:var(--sub)}
+.rcpt .ln.sub span:first-child{padding-left:1em;font-size:12px}
+.rcpt .tot{display:flex;justify-content:space-between;font-size:18px;font-weight:700;padding-top:6px;border-top:2px solid var(--ink);margin-top:6px}
+.rcpt .pp{text-align:right;color:var(--sub);font-size:12px}
+/* table */
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{border-bottom:1px solid var(--hair);padding:6px 6px;text-align:right;vertical-align:middle;font-family:var(--m)}
+th{color:var(--sub);font-weight:700;font-size:12px;font-family:var(--f)}
+td:first-child,th:first-child{text-align:left;font-family:var(--f)}
+tr.hit td{background:var(--ok-soft)}
+.bar{height:8px;border-radius:3px;display:inline-block;vertical-align:middle}
+.tbl{overflow-x:auto}
+/* calendar */
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;font-size:11px}
+.cal .h{text-align:center;color:var(--sub);font-weight:700}
+.cal button{all:unset;cursor:pointer;border:1px solid var(--rule);border-radius:6px;padding:3px 3px 4px;min-height:64px;background:var(--paper);display:flex;flex-direction:column;gap:2px;line-height:1.3}
+.cal button:focus-visible{outline:2px solid var(--link)}
+.cal .d{font-family:var(--m);font-weight:700;font-size:13px}
+.cal .hol .d,.cal .sun .d{color:var(--stamp)}
+.cal .sat .d{color:var(--rail)}
+.cal .go{box-shadow:inset 0 0 0 2px var(--car)}.cal .back{box-shadow:inset 0 0 0 2px var(--rail)}
+.cal .mk{font-size:10px;border-radius:3px;padding:0 3px;width:max-content;max-width:100%}
+.mk.x{background:var(--stamp-soft);color:var(--stamp)}.mk.s4{background:var(--rail);color:#fff}.mk.s2{background:var(--rail-soft);color:var(--rail)}.mk.q{background:var(--hair);color:var(--sub)}
+.mk.g{color:var(--car);font-family:var(--m)}
+:root[data-theme="dark"] .mk.s4{color:#0d1428}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .mk.s4{color:#0d1428}}
+.calhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 6px;flex-wrap:wrap}
+.calhead b{font-size:15px}
+.legend{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--sub);margin:8px 0 0}
+@media (max-width:420px){.cal button{min-height:58px}.cal .mk{font-size:9px}}
+.note{font-size:13px;color:var(--sub)}
+.box{border-left:4px solid var(--warn);background:var(--warn-soft);padding:8px 12px;border-radius:0 6px 6px 0;margin:10px 0;font-size:14px}
+.box.r{border-color:var(--rail);background:var(--rail-soft)}.box.c{border-color:var(--car);background:var(--car-soft)}
+ul.facts{margin:6px 0 0;padding-left:1.2em}ul.facts li{margin:4px 0}
+details{border-top:1px solid var(--hair);padding:8px 0}
+summary{cursor:pointer;font-weight:700}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.btn{font:inherit;font-weight:700;font-size:14px;border-radius:6px;padding:8px 14px;border:2px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--ink)}
+textarea{width:100%;font:inherit;font-size:14px;padding:9px;border:1px solid var(--rule);border-radius:6px;background:var(--paper);color:var(--ink);min-height:96px}
+ul.links{list-style:none;padding:0;margin:0}
+ul.links li{border-bottom:1px solid var(--hair)}
+ul.links a{display:block;padding:9px 0;text-decoration:none;font-weight:700}
+ul.links a span{display:block;font-weight:400;color:var(--sub);font-size:13px}
+ol.src{font-size:13px;padding-left:1.4em;word-break:break-all}
+footer{margin-top:36px;font-size:13px;color:var(--sub);border-top:1px solid var(--rule);padding-top:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<p class="toplink"><a href="../">← 毎日ひとつの小さな道具箱</a></p>
+<header class="hero">
+  <div>
+    <p class="kick">2026-27年 年末年始の帰省</p>
+    <h1><span class="c">車</span>か<span class="r">新幹線</span>か<br>差額帳</h1>
+    <p>行き帰りの日付と人数、距離、片道の運賃を入れると、往復の総額と差額、何人から逆転するかが出ます。ガソリン補助の縮小、高速の休日割引が使えない日、指定席の繁忙期は日付から入ります。</p>
+  </div>
+  <div class="ticket" aria-hidden="true">
+    <span>12月の基準価格</span>
+    <b>172→175円</b>
+    <span>休日割引なし 12/26〜1/11の土日祝</span><br>
+    <span class="p">差額</span>
+  </div>
+</header>
+
+<section class="card" id="in">
+  <h2><span class="n">01</span>旅の条件を入れる</h2>
+  <p class="lead">入れた内容はこの端末の中だけで計算し、どこにも送りません。金額はご自分で調べた額に書き換えてください(下の初期値は計算の例で、特定の区間の実際の料金ではありません)。</p>
+  <div class="cols">
+    <fieldset class="trip">
+      <legend>日付と人数</legend>
+      <div class="row2">
+        <label class="f">行く日<input type="date" id="goDate" value="2026-12-29" min="2026-12-04" max="2027-01-31"></label>
+        <label class="f">帰る日<input type="date" id="backDate" value="2027-01-03" min="2026-12-04" max="2027-01-31"></label>
+      </div>
+      <div class="row3">
+        <label class="f">大人<small>12歳以上</small><input type="number" id="nA" min="0" max="9" value="2"></label>
+        <label class="f">子ども<small>小学生</small><input type="number" id="nC" min="0" max="9" value="2"></label>
+        <label class="f">幼児<small>席なし・無料</small><input type="number" id="nI" min="0" max="9" value="0"></label>
+      </div>
+      <p class="hint" id="dateMsg"></p>
+    </fieldset>
+    <fieldset class="rail">
+      <legend class="r">新幹線</legend>
+      <label class="f">乗る路線<small>指定席の繁忙期の日付が会社で違います</small>
+        <select id="line">
+          <option value="east">東北・上越・北陸・北海道新幹線(JR東日本ほか)</option>
+          <option value="central">東海道・山陽・九州新幹線(JR東海・西日本ほか)</option>
+        </select></label>
+      <label class="f">大人1人 片道(通常期・指定席)<small>運賃+特急料金。予約サイトで「通常期」の値を見るか、季節を問わない会員価格を入れて下の加算を0にしてください</small>
+        <div class="unit"><input type="number" id="fare" min="0" step="10" value="11210"><span>円</span></div></label>
+      <label class="f">季節の加算<select id="season">
+          <option value="auto">日付から自動(最繁忙+400円/繁忙+200円)</option>
+          <option value="none">加算しない(自由席・季節なしの価格)</option>
+        </select></label>
+      <div class="row2">
+        <label class="f">家から駅・駅から実家<small>往復・全員分</small><div class="unit"><input type="number" id="railExtra" min="0" step="100" value="3000"><span>円</span></div></label>
+        <label class="f">現地の移動<small>レンタカー等</small><div class="unit"><input type="number" id="railLocal" min="0" step="100" value="0"><span>円</span></div></label>
+      </div>
+    </fieldset>
+    <fieldset class="car">
+      <legend class="c">車</legend>
+      <div class="row2">
+        <label class="f">片道の距離<div class="unit"><input type="number" id="km" min="1" step="1" value="350"><span>km</span></div></label>
+        <label class="f">燃費<small>冬・渋滞は1〜2割落ちます</small><div class="unit"><input type="number" id="kmpl" min="1" step="0.5" value="13"><span>km/L</span></div></label>
+      </div>
+      <div class="row2">
+        <label class="f">ガソリン 行き<small id="gGoHint"></small><div class="unit"><input type="number" id="gGo" min="100" step="1" value="175"><span>円/L</span></div></label>
+        <label class="f">ガソリン 帰り<small id="gBackHint"></small><div class="unit"><input type="number" id="gBack" min="100" step="1" value="175"><span>円/L</span></div></label>
+      </div>
+      <label class="f">高速料金 片道(ETC・割引なし)<small>NEXCOの料金検索で出た普通車の額。年末年始はほぼ休日割引なしで考えます</small>
+        <div class="unit"><input type="number" id="toll" min="0" step="10" value="7400"><span>円</span></div></label>
+      <label class="f">駐車場・その他<small>往復の合計(帰省先の駐車場、チェーン購入など)</small><div class="unit"><input type="number" id="carExtra" min="0" step="100" value="0"><span>円</span></div></label>
+    </fieldset>
+    <fieldset class="trip">
+      <legend>時間も並べる(任意)</legend>
+      <div class="row2">
+        <label class="f">車 片道<small>渋滞込みの見込み</small><div class="unit"><input type="number" id="tCar" min="0" step="0.5" value="5"><span>時間</span></div></label>
+        <label class="f">新幹線 片道<small>家から実家まで</small><div class="unit"><input type="number" id="tRail" min="0" step="0.5" value="3"><span>時間</span></div></label>
+      </div>
+      <label class="f">運転できる人<input type="number" id="drivers" min="1" max="6" value="1"></label>
+      <p class="hint">ガソリンの初期値は政府の基準価格(全国平均の目標)です。地元の店頭価格のほうが正確です。</p>
+    </fieldset>
+  </div>
+</section>
+
+<section class="card" id="out" aria-live="polite">
+  <h2><span class="n">02</span>往復でいくら違うか</h2>
+  <div class="verdict" id="verdict"></div>
+  <div class="rcpts">
+    <div class="rcpt car" id="rCar"></div>
+    <div class="rcpt rail" id="rRail"></div>
+  </div>
+  <div id="flags"></div>
+</section>
+
+<section class="card">
+  <h2><span class="n">03</span>人数別の分かれ目</h2>
+  <p class="lead">車の費用は人数でほとんど変わらず、新幹線は人数分かかります。大人だけで行く場合の表です(子どもがいる場合は1人を大人のおよそ半分として数えてください)。</p>
+  <div class="tbl"><table id="tbl"><thead><tr><th>大人の人数</th><th>車 往復</th><th>新幹線 往復</th><th>差(新幹線−車)</th></tr></thead><tbody></tbody></table></div>
+  <p class="note" id="beNote"></p>
+</section>
+
+<section class="card">
+  <h2><span class="n">04</span>日付で変わるもの カレンダー</h2>
+  <p class="lead">日付を押すと「行く日」、もう一度別の日を押すと「帰る日」に入ります。休日割引が使えない日、指定席の加算、ガソリンの基準価格の段階を1枚に並べました。</p>
+  <div class="calhead"><b id="calTitle"></b><span><button class="btn ghost" id="calPrev" type="button">前の月</button> <button class="btn ghost" id="calNext" type="button">次の月</button></span></div>
+  <div class="cal" id="cal"></div>
+  <div class="legend">
+    <span><span class="mk x">割引×</span> 休日割引の対象外</span>
+    <span><span class="mk s4">+400</span> 最繁忙期</span>
+    <span><span class="mk s2">+200</span> 繁忙期</span>
+    <span><span class="mk q">要確認</span> 区分未確認(通常期で計算)</span>
+    <span><span class="mk g">175</span> ガソリン基準価格</span>
+  </div>
+  <p class="note">指定席の区分は乗る路線(01で選んだもの)で表示します。区分を確認できたのは年末年始の中心の期間だけです。それ以外の日は公式のシーズン別カレンダーで確かめてください。</p>
+</section>
+
+<section class="card">
+  <h2><span class="n">05</span>今年の帰省で変わったこと</h2>
+  <div class="box c"><b>ガソリン補助の縮小が12月3日に始まった</b><br>全国平均の基準価格は 12/3 に172円、12/10 に174円、12/17 に175円へ上がる予定です。1月以降も月5円程度ずつ上げる方針とされますが、正式に決まっているのは12月分までです。3月に190円台という試算もあります。</div>
+  <div class="box c"><b>高速道路の休日割引が使えない日</b><br>2026年12月26日(土)・27日(日)、2027年1月1日(金・祝)〜3日(日)、1月9日(土)〜11日(月・祝)。12月28日〜31日と1月4日〜8日は平日なので、もともと休日割引の対象外です。前後の 12/19・20、1/16・17 の土日は使えます(休日割引は地方部の区間が対象)。</div>
+  <div class="box c"><b>深夜割引はまだ今の仕組み</b><br>0時〜4時にETCで走ると原則3割引。22時〜翌5時の「走った分だけ」への見直しは2026年度内の見通しと発表されましたが、変更日は未定です(11月17日時点)。眠いまま走る理由にはしないでください。</div>
+  <div class="box r"><b>往復割引はもうない</b><br>JRの往復乗車券と往復割引(片道601km以上で1割引)は2026年3月13日で終わりました。JR東日本は3月に運賃を改定しています。</div>
+  <div class="box r"><b>指定席の季節加算</b><br>最繁忙期+400円、繁忙期+200円。東海道・山陽は 12/29・30、1/2・3 が最繁忙期、12/25〜28・31、1/4 が繁忙期、1/1・1/5 は通常期と報じられています。JR東日本・北海道・北陸新幹線は 12/28〜1/6 が最繁忙期。「のぞみ」は 12/25〜1/5 は全席指定で、自由席はありません。</div>
+  <p class="note">年明けのUターンの渋滞は1月2日・3日がピーク、年末の下りは12月30日ごろに注意という予測が出ています(日本高速情報センター 12/3)。最新の渋滞予測はNEXCO各社の発表で確かめてください。</p>
+</section>
+
+<section class="card">
+  <h2><span class="n">06</span>金額に出ないもの</h2>
+  <ul class="facts">
+    <li><b>運転する人の疲れ</b>:片道5時間を1人で運転するなら、2時間ごとに休憩を入れると実際は6時間を超えます。運転できる人が1人だけなら、帰りの日を渋滞のピークからずらすほうが安全です。</li>
+    <li><b>雪道</b>:北へ向かうならスタッドレスタイヤかチェーンが前提です。立ち往生に備えた積み込みは <a href="../day037-yuki-tachiojo/">雪道の立ち往生 車の積み込み帳</a> に。</li>
+    <li><b>荷物とお土産</b>:車は荷物が増えても費用が変わりません。新幹線で大きな荷物を持つなら、特大荷物スペースつき座席の予約が要る列車があります。</li>
+    <li><b>帰省先での足</b>:実家の周りに電車やバスが少ないと、新幹線派はレンタカーやタクシー代が加わります(01の「現地の移動」に入れられます)。</li>
+    <li><b>子どもの体調</b>:年末年始に熱が出たときの探し方は <a href="../day041-kisei-jushin/">帰省先で熱が出たら 受診の段取り帳</a> に。</li>
+  </ul>
+  <!-- PR枠: 楽天トラベル(帰省先の宿・駐車場つきの宿)。楽天アフィリエイトの公式コードが届いたら(owner_actions rakuten-travel-day034 と同じコードを使う)、改変せず「PR」表記つきでここに1枠置く。特定の宿の推奨はしない。 -->
+</section>
+
+<section class="card">
+  <h2><span class="n">07</span>よくある質問</h2>
+  <details><summary>年末年始は高速道路の休日割引が使えますか?</summary><p>2026年12月26日・27日、2027年1月1日〜3日、1月9日〜11日は対象外です。12月28日〜31日と1月4日〜8日は平日なので、もともと割引はありません。年末年始の帰省はほぼ割引なしで考えるのが安全です。</p></details>
+  <details><summary>12月のガソリン価格はいくらで計算すればいいですか?</summary><p>基準価格は 12/3 に172円、12/10 に174円、12/17 に175円です。これは全国平均を抑える目標の値なので、地域の店頭価格に書き換えて使ってください。1月以降は未確定です(報道では月5円程度ずつ引き上げる方針)。</p></details>
+  <details><summary>新幹線の指定席は年末年始いくら高くなりますか?</summary><p>通常期より最繁忙期は400円、繁忙期は200円高くなります。子どもの料金はおよそ半額なので、加算も半分ほどです。自由席は季節で変わりません。</p></details>
+  <details><summary>往復割引はもう使えませんか?</summary><p>2026年3月13日で終わりました。ネット予約の早割や会員価格は列車・区間ごとに条件が違うので、予約サイトで実際の額を確かめて01に入れてください。</p></details>
+  <details><summary>何人から車のほうが安くなりますか?</summary><p>距離と運賃しだいです。03の表で、入力した条件での境目が分かります。運転の負担と渋滞の時間は金額に入らないので、時間の比較もあわせて見てください。</p></details>
+</section>
+
+<section class="card">
+  <h2><span class="n">08</span>家族に送る</h2>
+  <textarea id="shareText" readonly></textarea>
+  <div class="btns">
+    <a class="btn" id="lineBtn" href="#" target="_blank" rel="noopener">LINEで送る</a>
+    <a class="btn ghost" id="xBtn" href="#" target="_blank" rel="noopener">Xに投稿</a>
+    <button class="btn ghost" id="copyBtn" type="button">結果をコピー</button>
+  </div>
+  <p class="note">「結果をコピー」は、いま計算した差額と内訳をテキストにします。家族で相談するときにどうぞ。</p>
+</section>
+
+<section class="card">
+  <h2><span class="n">09</span>ほかの道具</h2>
+  <ul class="links">
+    <li><a href="../day034-kisei-kippu/">帰省きっぷ 申込日カレンダー 2026-27<span>乗る日を選ぶと、指定席の発売日(1か月前の10時)が分かります</span></a></li>
+    <li><a href="../day041-kisei-jushin/">帰省先で熱が出たら 年末年始の受診 段取り帳<span>休日当番医・#8000・#7119 の探し方</span></a></li>
+    <li><a href="../day042-oya-denwa/">帰省のついでに 親の電話の守り 設定帳<span>国際電話の休止、迷惑電話の対策を実家で一緒に</span></a></li>
+    <li><a href="../day037-yuki-tachiojo/">雪道の立ち往生 車の積み込み帳<span>車で北へ向かう人の積み込みリスト</span></a></li>
+    <li><a href="../day035-battery-kinai/">年末年始の飛行機 モバイルバッテリー持ち込み早見<span>飛行機で帰る人向け</span></a></li>
+  </ul>
+</section>
+
+<section class="card">
+  <h2><span class="n">10</span>出典</h2>
+  <ol class="src">
+    <li>日本経済新聞「ガソリン補助金3日から縮小、価格175円へ小刻み上昇」 https://www.nikkei.com/article/DGXZQOUB26A9L0W6A121C2000000/</li>
+    <li>野村総合研究所 木内登英「ガソリン補助金の縮小が始まる」(2026/12/3) https://www.nri.com/jp/media/column/kiuchi/20261203_3.html</li>
+    <li>CBCテレビ「ガソリン補助金の段階的縮小がスタート 春先に向けて基準価格を毎月5円ずつ」 https://news.yahoo.co.jp/articles/01a7c68af852aa84a4450de97d6e58baa33fe3f5</li>
+    <li>HBCニュース「ガソリン補助金縮小で3月には190円台か」 https://news.yahoo.co.jp/articles/0972b254cc08fefee13a5aa62af9e70a431c86a6</li>
+    <li>燃料油価格定額引下げ措置(資源エネルギー庁) https://nenryo-teigakuhikisage.go.jp/</li>
+    <li>LIMO「NEXCOの休日割引、年末年始は12月26日〜1月11日の土日祝が対象外」 https://news.yahoo.co.jp/articles/00bf8d08ddac4557edf3b9469768c0ccb919e685</li>
+    <li>NEXCO中日本 深夜割引の見直しについて https://www.c-nexco.co.jp/topics/2578.html</li>
+    <li>JAFメイト「高速道路の深夜割引が2026年度以降に見直し」 https://jafmate.jp/car/traffic_topcs_20260315_1198813.html</li>
+    <li>日本高速情報センター「渋滞予測2026-2027 年末年始の高速道路はいつ混む?」 https://jahic-etc.com/2026/12/03/jahic_26_12_3/</li>
+    <li>LIMO「JR東日本は全体7.1%の運賃改定 12月28日〜1月6日の指定席は通常期より400円高い」 https://limo.media/articles/-/147738</li>
+    <li>JR東海・JR西日本「2026年度における東海道・山陽新幹線『のぞみ』号を全席指定席として運行する期間について」 https://jr-central.co.jp/news/release/nws000001_00355.html</li>
+    <li>JR東海 指定席券(季節による料金) https://railway.jr-central.co.jp/ticket-rule/rule44.html</li>
+    <li>JRグループ 指定席料金 https://jr-group.jp/shiteiseki-ryokin.html</li>
+    <li>年末年始の新幹線料金【2026-27】日付別カレンダー https://shinkansen-ryokin.com/nenmatsu-nenshi-shinkansen-ryokin/</li>
+    <li>トラベル Watch(JR往復乗車券の発売終了) https://travel.watch.impress.co.jp/docs/news/2092606.html</li>
+    <li>ファイナンシャルフィールド「4人なら車のほうが安い? 東京から仙台」 https://financial-field.com/living/entry-527598</li>
+  </ol>
+  <p class="note">2026年12月4日時点の報道と公表資料をもとにしています。料金・割引の最終的な条件は、NEXCO各社・JR各社・資源エネルギー庁の公式発表で確かめてください。このページはJR各社・NEXCO各社とは関係のない個人の道具です。</p>
+</section>
+
+<footer>毎日ひとつの小さな道具箱 · Day 047 · 2026年12月4日公開</footer>
+</div>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s);
+const yen=n=>Math.round(n).toLocaleString('ja-JP')+'円';
+const D=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const key=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const md=d=>`${d.getMonth()+1}/${d.getDate()}`;
+const WD='日月火水木金土';
+
+// 祝日(2026-12〜2027-01)
+const HOL={'2027-01-01':'元日','2027-01-11':'成人の日'};
+// 休日割引の対象外(NEXCO 2026年度カレンダー)
+const NOHOL=new Set(['2026-12-26','2026-12-27','2027-01-01','2027-01-02','2027-01-03','2027-01-09','2027-01-10','2027-01-11']);
+function holDisc(d){const k=key(d),w=d.getDay();const off=(w===0||w===6||HOL[k]);if(!off)return 'wd';return NOHOL.has(k)?'x':'ok'}
+// 指定席の季節区分(確認できた範囲のみ)
+const SEASON={
+ central:(k)=>{const top=['2026-12-29','2026-12-30','2027-01-02','2027-01-03'],busy=['2026-12-25','2026-12-26','2026-12-27','2026-12-28','2026-12-31','2027-01-04'],norm=['2027-01-01','2027-01-05'];
+   if(top.includes(k))return 400;if(busy.includes(k))return 200;if(norm.includes(k))return 0;return null},
+ east:(k)=>{if(k>='2026-12-28'&&k<='2027-01-06')return 400;return null}
+};
+// ガソリン基準価格
+function gasBase(d){const k=key(d);if(k<'2026-12-03')return 170;if(k<'2026-12-10')return 172;if(k<'2026-12-17')return 174;return 175}
+function gasNote(d){const k=key(d);return k>='2027-01-01'?'1月以降は未確定。175円で仮置き(月5円程度の引き上げ方針)':`${md(d)}時点の基準価格 ${gasBase(d)}円`}
+
+const F=['goDate','backDate','nA','nC','nI','line','fare','season','railExtra','railLocal','km','kmpl','gGo','gBack','toll','carExtra','tCar','tRail','drivers'];
+const LS='day047-kisei';
+try{const s=JSON.parse(localStorage.getItem(LS)||'null');if(s)F.forEach(id=>{if(s[id]!==undefined)$('#'+id).value=s[id]})}catch(e){}
+let gEdited={go:false,back:false};
+try{const s=JSON.parse(localStorage.getItem(LS)||'null');if(s&&s._gEdited)gEdited=s._gEdited}catch(e){}
+
+const num=id=>{const v=parseFloat($('#'+id).value);return isNaN(v)?0:v};
+const half10=n=>Math.floor(n/2/10)*10;
+
+function seasonAdd(d){
+ if($('#season').value==='none')return {v:0,known:true};
+ const v=SEASON[$('#line').value](key(d));
+ return v===null?{v:0,known:false}:{v,known:true};
+}
+function seasonLabel(v){return v===400?'最繁忙期':v===200?'繁忙期':'通常期'}
+
+let last=null;
+function calc(){
+ const gd=D($('#goDate').value||'2026-12-29'),bd=D($('#backDate').value||'2027-01-03');
+ if(!gEdited.go)$('#gGo').value=gasBase(gd);
+ if(!gEdited.back)$('#gBack').value=gasBase(bd);
+ $('#gGoHint').textContent=gasNote(gd);$('#gBackHint').textContent=gasNote(bd);
+ const dm=$('#dateMsg');dm.textContent=bd<gd?'帰る日が行く日より前になっています。':`${md(gd)}(${WD[gd.getDay()]})に出て ${md(bd)}(${WD[bd.getDay()]})に戻る ${Math.round((bd-gd)/864e5)}泊`;
+
+ const nA=num('nA'),nC=num('nC'),nI=num('nI');
+ // car
+ const km=num('km'),kmpl=Math.max(num('kmpl'),1);
+ const lit=km/kmpl;
+ const gasGo=lit*num('gGo'),gasBack=lit*num('gBack');
+ const toll=num('toll'),tollGo=toll,tollBack=toll;
+ const carExtra=num('carExtra');
+ const car=gasGo+gasBack+tollGo+tollBack+carExtra;
+ // rail
+ const fare=num('fare');const sg=seasonAdd(gd),sb=seasonAdd(bd);
+ const adultGo=fare+sg.v,adultBack=fare+sb.v;
+ const childGo=half10(fare)+sg.v/2,childBack=half10(fare)+sb.v/2;
+ const railA=nA*(adultGo+adultBack),railC=nC*(childGo+childBack);
+ const railExtra=num('railExtra'),railLocal=num('railLocal');
+ const rail=railA+railC+railExtra+railLocal;
+ const ppl=nA+nC+nI;
+ last={gd,bd,nA,nC,nI,car,rail,gasGo,gasBack,toll,carExtra,railA,railC,sg,sb,lit};
+
+ // verdict
+ const diff=rail-car,v=$('#verdict');
+ if(nA+nC===0){v.innerHTML='<p>人数を入れてください。</p>'}
+ else{
+  const cheaper=diff>0?'car':'rail',abs=Math.abs(diff);
+  v.innerHTML=`<div class="stampbig ${cheaper}">${cheaper==='car'?'車':'新幹線'}<br>が安い<b>${(abs/10000).toFixed(1)}万円</b></div>
+  <p><span class="big">往復で${cheaper==='car'?'車':'新幹線'}が <span style="color:var(--${cheaper==='car'?'car':'rail'})">${yen(abs)}</span> 安い</span><br>
+  車 ${yen(car)}(1人あたり ${yen(car/Math.max(ppl,1))}) / 新幹線 ${yen(rail)}(1人あたり ${yen(rail/Math.max(ppl,1))})</p>`;
+ }
+ $('#rCar').innerHTML=`<h3><span>車</span><span>往復</span></h3>
+  <div class="ln"><span>ガソリン 行き ${lit.toFixed(1)}L×${num('gGo')}円</span><span>${yen(gasGo)}</span></div>
+  <div class="ln"><span>ガソリン 帰り ${lit.toFixed(1)}L×${num('gBack')}円</span><span>${yen(gasBack)}</span></div>
+  <div class="ln"><span>高速 行き ${md(gd)}</span><span>${yen(tollGo)}</span></div>
+  <div class="ln"><span>高速 帰り ${md(bd)}</span><span>${yen(tollBack)}</span></div>
+  ${carExtra?`<div class="ln"><span>駐車場・その他</span><span>${yen(carExtra)}</span></div>`:''}
+  <div class="tot"><span>合計</span><span>${yen(car)}</span></div>
+  <div class="pp">人数が増えても変わらない</div>`;
+ $('#rRail').innerHTML=`<h3><span>新幹線</span><span>往復</span></h3>
+  <div class="ln"><span>大人 行き ${md(gd)} ${sg.known?seasonLabel(sg.v):'区分要確認'}</span><span>${yen(adultGo)}×${nA}</span></div>
+  <div class="ln"><span>大人 帰り ${md(bd)} ${sb.known?seasonLabel(sb.v):'区分要確認'}</span><span>${yen(adultBack)}×${nA}</span></div>
+  ${nC?`<div class="ln"><span>子ども 行き(約半額)</span><span>${yen(childGo)}×${nC}</span></div><div class="ln"><span>子ども 帰り(約半額)</span><span>${yen(childBack)}×${nC}</span></div>`:''}
+  ${nI?`<div class="ln sub"><span>幼児 ${nI}人(席なし)</span><span>0円</span></div>`:''}
+  ${railExtra?`<div class="ln"><span>家・実家と駅のあいだ</span><span>${yen(railExtra)}</span></div>`:''}
+  ${railLocal?`<div class="ln"><span>現地の移動</span><span>${yen(railLocal)}</span></div>`:''}
+  <div class="tot"><span>合計</span><span>${yen(rail)}</span></div>
+  <div class="pp">1人増えるごとに大人 ${yen(adultGo+adultBack)}</div>`;
+
+ // flags
+ const fl=[];
+ [['行き',gd],['帰り',bd]].forEach(([l,d])=>{const h=holDisc(d);
+  if(h==='x')fl.push(`<span class="pill ng">${l} ${md(d)}</span> 休日割引の対象外の日です。入れた高速料金は割引なしの額のままで合っています。`);
+  else if(h==='ok')fl.push(`<span class="pill ok">${l} ${md(d)}</span> 土日祝で休日割引が使える日です(地方部の区間で約3割引)。料金検索で日付を指定すると、高速料金が下がることがあります。`);
+ });
+ [['行き',gd,sg],['帰り',bd,sb]].forEach(([l,d,s])=>{if(!s.known&&$('#season').value==='auto')fl.push(`<span class="pill w">${l} ${md(d)}</span> この日の指定席の区分は確認できていないので通常期で計算しました。公式のシーズン別カレンダーで確かめてください。`)});
+ if($('#line').value==='central'&&$('#season').value==='none'){const inN=d=>key(d)>='2026-12-25'&&key(d)<='2027-01-05';if(inN(gd)||inN(bd))fl.push('<span class="pill r">のぞみ</span> 12/25〜1/5 の「のぞみ」は全席指定で自由席がありません。自由席で考えている場合は「ひかり」「こだま」か、指定席で計算し直してください。')}
+ if(key(bd)>='2027-01-01')fl.push('<span class="pill c">ガソリン</span> 1月以降の基準価格は未確定です。月5円程度の引き上げが続くと1月は180円前後になります。帰りの単価を変えて差を見てください。');
+ const tc=num('tCar'),tr=num('tRail'),dr=Math.max(num('drivers'),1);
+ if(tc&&tr){const extra=(tc-tr)*2;fl.push(`<span class="pill c">時間</span> 往復で車が ${extra>=0?extra.toFixed(1)+'時間長い':Math.abs(extra).toFixed(1)+'時間短い'}見込み。${dr===1&&tc>=4?'運転できる人が1人で片道4時間以上です。2時間ごとの休憩を前提に。':''}${Math.abs(diff)>0&&extra>0&&diff>0?` 車で浮く ${yen(diff)} を延びる時間で割ると、1時間あたり約 ${yen(diff/extra)} です。`:''}`)}
+ $('#flags').innerHTML=fl.map(x=>`<p class="note" style="margin:8px 0 0">${x}</p>`).join('');
+
+ // table
+ const per=adultGo+adultBack+0;
+ const extraR=railExtra+railLocal;
+ let be=null,rows='';const maxV=Math.max(car,extraR+per*6);
+ for(let n=1;n<=6;n++){const r=extraR+per*n,d=r-car;if(be===null&&d>0)be=n;
+  rows+=`<tr class="${n===nA+Math.round(nC/2)?'hit':''}"><td>${n}人</td><td>${yen(car)}</td><td>${yen(r)}</td><td style="color:var(--${d>0?'car':'rail'})">${d>0?'車が':'新幹線が'} ${yen(Math.abs(d))} 安い</td></tr>`}
+ $('#tbl tbody').innerHTML=rows;
+ $('#beNote').textContent=be===null?'この条件では6人まで新幹線のほうが安くなります。距離が長いか高速料金が高い区間です。':be===1?'この条件では1人でも車のほうが安くなります。':`この条件では大人${be}人から車のほうが安くなります(緑の行が入力した人数に近い行)。`;
+
+ buildShare();
+ try{const s={};F.forEach(id=>s[id]=$('#'+id).value);s._gEdited=gEdited;localStorage.setItem(LS,JSON.stringify(s))}catch(e){}
+ drawCal();
+}
+
+// calendar
+let calM=null,pick=0;
+function drawCal(){
+ if(!calM){const g=D($('#goDate').value||'2026-12-29');calM=new Date(g.getFullYear(),g.getMonth(),1)}
+ $('#calTitle').textContent=`${calM.getFullYear()}年${calM.getMonth()+1}月`;
+ const c=$('#cal');let h=[...WD].map(w=>`<div class="h">${w}</div>`).join('');
+ const first=calM.getDay(),days=new Date(calM.getFullYear(),calM.getMonth()+1,0).getDate();
+ for(let i=0;i<first;i++)h+='<div></div>';
+ const g=$('#goDate').value,b=$('#backDate').value,line=$('#line').value;
+ for(let d=1;d<=days;d++){const dt=new Date(calM.getFullYear(),calM.getMonth(),d),k=key(dt),w=dt.getDay();
+  const hd=holDisc(dt),s=SEASON[line](k);
+  const cls=[HOL[k]?'hol':'',w===0?'sun':'',w===6?'sat':'',k===g?'go':'',k===b?'back':''].join(' ');
+  let mk='';
+  if(hd==='x')mk+='<span class="mk x">割引×</span>';
+  if(s===400)mk+='<span class="mk s4">+400</span>';else if(s===200)mk+='<span class="mk s2">+200</span>';else if(s===null&&k>='2026-12-19'&&k<='2027-01-17')mk+='<span class="mk q">要確認</span>';
+  mk+=`<span class="mk g">${k<'2027-01-01'?gasBase(dt):'未定'}</span>`;
+  const lab=`${md(dt)}${HOL[k]?' '+HOL[k]:''}${k===g?' 行く日':''}${k===b?' 帰る日':''}`;
+  h+=`<button type="button" class="${cls}" data-k="${k}" aria-label="${lab}"><span class="d">${d}${k===g?' 行':k===b?' 帰':''}</span>${mk}</button>`}
+ c.innerHTML=h;
+}
+$('#cal').addEventListener('click',e=>{const t=e.target.closest('button[data-k]');if(!t)return;const k=t.dataset.k;
+ if(pick===0){$('#goDate').value=k;gEdited.go=false;if($('#backDate').value<k){$('#backDate').value=k;gEdited.back=false}pick=1}
+ else{if(k<$('#goDate').value){$('#goDate').value=k;gEdited.go=false}else{$('#backDate').value=k;gEdited.back=false;pick=0}}
+ calc()});
+$('#calPrev').addEventListener('click',()=>{calM=new Date(calM.getFullYear(),calM.getMonth()-1,1);drawCal()});
+$('#calNext').addEventListener('click',()=>{calM=new Date(calM.getFullYear(),calM.getMonth()+1,1);drawCal()});
+
+$('#gGo').addEventListener('input',()=>gEdited.go=true);
+$('#gBack').addEventListener('input',()=>gEdited.back=true);
+['goDate','backDate'].forEach(id=>$('#'+id).addEventListener('change',()=>{gEdited[id==='goDate'?'go':'back']=false;calM=null}));
+F.forEach(id=>$('#'+id).addEventListener('input',calc));
+$('#line').addEventListener('change',calc);$('#season').addEventListener('change',calc);
+
+// share
+const URL_='https://alternativestudio2021-collab.github.io/daily-launch-sites/day047-kisei-sagaku/';
+const base='年末年始の帰省、車と新幹線で往復いくら違うか計算できる差額帳。ガソリン補助の縮小(12/17に175円)、高速の休日割引が使えない日、指定席の繁忙期も日付から入ります。 '+URL_;
+$('#shareText').value=base;
+$('#lineBtn').href='https://line.me/R/share?text='+encodeURIComponent(base);
+$('#xBtn').href='https://twitter.com/intent/tweet?text='+encodeURIComponent(base);
+function buildShare(){}
+$('#copyBtn').addEventListener('click',()=>{if(!last)return;const L=last;
+ const t=`帰省の比べ(${md(L.gd)}〜${md(L.bd)}、大人${L.nA}・子ども${L.nC}${L.nI?'・幼児'+L.nI:''})
+車:${yen(L.car)}(ガソリン${yen(L.gasGo+L.gasBack)}、高速${yen(L.toll*2)}${L.carExtra?'、その他'+yen(L.carExtra):''})
+新幹線:${yen(L.rail)}
+差:${L.rail>L.car?'車が':'新幹線が'}${yen(Math.abs(L.rail-L.car))}安い
+${URL_}`;
+ try{navigator.clipboard.writeText(t);$('#copyBtn').textContent='コピーしました'}catch(e){$('#shareText').value=t;$('#shareText').select()}});
+
+calc();
+})();
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "59431ea6e48b47b49215d824ddbbe573"}'></script><!-- End Cloudflare Web Analytics -->
+</body></html>
