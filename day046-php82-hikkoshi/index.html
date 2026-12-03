@@ -13,6 +13,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"PHP 8.2はいつまで使えますか?","acceptedAnswer":{"@type":"Answer","text":"PHP 8.2のセキュリティサポートは2026年12月31日で終わります。2027年以降に見つかった脆弱性には公式の修正版が出ません。サイトが急に止まるわけではありませんが、年内に8.3以上へ切り替える計画を立ててください。"}},
 {"@type":"Question","name":"8.3と8.4、どちらに上げればよいですか?","acceptedAnswer":{"@type":"Answer","text":"PHP 8.3のセキュリティサポートは2027年12月31日まで、8.4は2028年12月31日まで、8.5は2029年12月31日までです。WordPressは6.4以上で8.3、6.8以上で8.4、6.9以上で8.5を正式に対応としています。8.2からの差が小さいのは8.3ですが、来年もう一度上げる手間を考えると、WordPressが6.8以上なら8.4も選べます。"}},
+{"@type":"Question","name":"11月に出たPHP 8.6に上げてもいいですか?","acceptedAnswer":{"@type":"Answer","text":"PHP 8.6.0は2026年11月19日に公開されました。同じ日に8.2.36・8.3.37・8.4.28・8.5.13のセキュリティ修正版も出ています。WordPressの対応表に8.6が正式対応として載るまでは、8.3〜8.5を選ぶほうが無難です。年内に8.2を使う間は、番号が8.2.36以上かを確かめてください。"}},
 {"@type":"Question","name":"レンタルサーバーが自動で上げてくれますか?","acceptedAnswer":{"@type":"Answer","text":"同じ系列の小さな更新(8.2.xの番号)はサーバー会社が行うことが多い一方、8.2から8.3のような系列をまたぐ切り替えは、利用者が管理画面で行う形が一般的です。エックスサーバーのマニュアルにも、稼働中のサイトのPHPバージョンは自動では変わらないとあります。"}},
 {"@type":"Question","name":"切り替えて表示が崩れたら、どうやって戻しますか?","acceptedAnswer":{"@type":"Answer","text":"多くのレンタルサーバーでは、切り替えたのと同じ画面で元の版を選び直せば戻ります。戻す前に、どの画面でどの版から変えたかを控えておくと迷いません。このページの『戻し方メモ』に書いて印刷しておけます。"}},
 {"@type":"Question","name":"WordPressを使っていないサイトも関係ありますか?","acceptedAnswer":{"@type":"Answer","text":"関係があります。PHPで動くもの(EC-CUBE、Laravel、自作のフォームなど)はすべて、PHPのサポート期限の影響を受けます。WordPressの対応表の代わりに、それぞれの対応バージョンを作者や制作会社に確かめてください。"}}
@@ -145,7 +146,7 @@ footer{color:var(--sub);font-size:13px;margin-top:24px}
   <p class="lead">PHPは各版とも、公開から2年が通常のサポート、その後の約2年がセキュリティ修正だけの期間です。棒が切れたところで修正が止まります。</p>
   <div class="tl" id="tl"></div>
   <div class="legend"><span><i style="background:var(--teal)"></i>通常のサポート</span><span><i style="background:color-mix(in srgb,var(--teal) 55%,var(--hair))"></i>セキュリティ修正だけ</span><span><i style="background:var(--ng)"></i>終了済み</span></div>
-  <p class="note">日付はPHP公式のサポート表に沿った各種まとめ(endoflife.date など)による。8.1 は 2025年12月31日に終了済み、8.1 以前には10月のPHP2Shellの修正も出ていません。[出典 1・2]</p>
+  <p class="note">日付はPHP公式のサポート表に沿った各種まとめ(endoflife.date など)による。8.1 は 2025年12月31日に終了済み、8.1 以前には10月のPHP2Shellの修正も出ていません。11月19日に新しい 8.6.0 も出ましたが、WordPressの対応表に正式対応として載るまでは、この図と判定は 8.3〜8.5 を上げ先として扱います。[出典 1・2・11・17]</p>
 </section>
 
 <section class="card">
@@ -226,6 +227,7 @@ footer{color:var(--sub);font-size:13px;margin-top:24px}
   <h2><span class="n">08</span>よくある質問</h2>
   <details><summary>PHP 8.2はいつまで使えますか?</summary><p>2026年12月31日でセキュリティサポートが終わります。1月1日にサイトが止まるわけではありませんが、その後に見つかった脆弱性は公式には直りません。10月のPHP2Shellのような重大な穴が来年出たとき、8.2には修正版が出ない、ということです。[出典 1・2]</p></details>
   <details><summary>8.3と8.4、どちらに上げればよいですか?</summary><p>期限は 8.3 が2027年12月31日、8.4 が2028年12月31日、8.5 が2029年12月31日。WordPressは 6.4 以上で 8.3、6.8 以上で 8.4、6.9 以上で 8.5 を正式対応としています。8.2 からの変更が小さいのは 8.3 ですが、来年また上げる手間を考えると、WordPressが 6.8 以上なら 8.4 も候補です。WordPressのホスティング向けの手引きは本番に 8.4 以上を勧めています。[出典 8・9]</p></details>
+  <details><summary>11月に出た PHP 8.6 に上げてもいいですか?</summary><p>PHP 8.6.0 は2026年11月19日に公開されました。同じ日に 8.2.36・8.3.37・8.4.28・8.5.13 のセキュリティ修正版も出ています。WordPressは新しい版を出たあとで順に正式対応とするので、対応表(出典 11)に 8.6 が載るまでは 8.3〜8.5 を選ぶほうが無難です。年内に 8.2 を使う間は、番号が 8.2.36 以上かをサーバーの管理画面かサイトヘルスで確かめてください。[出典 11・17・18]</p></details>
   <details><summary>レンタルサーバーが自動で上げてくれますか?</summary><p>8.2.xの番号の更新はサーバー会社が行うことが多い一方、8.2 から 8.3 のような系列をまたぐ切り替えは利用者が行う形が一般的です。エックスサーバーのマニュアルにも、稼働中のサイトの版は自動で変わらないとあります。[出典 3・12]</p></details>
   <details><summary>切り替えて表示が崩れたら?</summary><p>同じ画面で元の版に戻すのが最初の手です。そのうえで、崩れたページに使っているプラグインやテーマを特定し、更新するか、配布元に対応を聞きます。05 の戻し方メモを先に書いておくと迷いません。</p></details>
   <details><summary>WordPressを使っていないサイトも関係ありますか?</summary><p>あります。EC-CUBE、Laravel、自作のお問い合わせフォームなど、PHPで動くものはすべて対象です。WordPressの対応表の代わりに、それぞれの対応版を作者・制作会社に確かめてください。</p></details>
@@ -234,7 +236,7 @@ footer{color:var(--sub);font-size:13px;margin-top:24px}
 <section class="card noprint">
   <h2><span class="n">09</span>ほかの道具</h2>
   <ul class="others">
-    <li><a href="../day013-php-tenken/">PHP2Shell 点検票(10月の重大な脆弱性)<span>修正版の番号と、置き場所ごとの確認。いまの番号が 8.2.35 以上かも見られます(更新停止)</span></a></li>
+    <li><a href="../day013-php-tenken/">PHP2Shell 点検票(10月の重大な脆弱性)<span>修正版の番号と、置き場所ごとの確認。10月の修正版は 8.2.35。11月19日の修正で、いまの8.2系の最新は 8.2.36 です(更新停止)</span></a></li>
     <li><a href="../day036-roei-kasane/">2026年の大型漏えい 重ね合わせ帳<span>自分の情報がどの漏えいに重なっているかを整理</span></a></li>
     <li><a href="../day040-tsuho-junbi/">公益通報 12/1改正 小さな会社の見直し帳<span>年内に見直す社内ルールをもう1つ</span></a></li>
   </ul>
@@ -259,6 +261,8 @@ footer{color:var(--sub);font-size:13px;margin-top:24px}
     <li><a href="https://innovatopia.jp/cyber-security/cyber-security-news/121431/" rel="noopener">innovaTopia「PHP 8.1以下のWordPressを8.3以上へ 切り替え手順とサポート期限」</a></li>
     <li><a href="https://www.biz.ne.jp/matome/2003545/" rel="noopener">比較ビズ「WordPressのPHPをバージョンアップする方法」</a></li>
     <li><a href="https://cielo-design.com/blog/php-8-2-end-of-support-2026-12-31/" rel="noopener">cielo design「PHPを上げたら画面にエラーが出た」</a></li>
+    <li><a href="https://www.php.net/releases/8_6_0.php" rel="noopener">PHP 8.6.0 Release Announcement(php.net、2026年11月19日)</a></li>
+    <li><a href="https://www.phoronix.com/news/PHP-8.6-Released" rel="noopener">Phoronix「PHP 8.6 Released」(8.2.36・8.3.37・8.4.28・8.5.13 の同日公開)</a></li>
   </ol>
   <p class="note">2026年12月3日時点の情報です。法律・契約の判断や、個別のサイトの動作保証をするものではありません。サーバー会社の名前は案内のために挙げており、特定の会社を勧めるものではありません。</p>
 </section>
@@ -330,7 +334,7 @@ function judge(){
  if(sec<today){
    h+=`<div class="tagbox ng"><span class="t">期限切れ</span><h3>PHP <span class="mono">${php==='7.4'?'7.4 以前':php}</span> はサポート終了済み</h3><p>${x.sec.replace(/-/g,'/')} で修正が止まっています。10月のPHP2Shellの修正版も出ていません。8.2 を飛ばして、直接 8.3 以上へ上げてください。</p></div>`;
  }else if(php==='8.2'){
-   h+=`<div class="tagbox warn"><span class="t">あと${dl}日</span><h3>PHP <span class="mono">8.2</span> は12月31日で終了</h3><p>年内に 8.3 以上へ。いまの番号が 8.2.35 より前なら、10月の修正も当たっていない可能性があります(<a href="../day013-php-tenken/">Day 13</a>)。</p></div>`;
+   h+=`<div class="tagbox warn"><span class="t">あと${dl}日</span><h3>PHP <span class="mono">8.2</span> は12月31日で終了</h3><p>年内に 8.3 以上へ。切り替えまでの間は、番号が 11月19日のセキュリティ修正版 8.2.36 以上かも確かめてください。8.2.35 より前なら10月の修正も当たっていない可能性があります(<a href="../day013-php-tenken/">Day 13</a>)。</p></div>`;
  }else{
    h+=`<div class="tagbox ok"><span class="t">年内は対応不要</span><h3>PHP <span class="mono">${php}</span> は ${x.sec.replace(/-/g,'/')} まで</h3><p>今回の期限には当たりません。次に上げる時期をカレンダーに入れておけば十分です。</p></div>`;
  }
