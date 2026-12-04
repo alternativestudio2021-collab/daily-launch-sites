@@ -112,6 +112,7 @@ tr.hit td{background:var(--ok-soft)}
 .cal .mk{font-size:10px;border-radius:3px;padding:0 3px;width:max-content;max-width:100%}
 .mk.x{background:var(--stamp-soft);color:var(--stamp)}.mk.s4{background:var(--rail);color:#fff}.mk.s2{background:var(--rail-soft);color:var(--rail)}.mk.q{background:var(--hair);color:var(--sub)}
 .mk.g{color:var(--car);font-family:var(--m)}
+.mk.j{border:1px solid var(--car);color:var(--car)}
 :root[data-theme="dark"] .mk.s4{color:#0d1428}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .mk.s4{color:#0d1428}}
 .calhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 6px;flex-wrap:wrap}
@@ -241,6 +242,7 @@ footer{margin-top:36px;font-size:13px;color:var(--sub);border-top:1px solid var(
     <span><span class="mk s4">+400</span> 最繁忙期</span>
     <span><span class="mk s2">+200</span> 繁忙期</span>
     <span><span class="mk q">要確認</span> 区分未確認(通常期で計算)</span>
+    <span><span class="mk j">渋滞</span> NEXCOが渋滞に特に注意としている日</span>
     <span><span class="mk g">175</span> ガソリン基準価格</span>
   </div>
   <p class="note">指定席の区分は乗る路線(01で選んだもの)で表示します。区分を確認できたのは年末年始の中心の期間だけです。それ以外の日は公式のシーズン別カレンダーで確かめてください。</p>
@@ -253,7 +255,8 @@ footer{margin-top:36px;font-size:13px;color:var(--sub);border-top:1px solid var(
   <div class="box c"><b>深夜割引はまだ今の仕組み</b><br>0時〜4時にETCで走ると原則3割引。22時〜翌5時の「走った分だけ」への見直しは2026年度内の見通しと発表されましたが、変更日は未定です(11月17日時点)。眠いまま走る理由にはしないでください。</div>
   <div class="box r"><b>往復割引はもうない</b><br>JRの往復乗車券と往復割引(片道601km以上で1割引)は2026年3月13日で終わりました。JR東日本は3月に運賃を改定しています。</div>
   <div class="box r"><b>指定席の季節加算</b><br>最繁忙期+400円、繁忙期+200円。東海道・山陽は 12/29・30、1/2・3 が最繁忙期、12/25〜28・31、1/4 が繁忙期、1/1・1/5 は通常期と報じられています。JR東日本・北海道・北陸新幹線は 12/28〜1/6 が最繁忙期。「のぞみ」は 12/25〜1/5 は全席指定で、自由席はありません。</div>
-  <p class="note">年明けのUターンの渋滞は1月2日・3日がピーク、年末の下りは12月30日ごろに注意という予測が出ています(日本高速情報センター 12/3)。最新の渋滞予測はNEXCO各社の発表で確かめてください。</p>
+  <div class="box c"><b>渋滞に特に注意する日(NEXCO 12/1発表)</b><br>NEXCO各社が12月1日に出した年末年始(12/25〜1/4)の予測では、年末は12月25日(金)と30日(水)、年始は1月2日(土)・3日(日)が特に注意する日です。NEXCO東日本の区間では、下りの最大の渋滞は12月30日朝の関越道 高坂SA付近、上りは1月2日・3日の午後と予測されています。04のカレンダーに「渋滞」の印を付けました。この日に走るなら、片道の時間を多めに入れて比べてください。</div>
+  <p class="note">渋滞の予測は発表時点のものです。出発前にNEXCO各社の渋滞予測ガイドと当日の交通情報で確かめてください。</p>
 </section>
 
 <section class="card">
@@ -311,6 +314,8 @@ footer{margin-top:36px;font-size:13px;color:var(--sub);border-top:1px solid var(
     <li>NEXCO中日本 深夜割引の見直しについて https://www.c-nexco.co.jp/topics/2578.html</li>
     <li>JAFメイト「高速道路の深夜割引が2026年度以降に見直し」 https://jafmate.jp/car/traffic_topcs_20260315_1198813.html</li>
     <li>日本高速情報センター「渋滞予測2026-2027 年末年始の高速道路はいつ混む?」 https://jahic-etc.com/2026/12/03/jahic_26_12_3/</li>
+    <li>NEXCO東日本・中日本・西日本「年末年始期間の高速道路における渋滞予測について【全国版】」(2026/12/1) https://www.e-nexco.co.jp/pressroom/head_office/2026/1201/00016899.html</li>
+    <li>NEXCO東日本「年末年始期間の高速道路における渋滞予測について【NEXCO東日本版】」(2026/12/1) https://www.e-nexco.co.jp/pressroom/head_office/2026/1201/00016900.html</li>
     <li>LIMO「JR東日本は全体7.1%の運賃改定 12月28日〜1月6日の指定席は通常期より400円高い」 https://limo.media/articles/-/147738</li>
     <li>JR東海・JR西日本「2026年度における東海道・山陽新幹線『のぞみ』号を全席指定席として運行する期間について」 https://jr-central.co.jp/news/release/nws000001_00355.html</li>
     <li>JR東海 指定席券(季節による料金) https://railway.jr-central.co.jp/ticket-rule/rule44.html</li>
@@ -337,6 +342,7 @@ const WD='日月火水木金土';
 // 祝日(2026-12〜2027-01)
 const HOL={'2027-01-01':'元日','2027-01-11':'成人の日'};
 // 休日割引の対象外(NEXCO 2026年度カレンダー)
+const JAM=new Set(['2026-12-25','2026-12-30','2027-01-02','2027-01-03']);// NEXCO 12/1発表 渋滞に特に注意する日
 const NOHOL=new Set(['2026-12-26','2026-12-27','2027-01-01','2027-01-02','2027-01-03','2027-01-09','2027-01-10','2027-01-11']);
 function holDisc(d){const k=key(d),w=d.getDay();const off=(w===0||w===6||HOL[k]);if(!off)return 'wd';return NOHOL.has(k)?'x':'ok'}
 // 指定席の季節区分(確認できた範囲のみ)
@@ -425,6 +431,7 @@ function calc(){
   else if(h==='ok')fl.push(`<span class="pill ok">${l} ${md(d)}</span> 土日祝で休日割引が使える日です(地方部の区間で約3割引)。料金検索で日付を指定すると、高速料金が下がることがあります。`);
  });
  [['行き',gd,sg],['帰り',bd,sb]].forEach(([l,d,s])=>{if(!s.known&&$('#season').value==='auto')fl.push(`<span class="pill w">${l} ${md(d)}</span> この日の指定席の区分は確認できていないので通常期で計算しました。公式のシーズン別カレンダーで確かめてください。`)});
+ [['行き',gd],['帰り',bd]].forEach(([l,d])=>{if(JAM.has(key(d)))fl.push(`<span class="pill w">${l} ${md(d)}</span> NEXCOが渋滞に特に注意としている日です。車の片道の時間を多めに入れて比べてください。`)});
  if($('#line').value==='central'&&$('#season').value==='none'){const inN=d=>key(d)>='2026-12-25'&&key(d)<='2027-01-05';if(inN(gd)||inN(bd))fl.push('<span class="pill r">のぞみ</span> 12/25〜1/5 の「のぞみ」は全席指定で自由席がありません。自由席で考えている場合は「ひかり」「こだま」か、指定席で計算し直してください。')}
  if(key(bd)>='2027-01-01')fl.push('<span class="pill c">ガソリン</span> 1月以降の基準価格は未確定です。月5円程度の引き上げが続くと1月は180円前後になります。帰りの単価を変えて差を見てください。');
  const tc=num('tCar'),tr=num('tRail'),dr=Math.max(num('drivers'),1);
@@ -459,9 +466,10 @@ function drawCal(){
   const cls=[HOL[k]?'hol':'',w===0?'sun':'',w===6?'sat':'',k===g?'go':'',k===b?'back':''].join(' ');
   let mk='';
   if(hd==='x')mk+='<span class="mk x">割引×</span>';
+  if(JAM.has(k))mk+='<span class="mk j">渋滞</span>';
   if(s===400)mk+='<span class="mk s4">+400</span>';else if(s===200)mk+='<span class="mk s2">+200</span>';else if(s===null&&k>='2026-12-19'&&k<='2027-01-17')mk+='<span class="mk q">要確認</span>';
   mk+=`<span class="mk g">${k<'2027-01-01'?gasBase(dt):'未定'}</span>`;
-  const lab=`${md(dt)}${HOL[k]?' '+HOL[k]:''}${k===g?' 行く日':''}${k===b?' 帰る日':''}`;
+  const lab=`${md(dt)}${HOL[k]?' '+HOL[k]:''}${JAM.has(k)?' 渋滞注意日':''}${k===g?' 行く日':''}${k===b?' 帰る日':''}`;
   h+=`<button type="button" class="${cls}" data-k="${k}" aria-label="${lab}"><span class="d">${d}${k===g?' 行':k===b?' 帰':''}</span>${mk}</button>`}
  c.innerHTML=h;
 }
