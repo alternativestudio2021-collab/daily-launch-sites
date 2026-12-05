@@ -245,7 +245,7 @@ footer{margin-top:30px;font-size:13px;color:var(--sub);border-top:1px solid var(
 
 <section id="s9">
   <h2><span class="n">09</span>出典</h2>
-  <p class="note">2026年12月5日に確認。自治体やポータルの年末の受付は、12月に入ってから追加で告知されることがあります。</p>
+  <p class="note">2026年12月5日に確認(夕方に山梨県の2件を追加)。自治体やポータルの年末の受付は、12月に入ってから追加で告知されることがあります。</p>
   <ol class="src">
     <li><a href="https://www.pref.kagawa.lg.jp/seisaku/furusatonouzei/nenmatuuketuke.html">香川県「令和8年末の申込み受付について」(12/31までに決済完了、納付書・口座振込は12/16必着の申込、オンライン決済は12/31 23:59)</a></li>
     <li><a href="https://www.pref.yamanashi.jp/documents/4935/r8_kifu.pdf">山梨県 令和8年 寄附申出書(12/4以降の納付書払いの申出は翌年扱いの場合あり)</a></li>
@@ -265,6 +265,8 @@ footer{margin-top:30px;font-size:13px;color:var(--sub);border-top:1px solid var(
     <li><a href="https://www.freee.co.jp/kb/kb-trend/hometown-tax-2026-revision/">freee ふるさと納税 2026年10月の改正(寄附者の控除の計算は変わらない)</a></li>
     <li><a href="https://media.moneyforward.com/articles/10936">マネーフォワード ふるさと納税の改正(2025年10月のポータルのポイント還元禁止)</a></li>
     <li><a href="https://www.smbc-card.com/nyukai/magazine/tips/furusato_credit.jsp">三井住友カード ふるさと納税はクレジットカードで支払える(カード名義)</a></li>
+    <li><a href="https://www.pref.yamanashi.jp/furusato-tax/nenmatsunennshi.html">山梨県 ふるさと納税の年末年始の取扱い(12/31までに入金が完了した寄附が対象、納付書払いは早めに)</a></li>
+    <li><a href="https://www.pref.yamanashi.jp/furusato-tax/98568178958.html">山梨県 ふるさと納税の申し込み(ワンストップのオンライン申請はチョイスのアプリ、自治体マイページ・ふるまどは受付なし)</a></li>
     <li><a href="https://www.post.japanpost.jp/notification/productinformation/2026/0313_01.html">日本郵便 2027年の祝日等の配達(1月2日は配達休止)</a></li>
   </ol>
 </section>
@@ -387,11 +389,12 @@ function proc(){
   }else{
     if(kk==='unk')h.push(`<div class="box">確定申告をするか分からない場合:医療費控除・住宅ローン控除の1年目・副業の所得20万円超・年収2,000万円超などで確定申告をすると、ワンストップは無効になり、確定申告に寄附を書くことになります。出したあとで確定申告することになっても、確定申告に寄附を書けば控除は受けられます。</div>`);
     if(way==='online'){
-      h.push(`<div class="box ok"><b>オンライン:2027年1月10日(日) 23:59 まで</b>(多くのポータル・自治体の案内)。マイナンバーカードと、2種類のパスワード(券面事項入力補助用の数字4桁、署名用電子証明書の英数字6〜16桁)が要ります。パスワードを忘れたら住民票のある市区町村の窓口で再設定しますが、役所は12/29〜1/3休みなので<b>年内に一度ログインできるか試しておく</b>のが安全です。</div>`);
+      h.push(`<div class="box ok"><b>オンライン:2027年1月10日(日) 23:59 まで</b>(多くのポータル・自治体の案内)。マイナンバーカードと、2種類のパスワード(券面事項入力補助用の数字4桁、署名用電子証明書の英数字6〜16桁)が要ります。パスワードを忘れたら住民票のある市区町村の窓口で再設定しますが、役所は12/29〜1/3休みなので<b>年内に一度ログインできるか試しておく</b>のが安全です。<br>オンラインで受け付ける窓口(ポータルの申請、自治体マイページ、ふるまど、チョイスのアプリなど)は寄附先ごとに違います。たとえば山梨県は自治体マイページとふるまどを受け付けず、チョイスのアプリでの申請を案内しています。寄附先の案内で使える窓口を先に確かめてください。</div>`);
     }else{
       h.push(`<div class="box"><b>紙:2027年1月10日(日)必着</b>(届いた日で判定。消印は関係なし)。1/12(火)まで受け付ける自治体もありますが、確かめられない場合は1/10で考えてください。<br>普通郵便は土日祝日に配達されません。1/2(土)・1/3(日)も配達なし。<b>平日に届く最後の日は1/8(金)</b>です。</div>`);
       h.push(`<table><tbody>
         <tr><td class="d">〜12/25(金)</td><td>年内に投函。いちばん安全</td></tr>
+        <tr><td class="d">12/26(土)〜1/1(金)</td><td>出してもよいが、1/2(土)・1/3(日)は普通郵便の配達がないので、着くのは1/4(月)以降になることが多い</td></tr>
         <tr><td class="d">1/4(月)〜1/5(火)</td><td>普通郵便で1/8(金)着をねらう最後の目安(普通郵便は出してから届くまで数日かかる)</td></tr>
         <tr><td class="d">1/6(水)〜1/8(金)</td><td>速達で。速達は土日祝日も配達されます</td></tr>
         <tr><td class="d">1/9(土)以降</td><td>郵送は危ない。オンライン申請に切り替えを</td></tr></tbody></table>`);
