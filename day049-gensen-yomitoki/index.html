@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>源泉徴収票の読みとき帳 2026年分|年末調整の検算と、医療費控除であといくら戻るか</title>
+<meta name="description" content="12月の給与と一緒に配られる2026年分(令和8年分)の源泉徴収票。支払金額・給与所得控除後の金額・所得控除の額の合計額・源泉徴収税額の4つの数字を写すと、年末調整の税額を検算し、医療費控除やセルフメディケーション税制であといくら戻るかの目安と、確定申告が要るかを出します。">
+<link rel="canonical" href="https://alternativestudio2021-collab.github.io/daily-launch-sites/day049-gensen-yomitoki/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="源泉徴収票の読みとき帳 2026年分">
+<meta property="og:description" content="源泉徴収票の4つの数字から、年末調整の税額の検算と、医療費控除であといくら戻るかの目安、確定申告が要るかを出します。">
+<meta property="og:url" content="https://alternativestudio2021-collab.github.io/daily-launch-sites/day049-gensen-yomitoki/">
+<meta property="og:site_name" content="毎日ひとつの小さな道具箱">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"2026年分の源泉徴収票はいつもらえますか?","acceptedAnswer":{"@type":"Answer","text":"会社は年末調整のあと、翌年1月31日までに源泉徴収票を渡すことになっています。12月の給与明細と一緒に配る会社もあれば、1月に配る会社や、給与明細のサイトで電子交付する会社もあります。年の途中で退職した人には、退職後1か月以内に渡されます。"}},
+{"@type":"Question","name":"源泉徴収票の「支払金額」は手取りですか?","acceptedAnswer":{"@type":"Answer","text":"手取りではありません。税金や社会保険料が引かれる前の、1年間の給与と賞与の合計(額面)です。通勤手当のうち非課税の分は含まれません。"}},
+{"@type":"Question","name":"医療費控除でいくら戻りますか?","acceptedAnswer":{"@type":"Answer","text":"1年間に払った医療費から、保険などで補てんされた額と10万円(総所得金額等が200万円未満の人はその5%)を引いた額が医療費控除です。戻る所得税は、控除額にその人の所得税率(5〜45%)と102.1%をかけた額が目安で、翌年度の住民税も控除額の10%ほど下がります。源泉徴収票の数字から税率を出すと、目安が計算できます。"}},
+{"@type":"Question","name":"2026年分の確定申告はいつですか?","acceptedAnswer":{"@type":"Answer","text":"2027年2月16日(火)から3月15日(月)までです。税金を返してもらうだけの還付申告は、2027年1月1日から5年間出せます。"}}
+]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;700;800&family=Sometype+Mono:wght@500;700&display=swap">
+<style>
+/* 帳票の罫線と、事務机の上の付箋。紙は薄い水色がかった白、罫は藍、検算が合えば若草、ずれは橙 */
+:root{
+  --bg:#e9eef0; --paper:#fdfefe; --ink:#16232c; --sub:#56656f; --rule:#7f9bb0; --hair:#d6e0e7; --cell:#f4f8fa;
+  --ai:#1d4f78; --ai-soft:#dbe7f1; --ok:#2e7d4f; --ok-soft:#dcf0e2; --warn:#b8590f; --warn-soft:#fbe6d3;
+  --tag:#fff3a8; --tag-ink:#4a3f00; --link:#1a5fae;
+  --go:"M PLUS 1p","Hiragino Sans","Noto Sans JP",sans-serif;
+  --mo:"Sometype Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1519; --paper:#161f25; --ink:#e3ebf0; --sub:#9badb8; --rule:#5a7486; --hair:#26333c; --cell:#1b262d;
+  --ai:#8fc0ea; --ai-soft:#1a2c3b; --ok:#7fd49e; --ok-soft:#173022; --warn:#ffad6b; --warn-soft:#3a2413;
+  --tag:#4a4210; --tag-ink:#fff1a0; --link:#8fbfff; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1519; --paper:#161f25; --ink:#e3ebf0; --sub:#9badb8; --rule:#5a7486; --hair:#26333c; --cell:#1b262d;
+  --ai:#8fc0ea; --ai-soft:#1a2c3b; --ok:#7fd49e; --ok-soft:#173022; --warn:#ffad6b; --warn-soft:#3a2413;
+  --tag:#4a4210; --tag-ink:#fff1a0; --link:#8fbfff; color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--go);line-height:1.8;font-size:16px}
+a{color:var(--link)}
+.wrap{max-width:880px;margin:0 auto;padding:28px 16px 64px;display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
+header.head{background:var(--paper);border:2px solid var(--rule);padding:20px 18px 18px;position:relative}
+header.head .kicker{font-family:var(--mo);font-size:12px;letter-spacing:.12em;color:var(--ai);display:flex;flex-wrap:wrap;gap:6px 14px}
+h1{font-size:clamp(25px,5.4vw,38px);line-height:1.3;margin:8px 0 10px;font-weight:800;text-wrap:balance}
+h1 small{display:block;font-size:.5em;font-weight:700;color:var(--sub);margin-top:4px}
+.lead{margin:0;color:var(--sub)}
+.stamp{position:absolute;right:14px;top:-12px;background:var(--tag);color:var(--tag-ink);font-size:12px;font-weight:700;padding:3px 10px;transform:rotate(2deg);box-shadow:0 1px 0 rgba(0,0,0,.15)}
+section{background:var(--paper);border:1px solid var(--hair);padding:20px 18px}
+h2{margin:0 0 12px;font-size:21px;line-height:1.4;display:flex;gap:10px;align-items:baseline}
+h2 .n{font-family:var(--mo);font-size:13px;color:#fff;background:var(--ai);padding:1px 7px;flex:none}
+h3{font-size:16px;margin:18px 0 6px}
+p{margin:0 0 10px}
+.note{font-size:14px;color:var(--sub)}
+/* 帳票風の入力 */
+.slip{border:2px solid var(--rule);display:grid;grid-template-columns:repeat(4,1fr)}
+.slip .c{border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:8px 8px 10px;background:var(--cell);min-width:0}
+.slip .c:nth-child(4n){border-right:0}
+.slip .c.w2{grid-column:span 2}
+.slip label{display:block;font-size:12px;color:var(--ai);font-weight:700;line-height:1.4;min-height:2.8em}
+.slip .lab2{font-weight:400;color:var(--sub)}
+.slip input{width:100%;font-family:var(--mo);font-size:18px;text-align:right;border:0;border-bottom:1px dashed var(--rule);background:transparent;color:var(--ink);padding:4px 2px;min-width:0}
+.slip input:focus{outline:2px solid var(--ai);outline-offset:2px}
+.slip .yen{font-size:11px;color:var(--sub);text-align:right}
+.slip .c.opt{background:var(--paper)}
+@media (max-width:620px){.slip{grid-template-columns:1fr 1fr}.slip .c:nth-child(4n){border-right:1px solid var(--rule)}.slip .c:nth-child(2n){border-right:0}.slip .c.w2{grid-column:span 2}}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+.chk{display:flex;gap:8px;align-items:flex-start;font-size:15px;padding:6px 0;border-bottom:1px dotted var(--hair)}
+.chk input{margin-top:6px;flex:none;width:18px;height:18px}
+.btn{font-family:var(--go);font-size:15px;font-weight:700;border:2px solid var(--ai);background:var(--ai);color:#fff;padding:8px 16px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ai)}
+.out{margin-top:14px;display:grid;gap:10px}
+.card{border-left:6px solid var(--ai);background:var(--ai-soft);padding:12px 14px}
+.card.ok{border-color:var(--ok);background:var(--ok-soft)}
+.card.warn{border-color:var(--warn);background:var(--warn-soft)}
+.card b.big{font-family:var(--mo);font-size:26px;display:block;line-height:1.3}
+.calc{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}
+.calc td{border-bottom:1px solid var(--hair);padding:6px 4px;vertical-align:top}
+.calc td:last-child{text-align:right;font-family:var(--mo);white-space:nowrap}
+.tbl-wrap{overflow-x:auto}
+table.rate{border-collapse:collapse;font-size:14px;min-width:420px;width:100%}
+table.rate th,table.rate td{border:1px solid var(--rule);padding:5px 8px;text-align:right;font-family:var(--mo)}
+table.rate th{background:var(--ai-soft);font-family:var(--go);text-align:center}
+ul.plain{margin:0;padding-left:1.2em}
+ul.plain li{margin:4px 0}
+.map{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:15px}
+.map dt{font-weight:700;color:var(--ai)}
+.map dd{margin:0}
+details{border-top:1px solid var(--hair);padding:8px 0}
+summary{cursor:pointer;font-weight:700}
+.links{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.links a{display:block;border:1px solid var(--hair);padding:10px 12px;text-decoration:none;color:var(--ink)}
+.links a span{display:block;font-size:13px;color:var(--sub)}
+.pr{border:1px dashed var(--rule)}
+.pr .tagpr{display:inline-block;font-size:12px;font-weight:700;border:1px solid var(--sub);color:var(--sub);padding:0 6px;margin-right:6px}
+textarea{width:100%;min-height:120px;font-family:var(--go);font-size:14px;border:1px solid var(--rule);background:var(--cell);color:var(--ink);padding:8px}
+ol.src{font-size:13px;padding-left:1.4em;margin:0;word-break:break-all}
+footer{font-size:13px;color:var(--sub)}
+</style>
+</head><body>
+<div class="wrap">
+<header class="head">
+  <span class="stamp">12月の給与と一緒に配られる紙</span>
+  <div class="kicker"><span>DAY 049</span><span>令和8年分(2026年分)</span><span>給与所得の源泉徴収票</span></div>
+  <h1>源泉徴収票の読みとき帳 2026年分<small>年末調整の検算と、医療費控除で「あといくら戻るか」</small></h1>
+  <p class="lead">2026年分は基礎控除が最大104万円に上がり、上がった分は12月の年末調整でまとめて精算されます(年収600万円なら所得税が3万6,700円少ないという試算もあります)。源泉徴収票の4つの数字をこの帳票に写すと、税額が計算どおりかを確かめ、医療費控除などであといくら戻るかの目安と、確定申告が要るかを出します。入れた数字はこの画面の中だけで計算し、どこにも送りません。</p>
+</header>
+
+<section id="s1">
+  <h2><span class="n">01</span>源泉徴収票のどこを見るか</h2>
+  <p>A6くらいの横長の紙(または給与明細サイトのPDF)の、上の段に並ぶ4つの枠だけを使います。</p>
+  <dl class="map">
+    <dt>支払金額</dt><dd>1年間の給与と賞与の合計(額面)。手取りではありません。非課税の通勤手当は入りません。</dd>
+    <dt>給与所得控除後の金額</dt><dd>支払金額から給与所得控除を引いた「給与所得」。給与だけの人は、これが医療費控除の5%基準に使う「総所得金額等」になります。2026年分は給与所得控除の最低額が74万円になりました。</dd>
+    <dt>所得控除の額の合計額</dt><dd>社会保険料・生命保険料・配偶者・扶養・基礎控除などの合計。</dd>
+    <dt>源泉徴収税額</dt><dd>年末調整で決まった1年分の所得税(復興特別所得税を含む)。「0」なら所得税はかかっていません。</dd>
+  </dl>
+  <p class="note" style="margin-top:10px">住宅ローン控除を受けている人は、中ほどの「住宅借入金等特別控除の額」も使います。下の段の「摘要」に「年調未済」などと書かれていたら、年末調整を受けていません(04の確定申告の分岐へ)。</p>
+</section>
+
+<section id="s2">
+  <h2><span class="n">02</span>数字を写して検算する</h2>
+  <div class="slip" role="group" aria-label="源泉徴収票の数字">
+    <div class="c"><label for="pay">支払金額</label><input id="pay" inputmode="numeric" autocomplete="off" placeholder="6000000"><div class="yen">円</div></div>
+    <div class="c"><label for="kyuyo">給与所得控除後の金額<span class="lab2">(調整控除後)</span></label><input id="kyuyo" inputmode="numeric" autocomplete="off" placeholder="4360000"><div class="yen">円</div></div>
+    <div class="c"><label for="kojo">所得控除の額の合計額</label><input id="kojo" inputmode="numeric" autocomplete="off" placeholder="2000000"><div class="yen">円</div></div>
+    <div class="c"><label for="tax">源泉徴収税額</label><input id="tax" inputmode="numeric" autocomplete="off" placeholder="122500"><div class="yen">円</div></div>
+    <div class="c opt w2"><label for="jutaku">住宅借入金等特別控除の額<span class="lab2">(ない人は空欄)</span></label><input id="jutaku" inputmode="numeric" autocomplete="off"><div class="yen">円</div></div>
+    <div class="c opt w2"><label for="kiso">基礎控除の額<span class="lab2">(任意・確認用)</span></label><input id="kiso" inputmode="numeric" autocomplete="off"><div class="yen">円</div></div>
+  </div>
+  <div class="row"><button class="btn" id="go" type="button">検算する</button><button class="btn ghost" id="sample" type="button">例の数字を入れる</button></div>
+  <div class="out" id="out1" aria-live="polite"></div>
+</section>
+
+<section id="s3">
+  <h2><span class="n">03</span>あといくら戻るか(医療費・市販薬)</h2>
+  <p>家族のぶんも合わせて、2026年1月〜12月に払った額を入れます。生計を一にする家族の医療費は、税率の高い人がまとめて申告できます。</p>
+  <div class="slip" role="group" aria-label="医療費">
+    <div class="c w2"><label for="iryo">払った医療費の合計<span class="lab2">(通院・入院・処方薬・通院の交通費)</span></label><input id="iryo" inputmode="numeric" autocomplete="off"><div class="yen">円</div></div>
+    <div class="c w2"><label for="hoten">保険などで補てんされた額<span class="lab2">(高額療養費・入院給付金など)</span></label><input id="hoten" inputmode="numeric" autocomplete="off"><div class="yen">円</div></div>
+    <div class="c w2 opt"><label for="otc">対象の市販薬の購入額<span class="lab2">(レシートに★などの印がある薬)</span></label><input id="otc" inputmode="numeric" autocomplete="off"><div class="yen">円</div></div>
+    <div class="c w2 opt"><label for="kenshin">健診・予防接種を受けた<span class="lab2">(セルフメディケーションの条件)</span></label><select id="kenshin" style="font-size:16px;margin-top:6px;width:100%"><option value="1">受けた(会社の健診など)</option><option value="0">受けていない</option></select></div>
+  </div>
+  <div class="row"><button class="btn" id="go2" type="button">戻る額の目安を出す</button></div>
+  <div class="out" id="out2" aria-live="polite"></div>
+</section>
+
+<section id="s4">
+  <h2><span class="n">04</span>確定申告が要るか</h2>
+  <p>当てはまるものに印をつけてください。</p>
+  <div id="checks">
+    <label class="chk"><input type="checkbox" data-k="must" value="給与の収入が2,000万円を超える(年末調整の対象外)">給与の収入(支払金額)が2,000万円を超える</label>
+    <label class="chk"><input type="checkbox" data-k="must" value="給与以外の所得(副業・アフィリエイト・株の特定口座以外など)が20万円を超える">給与以外の所得(副業・フリマの事業的な販売など、収入から経費を引いた額)が20万円を超える</label>
+    <label class="chk"><input type="checkbox" data-k="must" value="2か所以上から給与をもらい、年末調整されなかった方の給与と給与以外の所得の合計が20万円を超える">2か所以上から給与をもらっていて、年末調整されなかった方の給与(と給与以外の所得)の合計が20万円を超える</label>
+    <label class="chk"><input type="checkbox" data-k="must" value="年の途中で退職し、年末調整を受けていない">年の途中で退職し、その後どこでも年末調整を受けていない(摘要に「年調未済」など)</label>
+    <label class="chk"><input type="checkbox" data-k="may" value="医療費控除・セルフメディケーション税制を使いたい">医療費控除・セルフメディケーション税制を使いたい(03で目安が出た)</label>
+    <label class="chk"><input type="checkbox" data-k="furusato" value="ふるさと納税をした">2026年にふるさと納税をした</label>
+    <label class="chk"><input type="checkbox" data-k="may" value="住宅ローン控除の1年目(2026年に入居)">住宅ローン控除の1年目(2026年に入居した)</label>
+    <label class="chk"><input type="checkbox" data-k="may" value="災害・盗難の損害がある(雑損控除)">災害や盗難で家や家財に損害があった(雑損控除)</label>
+  </div>
+  <div class="row"><button class="btn" id="go3" type="button">分岐を見る</button></div>
+  <div class="out" id="out3" aria-live="polite"></div>
+</section>
+
+<section id="s5">
+  <h2><span class="n">05</span>よくある読み違い</h2>
+  <details><summary>源泉徴収税額が0円なのはおかしい?</summary><p>2026年分は、給与の収入だけで所得控除が基礎控除などだけの人でも、収入が178万円までなら所得税はかかりません(基礎控除104万円+給与所得控除の最低額74万円)。住宅ローン控除で所得税がすべて差し引かれた場合も0円になります。その場合、控除しきれなかった分は翌年度の住民税から差し引かれる仕組みがあります。</p></details>
+  <details><summary>基礎控除の額が人によって違う</summary><p>2026年分は、本則の62万円に、合計所得金額に応じた上乗せがつきます。合計所得金額が489万円以下の人は最大の104万円になり、それより所得が高いほど上乗せが小さくなります。上乗せは2026年・2027年分の時限の措置と解説されています。同じ会社でも年収によって欄の数字が違うのはこのためです。</p></details>
+  <details><summary>「特定親族特別控除の額」の欄に数字がある</summary><p>19歳以上23歳未満の子などで、所得が扶養の範囲を少し超えた人がいるときに使う控除です(2025年分から)。国税庁の手引では、特定親族の合計所得金額が62万円以下または123万円を超える場合はこの控除の対象外とされています。年末調整を受けた人だけ記載されます。</p></details>
+  <details><summary>12月の給与で戻らず、1月になった</summary><p>年末調整の精算を12月の給与でするか、翌年1月の給与でするかは会社の運用で決まります。どちらでも源泉徴収票の「源泉徴収税額」は精算後の1年分です。</p></details>
+  <details><summary>ふるさと納税のワンストップ申請をしたのに確定申告すると?</summary><p>確定申告をすると、出したワンストップ特例の申請はすべて無効になります。医療費控除などで申告する人は、2026年分の寄附もすべて申告書に入れてください。入れ忘れると寄附金控除が受けられません。</p></details>
+  <details><summary>源泉徴収票は確定申告に添付する?</summary><p>2020年分から添付は不要です。数字は申告書に写すので、紙やPDFは手元に残しておきます。</p></details>
+</section>
+
+<section id="s6">
+  <h2><span class="n">06</span>使っている税率の表</h2>
+  <p class="note">所得税の速算表(課税される所得金額は1,000円未満を切り捨て)。この表で出した額に住宅ローン控除を差し引き、102.1%をかけて100円未満を切り捨てた額が、年末調整の税額になります。</p>
+  <div class="tbl-wrap"><table class="rate">
+    <thead><tr><th>課税される所得金額</th><th>税率</th><th>控除額</th></tr></thead>
+    <tbody>
+      <tr><td>1,000円 〜 1,949,000円</td><td>5%</td><td>0円</td></tr>
+      <tr><td>1,950,000円 〜 3,299,000円</td><td>10%</td><td>97,500円</td></tr>
+      <tr><td>3,300,000円 〜 6,949,000円</td><td>20%</td><td>427,500円</td></tr>
+      <tr><td>6,950,000円 〜 8,999,000円</td><td>23%</td><td>636,000円</td></tr>
+      <tr><td>9,000,000円 〜 17,999,000円</td><td>33%</td><td>1,536,000円</td></tr>
+      <tr><td>18,000,000円 〜 39,999,000円</td><td>40%</td><td>2,796,000円</td></tr>
+      <tr><td>40,000,000円 以上</td><td>45%</td><td>4,796,000円</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="pr" class="pr">
+  <h2><span class="n">PR</span>源泉徴収票の数字で、家計をまとめて見直したい人へ</h2>
+  <p class="note"><span class="tagpr">PR</span>広告です。下のリンクから申し込むと、このサイトに紹介料が入ることがあります。上の検算と戻る額の目安は広告と関係なく計算しています。税額の判断や申告の代行は税理士・税務署の領分で、FP相談は家計や資産形成の相談の場です。</p>
+  <p><a href="https://px.a8.net/svt/ejp?a8mat=4BEFL6+1U34XE+4GN2+1NJK7M" rel="nofollow">老後資金・資産形成をFPに無料相談！厳選プロが丁寧サポート【ガーデン】</a>
+<img border="0" width="1" height="1" src="https://www15.a8.net/0.gif?a8mat=4BEFL6+1U34XE+4GN2+1NJK7M" alt=""></p>
+</section>
+
+<section id="s7">
+  <h2><span class="n">07</span>ほかの道具</h2>
+  <ul class="links">
+    <li><a href="../day048-furusato-shimekiri/">ふるさと納税 年内に間に合う? 締切どけい 2026<span>寄附が2026年分になる最終日と、ワンストップ1/10の投函日</span></a></li>
+    <li><a href="../day044-ideco-zougaku/">iDeCo 掛金を上げる 締切ノート 2026<span>来年の所得控除を増やす手続きの締切</span></a></li>
+    <li><a href="../day043-noro-katazuke/">夜中に吐いたら ノロの片づけ 薄め方けいさん帳<span>冬の家庭の備え</span></a></li>
+  </ul>
+</section>
+
+<section id="s8">
+  <h2><span class="n">08</span>家族に送る・メモに残す</h2>
+  <textarea id="shareText" aria-label="送る文">源泉徴収票(2026年分)が配られたら、支払金額・給与所得控除後の金額・所得控除の合計・源泉徴収税額の4つを写すと、年末調整の検算と、医療費控除であといくら戻るかの目安が出ます。https://alternativestudio2021-collab.github.io/daily-launch-sites/day049-gensen-yomitoki/</textarea>
+  <div class="row"><button class="btn" id="copyBtn" type="button">コピー</button><a class="btn ghost" id="xBtn" href="#" target="_blank" rel="noopener" style="text-decoration:none">Xで送る</a><a class="btn ghost" id="lineBtn" href="#" target="_blank" rel="noopener" style="text-decoration:none">LINEで送る</a></div>
+</section>
+
+<section id="s9">
+  <h2><span class="n">09</span>出典</h2>
+  <ol class="src">
+    <li><a href="https://www.nta.go.jp/publication/pamph/gensen/nencho2026/01.htm">国税庁 令和8年分 年末調整のしかた(改正事項)</a></li>
+    <li><a href="https://www.nta.go.jp/users/gensen/hotei/index/qa02.htm">国税庁 源泉徴収票等の様式に関するQ&A(受給者交付用の様式は変更なし)</a></li>
+    <li><a href="https://www.nta.go.jp/publication/pamph/hotei/tebikihtml/2-3-14.htm">国税庁 法定調書の作成と提出の手引(特定親族特別控除の額の欄)</a></li>
+    <li><a href="https://www.tkc.jp/media_library/lp/ebooks-invoice/r8income_tax/docs/jimutsu_r8nenmatsuchosei.pdf">TKC 令和8年分 年末調整の実務(基礎控除104万円・給与所得控除の最低額74万円・年末調整での精算)</a></li>
+    <li><a href="https://limo.media/articles/-/145423">LIMO 年末調整の還付金は12月の給与で精算(給与収入600万円で所得税3万6,700円減の試算)</a></li>
+    <li><a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2260.htm">国税庁 タックスアンサー No.2260 所得税の税率</a></li>
+    <li><a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1120.htm">国税庁 タックスアンサー No.1120 医療費を支払ったとき(医療費控除)</a></li>
+    <li><a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000124853.html">厚生労働省 セルフメディケーション税制(1万2千円超・上限8万8千円)</a></li>
+    <li><a href="https://www.mhlw.go.jp/content/10800000/001771303.pdf">厚生労働省 令和8年度税制改正の概要(セルフメディケーション税制の延長)</a></li>
+    <li><a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1900.htm">国税庁 タックスアンサー No.1900 給与所得者で確定申告が必要な人</a></li>
+    <li><a href="https://www.nta.go.jp/information/other/data/r08/kakushin_kaijo/tokyo.htm">国税庁 令和8年分 確定申告の相談・受付(2027年2月16日〜3月15日)</a></li>
+    <li><a href="https://www.nta.go.jp/taxes/nozei/nofu/24200042/noufu_kigen.htm">国税庁 令和8年分 申告所得税の納期限</a></li>
+    <li><a href="https://biz.moneyforward.com/tax_return/basic/gensenchoushuhyo">マネーフォワード 源泉徴収票の見方(確定申告への添付は2020年分から不要)</a></li>
+  </ol>
+</section>
+
+<footer>2026年12月6日時点の公開資料をもとにした計算の目安です。実際の税額や申告の要否は、国税庁の確定申告書等作成コーナー、税務署、税理士で確かめてください。入力した数字は保存も送信もしません。<br><a href="../">毎日ひとつの小さな道具箱 一覧へ</a></footer>
+</div>
+
+<script>
+(function(){
+  const $=id=>document.getElementById(id);
+  const num=id=>{const v=($(id).value||'').replace(/[^\d]/g,'');return v===''?null:Number(v)};
+  const yen=n=>Math.round(n).toLocaleString('ja-JP')+'円';
+  const T=[[1949000,.05,0],[3299000,.10,97500],[6949000,.20,427500],[8999000,.23,636000],[17999000,.33,1536000],[39999000,.40,2796000],[Infinity,.45,4796000]];
+  function bracket(t){for(const b of T){if(t<=b[0])return b}return T[T.length-1]}
+  function itax(t){if(t<1000)return 0;const b=bracket(t);return Math.max(0,t*b[1]-b[2])}
+  function nencho(taxable,jutaku){const base=Math.max(0,itax(taxable)-(jutaku||0));return Math.floor(base*1.021/100)*100}
+  function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+  let state=null;
+
+  function check(){
+    const pay=num('pay'),kyuyo=num('kyuyo'),kojo=num('kojo'),tax=num('tax'),jutaku=num('jutaku')||0,kiso=num('kiso');
+    const out=$('out1');
+    if(kyuyo===null||kojo===null){out.innerHTML='<div class="card warn">「給与所得控除後の金額」と「所得控除の額の合計額」を入れてください。</div>';state=null;return}
+    const taxable=Math.floor(Math.max(0,kyuyo-kojo)/1000)*1000;
+    const calc=nencho(taxable,jutaku);
+    const b=bracket(taxable);
+    state={kyuyo,kojo,taxable,jutaku,rate:taxable>=1000?b[1]:0,tax};
+    let h='<table class="calc">';
+    if(pay!==null){h+='<tr><td>給与所得控除の額(支払金額 − 給与所得控除後)</td><td>'+yen(pay-kyuyo)+'</td></tr>'}
+    h+='<tr><td>課税される所得金額(1,000円未満切り捨て)</td><td>'+yen(taxable)+'</td></tr>';
+    h+='<tr><td>速算表の所得税('+(taxable>=1000?Math.round(b[1]*100)+'%':'—')+')</td><td>'+yen(itax(taxable))+'</td></tr>';
+    if(jutaku)h+='<tr><td>住宅ローン控除を差し引く</td><td>− '+yen(Math.min(jutaku,itax(taxable)))+'</td></tr>';
+    h+='<tr><td>×102.1%(100円未満切り捨て)</td><td>'+yen(calc)+'</td></tr></table>';
+    let card='';
+    if(tax===null){card='<div class="card"><b class="big">'+yen(calc)+'</b>計算上の1年分の所得税です。源泉徴収税額を入れると突き合わせます。</div>'}
+    else{
+      const d=tax-calc;
+      if(Math.abs(d)<=100){card='<div class="card ok"><b class="big">計算どおり</b>源泉徴収税額 '+yen(tax)+' は、写した数字からの計算('+yen(calc)+')と合っています。</div>'}
+      else{card='<div class="card warn"><b class="big">'+(d>0?'+':'−')+yen(Math.abs(d))+' ずれ</b>源泉徴収税額 '+yen(tax)+' と計算('+yen(calc)+')が合いません。よくある理由: 年末調整を受けていない(摘要に「年調未済」)、写し間違い、前の勤め先の給与が含まれている/いない、住宅ローン控除の欄の入れ忘れ。ずれが大きいときは会社の給与担当に聞いてください。</div>'}
+    }
+    let kisoNote='';
+    if(kiso!==null){kisoNote='<div class="card">基礎控除の額は '+yen(kiso)+'。2026年分は合計所得金額489万円以下で104万円、それを超えると上乗せが小さくなります'+(kiso>=1040000?'(最大の額が入っています)':'')+'。</div>'}
+    out.innerHTML=card+'<div class="card">あなたの所得税率は <b>'+(state.rate?Math.round(state.rate*100)+'%':'0%(所得税なし)')+'</b>。医療費控除など所得控除が1万円増えると、所得税は約'+yen(10000*state.rate*1.021)+'、翌年度の住民税は約1,000円下がります。'+h+'</div>'+kisoNote;
+  }
+
+  function refund(){
+    const out=$('out2');
+    if(!state){check()}
+    if(!state){out.innerHTML='<div class="card warn">先に02で「給与所得控除後の金額」と「所得控除の額の合計額」を入れてください。</div>';return}
+    const iryo=num('iryo')||0,hoten=num('hoten')||0,otc=num('otc')||0,ken=$('kenshin').value==='1';
+    const floor=Math.min(100000,Math.floor(state.kyuyo*0.05));
+    const dIryo=Math.min(2000000,Math.max(0,iryo-hoten-floor));
+    const dSelf=ken?Math.min(88000,Math.max(0,otc-12000)):0;
+    const base=nencho(state.taxable,state.jutaku);
+    const r=d=>{const t2=Math.floor(Math.max(0,state.kyuyo-state.kojo-d)/1000)*1000;return Math.max(0,base-nencho(t2,state.jutaku))};
+    const rI=r(dIryo),rS=r(dSelf);
+    let h='';
+    h+='<div class="card"><table class="calc">';
+    h+='<tr><td>医療費控除の足切り(10万円か、給与所得控除後の金額の5%の少ない方)</td><td>'+yen(floor)+'</td></tr>';
+    h+='<tr><td>医療費控除の額(払った額 − 補てん − 足切り、上限200万円)</td><td>'+yen(dIryo)+'</td></tr>';
+    h+='<tr><td>セルフメディケーション税制の額(市販薬 − 1万2千円、上限8万8千円)</td><td>'+(ken?yen(dSelf):'使えません(健診などが条件)')+'</td></tr></table></div>';
+    if(dIryo===0&&dSelf===0){h+='<div class="card warn"><b class="big">0円</b>どちらも控除額が出ません。医療費控除は補てん後の医療費が'+yen(floor)+'を超えたときに使えます。'+(floor<100000?'(所得が低めなので10万円より低い基準です)':'')+'</div>'}
+    else{
+      const best=rI>=rS?'医療費控除':'セルフメディケーション税制';
+      const bd=rI>=rS?dIryo:dSelf, br=Math.max(rI,rS);
+      h+='<div class="card ok"><b class="big">所得税 約'+yen(br)+'</b>'+best+'を選んだ場合の、確定申告で戻る所得税の目安です。あわせて翌年度(2027年6月からの)住民税が約'+yen(bd*0.1)+'下がります。医療費控除とセルフメディケーション税制はどちらか一方しか使えません。</div>';
+      if(state.tax!==null&&state.tax===0){h+='<div class="card warn">源泉徴収税額が0円なので、所得税は戻りません。住民税が下がる分だけが効果です(住民税の申告で足りる場合があります。市区町村で確認を)。</div>'}
+      if(state.jutaku){h+='<div class="card">住宅ローン控除を受けている人は、医療費控除で所得税が減った分、住宅ローン控除の使い残しが住民税に回ることがあり、合計の効果は目安より小さくなることがあります。</div>'}
+    }
+    out.innerHTML=h;
+    state.refundI=rI;state.refundS=rS;state.dIryo=dIryo;state.dSelf=dSelf;
+  }
+
+  function branch(){
+    const boxes=[...document.querySelectorAll('#checks input:checked')];
+    const must=boxes.filter(b=>b.dataset.k==='must').map(b=>b.value);
+    const may=boxes.filter(b=>b.dataset.k==='may').map(b=>b.value);
+    const furu=boxes.some(b=>b.dataset.k==='furusato');
+    let h='';
+    if(must.length){h+='<div class="card warn"><b class="big">確定申告が必要です</b><ul class="plain">'+must.map(m=>'<li>'+esc(m)+'</li>').join('')+'</ul>期間は2027年2月16日(火)〜3月15日(月)。納める税があれば3月15日が納期限です。</div>'}
+    else if(may.length){h+='<div class="card ok"><b class="big">申告すると戻る可能性があります</b><ul class="plain">'+may.map(m=>'<li>'+esc(m)+'</li>').join('')+'</ul>税金を返してもらうだけの還付申告は、2027年1月1日から出せます(5年以内)。2月16日からの混む時期を避けて1月中に出す方法もあります。</div>'}
+    else{h+='<div class="card"><b class="big">申告は要らない見込み</b>年末調整で終わっている見込みです。ふるさと納税をした人は下も見てください。</div>'}
+    if(furu){
+      if(must.length||may.length){h+='<div class="card warn">確定申告をすると、ワンストップ特例の申請は無効になります。2026年分の寄附をすべて申告書に入れてください(寄附金受領証明書が要ります)。</div>'}
+      else{h+='<div class="card">寄附先が5団体以内でワンストップ特例の申請書を出せば申告は不要です。6団体以上か、申請書を出していない寄附があれば、確定申告で寄附金控除を申告します。締切は<a href="../day048-furusato-shimekiri/">Day 48 締切どけい</a>で。</div>'}
+    }
+    $('out3').innerHTML=h;
+  }
+
+  $('go').addEventListener('click',check);
+  $('go2').addEventListener('click',refund);
+  $('go3').addEventListener('click',branch);
+  $('sample').addEventListener('click',()=>{$('pay').value='6000000';$('kyuyo').value='4360000';$('kojo').value='2000000';$('tax').value='';$('jutaku').value='';$('kiso').value='1040000';check()});
+  const url='https://alternativestudio2021-collab.github.io/daily-launch-sites/day049-gensen-yomitoki/';
+  function upd(){const t=$('shareText').value;$('xBtn').href='https://twitter.com/intent/tweet?text='+encodeURIComponent(t);$('lineBtn').href='https://social-plugins.line.me/lineit/share?url='+encodeURIComponent(url)}
+  $('shareText').addEventListener('input',upd);upd();
+  $('copyBtn').addEventListener('click',()=>{const t=$('shareText').value;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{$('copyBtn').textContent='コピーしました'},()=>{$('shareText').select();document.execCommand('copy');$('copyBtn').textContent='コピーしました'})});
+})();
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "59431ea6e48b47b49215d824ddbbe573"}'></script><!-- End Cloudflare Web Analytics -->
+</body></html>
