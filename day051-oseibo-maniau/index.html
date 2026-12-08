@@ -146,9 +146,9 @@ footer{text-align:center;font-size:13px;color:var(--sub);margin-top:30px}
       <select id="lead">
         <option value="2">2日(自分で宅配便に出す・近い地域)</option>
         <option value="3">3日</option>
-        <option value="5" selected>5日(通販・百貨店でよくある幅)</option>
-        <option value="7">7日</option>
-        <option value="10">10日(産地直送・受注生産など)</option>
+        <option value="5" selected>5日(通販でよくある幅)</option>
+        <option value="7">7日(百貨店のオンラインで日付を指定しない場合の目安)</option>
+        <option value="10">10日(百貨店のオンラインで日付を指定する場合・産地直送・受注生産など)</option>
         <option value="14">14日</option>
       </select>
     </div>
@@ -221,6 +221,7 @@ footer{text-align:center;font-size:13px;color:var(--sub);margin-top:30px}
     <li><b>四十九日の前</b>:忌中は贈るのを控え、松の内を過ぎてから「寒中御見舞」として贈るのが無難とされています。</li>
     <li><b>喪中に「御年賀」は使わない</b>:年が明けてしまったら、松の内を外して「寒中御見舞」にします。</li>
     <li><b>仕事で関わる公務員</b>:国家公務員倫理規程第3条は、利害関係者(許認可・補助金・契約などの相手)からの物品の贈与を金額にかかわらず禁じています。地方公務員や会社にも似た決まりがあることが多く、贈ると相手が返送の手間を負います。</li>
+    <li><b>百貨店のオンラインは届くまで1週間以上</b>:たとえば高島屋のオンラインのお歳暮は、12月18日(金)10時までの注文なら注文日の8日または10日後以降で届く日を指定でき、指定しない場合は入金確認後7〜10日前後のお届けです。コンビニ・ペイジー・ネット銀行払いの受付は12月13日(日)18時まで、全体の受付は12月24日(木)10時まで。12月13日に頼んでも届くのは12月21日ごろ以降になり、関東の目安(20日ごろ)には入りません。上の「届くまでの日数」は7日か10日を選んでください。ほかの百貨店も締切と日数は店ごとに違うので、注文画面で確かめてください。</li>
     <li><b>年末の宅配</b>:例年、ヤマト運輸・佐川急便・日本郵便は年末の交通集中で遅れが出る可能性を案内しています。12月20日を過ぎての注文は、表示の日数より1〜2日多めに見ておくと安心です。生鮮品は相手の在宅(帰省で留守にしないか)も確かめてください。</li>
   </ul>
 </section>
@@ -228,6 +229,17 @@ footer{text-align:center;font-size:13px;color:var(--sub);margin-top:30px}
 <section class="card" aria-labelledby="h-pr">
   <h2 id="h-pr"><span class="n">PR</span>まだ品物を決めていない人へ</h2>
   <div class="prbox" id="prbox"><span class="tagpr">PR</span>お歳暮ギフトの売り場への案内をここに載せる予定です(準備中)。上の判定と一筆は、広告と関係なく作っています。</div>
+</section>
+
+<section class="card" aria-labelledby="h-share">
+  <h2 id="h-share"><span class="n">送</span>家族に送る</h2>
+  <p class="small">親や兄弟とお歳暮を分担している人へ。上の判定結果を添えて送れます。</p>
+  <textarea id="shareText" aria-label="送る文"></textarea>
+  <div class="btns">
+    <a class="btn pri" id="lineBtn" href="#" target="_blank" rel="noopener">LINEで送る</a>
+    <a class="btn" id="xBtn" href="#" target="_blank" rel="noopener">Xに投稿</a>
+    <button class="btn" id="copyShare" type="button">文をコピー</button>
+  </div>
 </section>
 
 <section class="card" aria-labelledby="h-faq">
@@ -252,9 +264,10 @@ footer{text-align:center;font-size:13px;color:var(--sub);margin-top:30px}
     <li>ふるなび「お歳暮の時期とは」(12月13日 正月事始め) <a href="https://furunavi.jp/discovery/?p=6867" rel="noopener">furunavi.jp</a></li>
     <li>三越伊勢丹「のし紙の基礎知識」 <a href="https://www.mistore.jp/gifts/knowledge/noshigami" rel="noopener">mistore.jp</a></li>
     <li>人事院「倫理法・倫理規程Q&A」 <a href="https://www.jinji.go.jp/rinri/qa.html" rel="noopener">jinji.go.jp</a> / 国土交通省 九州地方整備局「コンプライアンス・ルールブック」 <a href="https://www.qsr.mlit.go.jp/nyusatu_joho/yuusikaku/pocketbook/2-1rinri.html" rel="noopener">qsr.mlit.go.jp</a></li>
+    <li>高島屋「2026 冬の贈りもの お申し込みに関するご案内」(12月18日10時までの注文は届く日を指定可、未指定は入金確認後7〜10日前後、コンビニ等払いは12月13日18時まで、受付は12月24日10時まで) <a href="https://www.takashimaya.co.jp/shopping/gift/wintergift/info" rel="noopener">takashimaya.co.jp</a></li>
     <li>ネットショップ担当者フォーラム「年末年始のヤマト運輸、佐川急便、日本郵便の配送対応まとめ」 <a href="https://netshop.impress.co.jp/n/2025/12/26/15366" rel="noopener">netshop.impress.co.jp</a></li>
   </ul>
-  <p class="small">2026年12月8日時点でまとめました。贈答の習慣は地域や家によって違います。このページは一般的な目安で、相手の家の習慣がわかる場合はそちらを優先してください。</p>
+  <p class="small">2026年12月8日時点でまとめました(同日夕方に百貨店オンラインの締切を追記)。贈答の習慣は地域や家によって違います。このページは一般的な目安で、相手の家の習慣がわかる場合はそちらを優先してください。</p>
 </section>
 
 <section class="card" aria-labelledby="h-other">
@@ -262,6 +275,7 @@ footer{text-align:center;font-size:13px;color:var(--sub);margin-top:30px}
   <ul class="other">
     <li><a href="../day019-mochu-hagaki/">Day 19 喪中はがき いつまでに・どう書く 2027年用</a></li>
     <li><a href="../day028-kani-denwa/">Day 28 カニ・いくらの電話が来たら 家族の断り帳</a></li>
+    <li><a href="../day047-kisei-sagaku/">Day 47 帰省は車か新幹線か 差額帳 2026-27</a>(帰省して手渡しするなら、渡す日で上の判定を)</li>
     <li><a href="../day048-furusato-shimekiri/">Day 48 ふるさと納税 年内に間に合う? 締切どけい 2026</a></li>
     <li><a href="../">毎日ひとつの小さな道具箱(一覧)</a></li>
   </ul>
@@ -408,7 +422,20 @@ footer{text-align:center;font-size:13px;color:var(--sub);margin-top:30px}
   ['region','order','lead'].forEach(id=>$(id).addEventListener('input',calc));
   document.querySelectorAll('input[type=radio]').forEach(x=>x.addEventListener('change',calc));
   $('copyFude').addEventListener('click',()=>{const v=$('fude').value;(navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(()=>{$('copyFude').textContent='コピーしました'},()=>{$('fude').select();document.execCommand('copy');$('copyFude').textContent='コピーしました'});setTimeout(()=>{$('copyFude').textContent='文をコピー'},1800)});
+  const PAGE='https://alternativestudio2021-collab.github.io/daily-launch-sites/day051-oseibo-maniau/';
+  function share(){
+    const big=($('big').textContent||'').trim();
+    const reg=$('region').options[$('region').selectedIndex].text;
+    const t=big?`お歳暮の表書き、届く日で変わるみたい\n${reg}あて・${$('order').value?$('order').value.slice(5).replace('-','/')+'注文':''}:${big}\n${PAGE}`:`お歳暮、まだ間に合うか・表書きが変わるかを届く日で調べられる\n${PAGE}`;
+    $('shareText').value=t;
+    $('lineBtn').href='https://line.me/R/share?text='+encodeURIComponent(t);
+    $('xBtn').href='https://x.com/intent/post?text='+encodeURIComponent(t);
+  }
+  ['region','order','lead'].forEach(id=>$(id).addEventListener('input',share));
+  document.querySelectorAll('input[type=radio]').forEach(x=>x.addEventListener('change',share));
+  $('copyShare').addEventListener('click',()=>{const v=$('shareText').value;(navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(()=>{$('copyShare').textContent='コピーしました'},()=>{$('shareText').select();document.execCommand('copy');$('copyShare').textContent='コピーしました'});setTimeout(()=>{$('copyShare').textContent='文をコピー'},1800)});
   calc();
+  share();
 })();
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "59431ea6e48b47b49215d824ddbbe573"}'></script><!-- End Cloudflare Web Analytics -->
