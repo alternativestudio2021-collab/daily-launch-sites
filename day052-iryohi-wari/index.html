@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>親の医療費 何割になる? 窓口負担 見直し試算帳 2026-27</title>
+<meta name="description" content="70歳以上の医療費の窓口負担(1割・2割・3割)を、年齢・課税所得・年収から今のルールで判定し、12月8日に自民・維新が一致した「3割の対象拡大」の線(年収250万〜350万円で調整中)を動かして、月と年の負担がいくら変わるかを試算します。">
+<link rel="canonical" href="https://alternativestudio2021-collab.github.io/daily-launch-sites/day052-iryohi-wari/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="親の医療費 何割になる? 窓口負担 見直し試算帳 2026-27">
+<meta property="og:description" content="70歳以上の窓口負担を今のルールで判定し、3割の線が年収383万円から下がったら月いくら変わるかを試算。基準収入額の申請で2割・1割に戻せる人の見分けも。">
+<meta property="og:url" content="https://alternativestudio2021-collab.github.io/daily-launch-sites/day052-iryohi-wari/">
+<meta property="og:site_name" content="毎日ひとつの小さな道具箱">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"70歳以上の医療費の3割負担は、いつから広がるのですか?","acceptedAnswer":{"@type":"Answer","text":"2026年12月8日の時点では決まっていません。自民党と日本維新の会が対象を広げる方向で一致し、月内に一定の結論を出して、政府は2027年の通常国会に法案を出す考えと報じられています。始まる時期と所得の線は、法案と国会の審議で決まります。"}},
+{"@type":"Question","name":"今は年収いくらから3割になりますか?","acceptedAnswer":{"@type":"Answer","text":"住民税の課税所得(課税標準額)が145万円以上の人がいる世帯で、収入が1人なら383万円以上、2人以上なら合計520万円以上のときに3割(現役並み所得)です。課税所得が145万円以上でも収入がこの線に届かなければ、申請(基準収入額適用申請)で2割(75歳以上は1割か2割)になります。"}},
+{"@type":"Question","name":"自分や親の負担割合はどこで確かめられますか?","acceptedAnswer":{"@type":"Answer","text":"資格確認書(または従来の保険証、高齢受給者証)に負担割合が書かれています。マイナ保険証を使っている人は、マイナポータルの健康保険証の情報や、医療機関の受付で確かめられます。割合は毎年8月に、前の年の所得で決め直されます。"}},
+{"@type":"Question","name":"3割になっても、ひと月の支払いには上限がありますか?","acceptedAnswer":{"@type":"Answer","text":"高額療養費の上限があります。2026年8月診療分からは、70歳以上の一般区分で外来(個人)が月2万2,000円、現役並み所得(年収約370万〜770万円)は8万5,800円+(医療費−28万6,000円)×1%と報じられています。正確な額は加入先(市区町村の国保、後期高齢者医療広域連合、健康保険組合など)で確かめてください。"}},
+{"@type":"Question","name":"このページの試算は正確ですか?","acceptedAnswer":{"@type":"Answer","text":"目安です。見直し後の線は12月8日時点の報道(250万〜350万円程度で調整、維新は200万円台後半、自民には300万円台前半の意見)をもとに、ご自身で動かせるようにしてあります。課税所得の線をどうするか、2人以上の世帯の線、低所得の人への配慮措置はまだ決まっていません。"}}
+]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=BIZ+UDPGothic:wght@400;700&family=Roboto+Mono:wght@500&display=swap">
+<style>
+:root{
+  --bg:#eef0ec;--paper:#fbfaf6;--ink:#1f2430;--sub:#5a6170;--line:#cfd3d8;
+  --navy:#243a6b;--navy2:#e2e7f2;--rust:#b4472b;--rust2:#f7e3dc;--moss:#3d6b4a;--moss2:#e1ede3;
+  --f:"BIZ UDPGothic","Hiragino Sans","Noto Sans JP",sans-serif;--h:"Shippori Mincho B1","Hiragino Mincho ProN",serif;--m:"Roboto Mono",ui-monospace,monospace
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#14171d;--paper:#1c2028;--ink:#e6e8ee;--sub:#a3a9b6;--line:#333a47;
+  --navy:#9db4ea;--navy2:#232d44;--rust:#f0937a;--rust2:#3a2520;--moss:#8cc79c;--moss2:#1f3326;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f);line-height:1.8;font-size:16px}
+a{color:var(--navy)}
+.wrap{max-width:880px;margin:0 auto;padding:28px 16px 72px;display:grid;gap:28px}
+.card-hero{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:22px 20px;position:relative;overflow:hidden}
+.card-hero:before{content:"";position:absolute;inset:0 0 auto 0;height:10px;background:repeating-linear-gradient(90deg,var(--navy) 0 26px,transparent 26px 32px)}
+.kicker{font-family:var(--m);font-size:12px;color:var(--sub);letter-spacing:.08em;margin-top:6px}
+h1{font-family:var(--h);font-weight:800;font-size:clamp(25px,5.4vw,38px);line-height:1.35;margin:8px 0 10px;text-wrap:balance}
+.lead{margin:0;color:var(--sub)}
+.wari{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.wari span{font-family:var(--h);font-weight:800;font-size:22px;border:2px solid var(--navy);color:var(--navy);border-radius:999px;padding:2px 16px}
+.wari span.up{border-color:var(--rust);color:var(--rust)}
+.news{background:var(--rust2);border-left:5px solid var(--rust);padding:14px 16px;border-radius:6px;font-size:15px}
+.news b{color:var(--rust)}
+section{display:grid;gap:14px}
+h2{font-family:var(--h);font-weight:800;font-size:clamp(20px,4vw,26px);margin:0;display:flex;gap:10px;align-items:baseline}
+h2 .n{font-family:var(--m);font-size:13px;color:var(--paper);background:var(--navy);padding:1px 8px;border-radius:4px;flex:none}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px 16px;display:grid;gap:16px}
+.row{display:grid;gap:6px}
+.row>label,.row>.lab{font-weight:700;font-size:15px}
+.hint{font-size:13px;color:var(--sub)}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label{border:1px solid var(--line);border-radius:999px;padding:6px 14px;cursor:pointer;background:var(--bg);font-size:15px}
+.seg input:checked+label{background:var(--navy);border-color:var(--navy);color:var(--paper)}
+.seg input:focus-visible+label{outline:2px solid var(--rust);outline-offset:2px}
+.num{display:flex;align-items:center;gap:8px}
+.num input{width:9em;font:inherit;font-family:var(--m);padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+input[type=range]{width:100%;accent-color:var(--rust)}
+.grid2{display:grid;gap:16px;grid-template-columns:1fr}
+@media(min-width:700px){.grid2{grid-template-columns:1fr 1fr}}
+.res{display:grid;gap:12px}
+.ticket{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;background:var(--navy2);border-radius:12px;padding:16px}
+.ticket .box{text-align:center}
+.ticket .cap{font-size:12px;color:var(--sub)}
+.ticket .big{font-family:var(--h);font-weight:800;font-size:clamp(34px,9vw,52px);line-height:1.1}
+.ticket .arrow{font-size:26px;color:var(--sub)}
+.big.up{color:var(--rust)}.big.same{color:var(--moss)}
+.why{font-size:14px;color:var(--sub);margin:0}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+th{font-weight:700;background:var(--bg)}
+td.r{text-align:right;font-family:var(--m);white-space:nowrap}
+.tbl{overflow-x:auto}
+.diff{font-family:var(--m);font-weight:500;color:var(--rust)}
+.ok{background:var(--moss2);border-left:5px solid var(--moss);padding:12px 14px;border-radius:6px;font-size:15px}
+.warn{background:var(--rust2);border-left:5px solid var(--rust);padding:12px 14px;border-radius:6px;font-size:15px}
+ul.plain{margin:0;padding-left:1.2em}
+ul.plain li{margin:4px 0}
+.timeline{display:grid;gap:0;border-left:3px solid var(--navy);margin-left:6px}
+.timeline div{padding:6px 0 10px 16px;position:relative}
+.timeline div:before{content:"";position:absolute;left:-8px;top:13px;width:13px;height:13px;border-radius:50%;background:var(--paper);border:3px solid var(--navy)}
+.timeline div.tbd:before{border-color:var(--sub);border-style:dashed}
+.timeline b{font-family:var(--m);font-weight:500;color:var(--navy);margin-right:8px}
+textarea{width:100%;min-height:150px;font:inherit;font-size:15px;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.btn{font:inherit;font-size:14px;border:1px solid var(--navy);color:var(--navy);background:transparent;border-radius:999px;padding:6px 16px;cursor:pointer;text-decoration:none}
+.btn:hover{background:var(--navy);color:var(--paper)}
+.prbox{border:1px dashed var(--line);border-radius:10px;padding:14px;font-size:15px;display:grid;gap:8px}
+.tagpr{display:inline-block;font-family:var(--m);font-size:12px;border:1px solid var(--sub);color:var(--sub);border-radius:4px;padding:0 6px;margin-right:6px}
+details{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+summary{cursor:pointer;font-weight:700}
+.src{font-size:13px;color:var(--sub)}
+.src li{word-break:break-all}
+footer{text-align:center;color:var(--sub);font-size:13px}
+</style>
+</head><body>
+<div class="wrap">
+<header class="card-hero">
+  <div class="kicker">DAY 052 ・ 70歳以上の医療費 ・ 2026年12月9日 作成</div>
+  <h1>親の医療費 何割になる?<br>窓口負担 見直し試算帳 2026-27</h1>
+  <p class="lead">年齢・課税所得・年収から、今のルールでの窓口負担(1割・2割・3割)を出し、検討中の「3割の線」を動かすと月と年でいくら変わるかを見ます。親の分も、自分の分も使えます。</p>
+  <div class="wari"><span>1割</span><span>2割</span><span class="up">3割</span></div>
+</header>
+
+<div class="news" role="note"><b>12月8日の動き:</b> 自民党と日本維新の会が社会保障の実務者協議で、70歳以上で窓口負担が3割になる人を広げる方向で一致しました。今の線(1人で年収383万円以上)を<b>250万〜350万円程度に下げる方向で調整</b>、維新は200万円台後半、自民には300万円台前半にとどめる意見があり、幅はまだ決まっていません。70〜74歳の2割を引き上げる案(維新は原則3割、自民内に2.5割案)も出ています。月内に一定の結論を出し、政府は2027年の通常国会に法案を出す考えです(時事通信・共同通信・テレビ朝日系の報道)。<b>いつから変わるかは未定です。</b></div>
+
+<section aria-labelledby="h1s">
+  <h2 id="h1s"><span class="n">01</span>入れる</h2>
+  <div class="panel">
+    <div class="grid2">
+      <div class="row"><span class="lab">年齢</span>
+        <div class="seg" role="radiogroup" aria-label="年齢">
+          <input type="radio" name="age" id="a1" value="70" checked><label for="a1">70〜74歳</label>
+          <input type="radio" name="age" id="a2" value="75"><label for="a2">75歳以上</label>
+        </div>
+        <span class="hint">75歳以上は後期高齢者医療制度、70〜74歳は国保や会社の健康保険(高齢受給者)です。</span>
+      </div>
+      <div class="row"><span class="lab">同じ世帯で、同じ区分の人(70歳以上 / 75歳以上)が</span>
+        <div class="seg" role="radiogroup" aria-label="世帯">
+          <input type="radio" name="hh" id="h1" value="1" checked><label for="h1">本人1人</label>
+          <input type="radio" name="hh" id="h2" value="2"><label for="h2">2人以上</label>
+        </div>
+        <span class="hint">夫婦ともに70歳以上なら「2人以上」。収入の線が1人383万円/2人以上520万円に変わります。</span>
+      </div>
+    </div>
+    <div class="row">
+      <span class="lab">住民税</span>
+      <div class="seg" role="radiogroup" aria-label="住民税">
+        <input type="radio" name="tax" id="t1" value="kazei" checked><label for="t1">課税されている</label>
+        <input type="radio" name="tax" id="t2" value="hikazei"><label for="t2">世帯全員が非課税</label>
+      </div>
+    </div>
+    <div class="grid2" id="incomeBox">
+      <div class="row"><label for="kazei">住民税の課税所得(課税標準額)</label>
+        <div class="num"><input id="kazei" type="number" inputmode="decimal" min="0" step="1" value="120"><span>万円</span></div>
+        <span class="hint">住民税の決定通知書の「課税標準額」。世帯で一番多い人の額を入れます。65歳以上で年金だけなら、年収300万円で120万円前後、350万円で160万円前後が目安です(社会保険料などで変わります)。</span>
+      </div>
+      <div class="row"><label for="inc">収入の合計(経費などを引く前)</label>
+        <div class="num"><input id="inc" type="number" inputmode="decimal" min="0" step="1" value="360"><span>万円/年</span></div>
+        <span class="hint">年金・給与・事業・不動産などの収入。「2人以上」は合計。遺族年金・障害年金は入れません。</span>
+      </div>
+    </div>
+    <div class="row"><label for="med">ひと月の医療費(10割の総額)</label>
+      <div class="num"><input id="med" type="number" inputmode="numeric" min="0" step="1000" value="40000"><span>円/月</span></div>
+      <span class="hint">窓口で払った額しか分からないときは、2割なら5倍、1割なら10倍、3割なら約3.3倍が総額です。外来(通院と薬)だけの想定で計算します。</span>
+      <div class="btns" aria-label="よくある例">
+        <button class="btn" type="button" data-med="15000">月1回の通院と薬(1.5万円)</button>
+        <button class="btn" type="button" data-med="40000">持病で月2〜3回(4万円)</button>
+        <button class="btn" type="button" data-med="100000">検査が続く月(10万円)</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h2s">
+  <h2 id="h2s"><span class="n">02</span>見直し案の線を動かす</h2>
+  <div class="panel">
+    <div class="row"><label for="line">3割になる収入の線(本人1人のとき)<span id="lineV" class="diff" style="margin-left:8px"></span></label>
+      <input id="line" type="range" min="250" max="383" step="1" value="300">
+      <span class="hint">今は383万円。報道では250万〜350万円程度で調整中。2人以上の世帯の線は、今と同じ比率(520÷383)で下がると仮定して計算します。</span>
+    </div>
+    <div class="row" id="r7074"><span class="lab">70〜74歳で、線より下の人の割合</span>
+      <div class="seg" role="radiogroup" aria-label="70〜74歳の割合">
+        <input type="radio" name="low" id="l1" value="0.2" checked><label for="l1">2割のまま</label>
+        <input type="radio" name="low" id="l2" value="0.25"><label for="l2">2.5割(自民内の案)</label>
+        <input type="radio" name="low" id="l3" value="0.3"><label for="l3">原則3割(維新の主張)</label>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h3s" aria-live="polite">
+  <h2 id="h3s"><span class="n">03</span>結果</h2>
+  <div class="res">
+    <div class="ticket">
+      <div class="box"><div class="cap">今のルール</div><div class="big same" id="nowR">2割</div></div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div class="box"><div class="cap">見直し案の線では</div><div class="big" id="newR">3割</div></div>
+    </div>
+    <p class="why" id="why"></p>
+    <div class="tbl"><table>
+      <thead><tr><th></th><th>今のルール</th><th>見直し案の線</th></tr></thead>
+      <tbody>
+        <tr><td>窓口で払う額(上限前)</td><td class="r" id="c1"></td><td class="r" id="c2"></td></tr>
+        <tr><td>高額療養費の上限を当てた後 / 月</td><td class="r" id="m1"></td><td class="r" id="m2"></td></tr>
+        <tr><td>12か月続いたら / 年</td><td class="r" id="y1"></td><td class="r" id="y2"></td></tr>
+        <tr><td>差(年)</td><td></td><td class="r diff" id="dy"></td></tr>
+      </tbody>
+    </table></div>
+    <div id="apply"></div>
+    <p class="hint">上限は2026年8月診療分からの額で計算(70歳以上の一般区分:外来 月2万2,000円・年21万6,000円、現役並みI:8万5,800円+(医療費−28万6,000円)×1%)。見直しで新たに3割になる人の上限区分は決まっていないため、「見直し案の線」の列は、上限も現役並みIになった場合の値です。住民税非課税の世帯は上限がさらに低く、ここでは上限を当てずに表示します。</p>
+  </div>
+</section>
+
+<section aria-labelledby="h4s">
+  <h2 id="h4s"><span class="n">04</span>今のルール(2026年12月時点)</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>年齢</th><th>原則</th><th>3割(現役並み所得)</th><th>申請で戻せる線</th></tr></thead>
+    <tbody>
+      <tr><td>70〜74歳</td><td>2割</td><td>課税所得145万円以上の人がいる世帯</td><td>収入 1人383万円未満 / 2人以上で合計520万円未満なら、申請で2割</td></tr>
+      <tr><td>75歳以上</td><td>1割(課税所得28万円以上で、年金収入+その他の合計所得が1人200万円以上 / 2人以上で320万円以上なら2割)</td><td>課税所得145万円以上の人がいる世帯</td><td>収入が同じく383万円/520万円未満なら、申請で1割か2割</td></tr>
+    </tbody>
+  </table></div>
+  <ul class="plain hint">
+    <li>割合は毎年8月に、前の年の所得で決め直されます(8月〜翌年7月)。</li>
+    <li>75歳以上の2割負担の人に付いていた「外来の負担増を月3,000円までに抑える措置」は、2025年9月30日で終わっています。</li>
+    <li>70〜74歳で、収入が線より下なのに3割になっている場合、市区町村の国保窓口などへの申請(基準収入額適用申請)が要ることがあります。認められるまで払った分は、戻るまで3〜4か月かかる例があります(北九州市・堺市などの案内)。判定の細かい点は市区町村で違います。</li>
+  </ul>
+</section>
+
+<section aria-labelledby="h5s">
+  <h2 id="h5s"><span class="n">05</span>決まっていること・まだのこと</h2>
+  <div class="timeline">
+    <div><b>2026/08</b>高額療養費の上限が引き上げ(70歳以上の一般区分の外来 月1万8,000円→2万2,000円、年14万4,000円→21万6,000円)。</div>
+    <div><b>2026/11/20</b>財政制度等審議会の建議で、70歳以上の外来の上限(外来特例)は「廃止すべき」とされた(提案の段階)。</div>
+    <div><b>2026/12/08</b>自民・維新が「70歳以上の3割の対象拡大」で一致。線の下げ幅と70〜74歳の割合は隔たりあり。低所得の人への配慮措置も議論する。</div>
+    <div class="tbd"><b>2026/12 中</b>月内に一定の結論(予定)。</div>
+    <div class="tbd"><b>2027 通常国会</b>政府が関連法案を出す考え。始まる時期は法案で決まる。</div>
+    <div class="tbd"><b>2027/08</b>高額療養費の上限は段階的にもう一度見直し予定と報じられている。</div>
+  </div>
+  <p class="hint">このページは、線の幅や配慮措置が決まったら書き直します。</p>
+</section>
+
+<section aria-labelledby="h6s">
+  <h2 id="h6s"><span class="n">06</span>帰省のときに、親と確かめておくこと</h2>
+  <ul class="plain">
+    <li>資格確認書(または保険証・高齢受給者証)の<b>負担割合の欄</b>。マイナ保険証だけの人は、マイナポータルの健康保険証の情報で見られます。</li>
+    <li>住民税の<b>決定通知書</b>の課税標準額(6月ごろ届く)。3割なのに年収が383万円(2人で520万円)に届かないなら、申請で下がるかもしれません。</li>
+    <li>ひと月の医療費が上限を超えた月の<b>高額療養費の支給申請</b>。75歳以上は、初回だけ申請すれば以後は自動で振り込まれる広域連合が多いです。</li>
+    <li>医療費控除のために、2026年分の領収書をまとめておく(確定申告は2027年2月16日から)。</li>
+  </ul>
+</section>
+
+<section aria-labelledby="h7s">
+  <h2 id="h7s"><span class="n">07</span>家族に送る</h2>
+  <textarea id="msg" aria-label="家族に送る文"></textarea>
+  <div class="btns">
+    <button class="btn" type="button" id="cp">コピー</button>
+    <a class="btn" id="ln" href="#" target="_blank" rel="noopener">LINEで送る</a>
+    <a class="btn" id="xx" href="#" target="_blank" rel="noopener">Xに書く</a>
+  </div>
+</section>
+
+<section aria-labelledby="h-pr">
+  <h2 id="h-pr"><span class="n">PR</span>老後のお金を、まとめて相談したいとき</h2>
+  <div class="prbox"><div><span class="tagpr">PR</span>医療費の割合が上がると、年金と貯蓄の取り崩し計画も変わります。お金の専門家(FP)に無料で相談できるサービスの広告です。上の判定と試算は、広告と関係なく作っています。</div>
+  <div><a href="https://px.a8.net/svt/ejp?a8mat=4BEFL6+1U34XE+4GN2+1NJK7M" rel="nofollow">老後資金・資産形成をFPに無料相談！厳選プロが丁寧サポート【ガーデン】</a>
+<img border="0" width="1" height="1" src="https://www15.a8.net/0.gif?a8mat=4BEFL6+1U34XE+4GN2+1NJK7M" alt=""></div></div>
+</section>
+
+<section aria-labelledby="h8s">
+  <h2 id="h8s"><span class="n">Q</span>よくある質問</h2>
+  <details><summary>3割負担の拡大は、いつからですか?</summary><p>12月8日時点では決まっていません。月内に一定の結論を出し、政府は2027年の通常国会に法案を出す考えと報じられています。始まる時期と線は、法案と国会の審議で決まります。</p></details>
+  <details><summary>今は年収いくらから3割ですか?</summary><p>課税所得145万円以上の人がいる世帯で、収入が1人383万円以上、2人以上で合計520万円以上のときです。課税所得が145万円以上でも収入が線に届かなければ、申請で2割(75歳以上は1割か2割)になります。</p></details>
+  <details><summary>負担割合はどこで確かめられますか?</summary><p>資格確認書や保険証、高齢受給者証の負担割合の欄、マイナポータルの健康保険証の情報、医療機関の受付で確かめられます。</p></details>
+  <details><summary>3割になっても上限はありますか?</summary><p>高額療養費の上限があります。2026年8月からは一般区分の外来が月2万2,000円、現役並みI(年収約370万〜770万円)は8万5,800円+(医療費−28万6,000円)×1%と報じられています。正確な額は加入先でお確かめください。</p></details>
+  <details><summary>この試算は正確ですか?</summary><p>目安です。課税所得の線、2人以上の世帯の線、配慮措置はまだ決まっていません。入れた数字はこの端末の中だけで計算し、どこにも送りません。</p></details>
+</section>
+
+<section aria-labelledby="h9s">
+  <h2 id="h9s"><span class="n">出典</span>調べたもの</h2>
+  <ul class="src">
+    <li>時事通信「窓口3割、対象者拡大で一致 高齢者医療の負担見直し―自維」2026-12-08 https://www.jiji.com/jc/article?k=2026120800099&amp;g=pol&amp;m=rss</li>
+    <li>共同通信「自維、医療費3割負担拡大を確認 所得基準下げ幅は隔たり」(秋田魁新報)https://www.sakigake.jp/news/article/20261208CO0115/ ・ (南日本新聞)http://373news.com/news/national/detail/2026120801001260/</li>
+    <li>テレビ朝日系(ANN)「高齢者の医療費3割負担の対象拡大で一致 来年の通常国会に法案を提出へ」https://news.yahoo.co.jp/articles/b788abddaca5ff91e9f1876a5c114569282bfdbc</li>
+    <li>毎日新聞「高齢者医療費窓口負担、3割対象拡大へ 70代負担増も」https://news.yahoo.co.jp/articles/55ab5798c4166e287579fc667ae17e256c34fbfd</li>
+    <li>NHK「70歳以上の窓口負担 3割負担対象拡大へ 自民 維新実務者協議」https://news.web.nhk/newsweb/na/nd-20261208de88414</li>
+    <li>厚生労働省「70歳から74歳の方の医療費の窓口負担についてのお知らせ」https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryouhoken/iryouhifutan.html</li>
+    <li>厚生労働省 後期高齢者の窓口負担割合の見直し(2割負担)資料 https://www.mhlw.go.jp/content/000720039.pdf</li>
+    <li>北九州市 国保 70〜74歳の一部負担金 https://www.city.kitakyushu.lg.jp/ho-huku/file_0011.html</li>
+    <li>堺市 高齢受給者の一部負担金 https://www.city.sakai.lg.jp/kurashi/honen/kokuho/koreiiryo/ichibu.html</li>
+    <li>横浜市 70歳から74歳の方の医療 https://www.city.yokohama.lg.jp/kurashi/koseki-zei-hoken/kokuho/iryo/zenkou.html</li>
+    <li>鹿児島市 よくある質問(後期高齢者医療の負担割合)https://www.city.kagoshima.lg.jp/faq-kurashi/choju-iryo/q31.html</li>
+    <li>生命保険文化センター「高額療養費制度について知りたい」https://www.jili.or.jp/lifeplan/lifesecurity/8455.html</li>
+    <li>LIMO「2026年8月から引き上げ 高額療養費制度の自己負担限度額」https://limo.media/articles/-/137105</li>
+    <li>LIMO「財務省が70歳以上の通院費の上限に廃止を求める」https://limo.media/articles/-/148167</li>
+  </ul>
+</section>
+
+<section aria-labelledby="h10s">
+  <h2 id="h10s"><span class="n">→</span>ほかの道具</h2>
+  <ul class="plain">
+    <li><a href="../day041-kisei-jushin/">帰省先で熱が出たら 年末年始の受診 段取り帳</a></li>
+    <li><a href="../day042-oya-denwa/">帰省のついでに 親の電話の守り 設定帳</a></li>
+    <li><a href="../day049-gensen-yomitoki/">源泉徴収票の読みとき帳 2026年分</a></li>
+    <li><a href="../">毎日ひとつの小さな道具箱(一覧)</a></li>
+  </ul>
+</section>
+
+<footer>毎日ひとつの小さな道具箱 ・ Day 052 ・ 2026年12月9日公開。制度の情報を整理したもので、個別の判定は加入先の保険者・市区町村がします。</footer>
+</div>
+<script>
+(function(){
+  const $=id=>document.getElementById(id);
+  const val=n=>{const e=document.querySelector('input[name="'+n+'"]:checked');return e?e.value:null};
+  const yen=v=>Math.round(v).toLocaleString('ja-JP')+'円';
+  const wari=r=>(r===0.25?'2.5':String(Math.round(r*10)))+'割';
+  const URL_='https://alternativestudio2021-collab.github.io/daily-launch-sites/day052-iryohi-wari/';
+  document.querySelectorAll('[data-med]').forEach(b=>b.addEventListener('click',()=>{$('med').value=b.dataset.med;calc()}));
+  function capFor(rate,med,hikazei){
+    if(hikazei) return {m:null,y:null};
+    if(rate>=0.3){const m=85800+Math.max(0,med-286000)*0.01;return {m:m,y:null}}
+    return {m:22000,y:216000};
+  }
+  function apply(rate,med,hikazei){
+    const raw=med*rate, c=capFor(rate,med,hikazei);
+    const m=c.m==null?raw:Math.min(raw,c.m);
+    let y=m*12; if(c.y!=null) y=Math.min(y,c.y);
+    return {raw:raw,m:m,y:y};
+  }
+  function calc(){
+    const age=val('age'), two=val('hh')==='2', hikazei=val('tax')==='hikazei';
+    const kz=Math.max(0,parseFloat($('kazei').value)||0), inc=Math.max(0,parseFloat($('inc').value)||0);
+    const med=Math.max(0,parseFloat($('med').value)||0);
+    const L=parseInt($('line').value,10), L2=Math.round(L*520/383);
+    const low=parseFloat(val('low'));
+    $('lineV').textContent=L+'万円(2人以上は'+L2+'万円と仮定)';
+    $('r7074').style.display=age==='70'?'':'none';
+    $('incomeBox').style.opacity=hikazei?.5:1;
+    const incLine=two?520:383, lineNew=two?L2:L;
+    // 今
+    let now, reason, canApply=false;
+    const base75=(!hikazei && kz>=28 && inc>=(two?320:200))?0.2:0.1;
+    if(hikazei){now=age==='70'?0.2:0.1;reason='住民税非課税の世帯は、70〜74歳は2割、75歳以上は1割です。';}
+    else if(kz>=145 && inc>=incLine){now=0.3;reason='課税所得145万円以上で、収入が'+incLine+'万円以上のため、今も3割(現役並み所得)です。';}
+    else if(kz>=145){now=age==='70'?0.2:base75;canApply=true;reason='課税所得は145万円以上ですが、収入が'+incLine+'万円に届かないため、申請すれば'+wari(now)+'です(申請していないと3割のままのことがあります)。';}
+    else {now=age==='70'?0.2:base75;reason=age==='70'?'課税所得が145万円未満のため2割です。':(now===0.2?'課税所得28万円以上で、年金収入+その他の合計所得が'+(two?320:200)+'万円以上のため2割です(収入の合計を目安に判定)。':'課税所得や収入が2割の線に届かないため1割です。');}
+    // 見直し案
+    let nw, r2;
+    if(!hikazei && inc>=lineNew){nw=0.3;r2=' 見直し案の線('+lineNew+'万円)以上なので3割になります。'}
+    else if(age==='70'){nw=Math.max(low,0.2);r2=hikazei?' 非課税世帯の扱い(配慮措置)は未定のため、70〜74歳の割合の選択をそのまま当てています。':' 線より下なので、70〜74歳の割合('+wari(low)+')を当てています。'}
+    else {nw=hikazei?0.1:base75;r2=' 線より下なので、75歳以上の1割・2割のルールのままと仮定しています。'}
+    if(now===0.3 && nw<0.3) nw=0.3;
+    $('nowR').textContent=wari(now);$('newR').textContent=wari(nw);
+    $('newR').className='big '+(nw>now?'up':'same');
+    $('why').textContent=reason+r2+(hikazei?'':' 課税所得の線をどう変えるかは未定のため、見直し案は収入だけで判定しています。');
+    const a=apply(now,med,hikazei), b=apply(nw,med,hikazei);
+    $('c1').textContent=yen(a.raw);$('c2').textContent=yen(b.raw);
+    $('m1').textContent=yen(a.m);$('m2').textContent=yen(b.m);
+    $('y1').textContent=yen(a.y);$('y2').textContent=yen(b.y);
+    const d=b.y-a.y;$('dy').textContent=(d>0?'+':'')+yen(d);
+    $('apply').innerHTML=canApply?'<div class="warn"><b>申請で下がるかもしれません。</b>課税所得は145万円以上でも、収入が'+incLine+'万円未満なら、市区町村(75歳以上は後期高齢者医療の窓口)に「基準収入額適用申請」をすると'+wari(now)+'になります。今の資格確認書が3割なら、窓口で確かめてください。</div>':(nw>now?'<div class="warn">見直し案の線では<b>'+wari(now)+'→'+wari(nw)+'</b>。外来が月'+yen(med)+'のままなら、年で約'+yen(d)+'増えます(上限を当てた後)。</div>':'<div class="ok">見直し案の線('+lineNew+'万円)でも、割合は変わらない見込みです。線がもっと下がった場合は、上のつまみで確かめられます。</div>');
+    const t='親の医療費、何割になるか試算しました。今のルールで'+wari(now)+'。3割の線が年収'+lineNew+'万円まで下がると'+wari(nw)+'で、外来が月'+Math.round(med/1000)/10+'万円なら年'+(d>0?'+':'')+yen(d)+'。いつからかは未定(12/8に自民・維新が対象拡大で一致)。資格確認書の負担割合の欄を一度見せてください。';
+    $('msg').value=t+'\n'+URL_;
+    $('ln').href='https://line.me/R/share?text='+encodeURIComponent(t+'\n'+URL_);
+    $('xx').href='https://x.com/intent/post?text='+encodeURIComponent(t)+'&url='+encodeURIComponent(URL_);
+  }
+  document.querySelectorAll('input').forEach(e=>e.addEventListener('input',calc));
+  $('cp').addEventListener('click',()=>{const m=$('msg');m.select();try{navigator.clipboard.writeText(m.value)}catch(e){document.execCommand('copy')}$('cp').textContent='コピーしました'});
+  calc();
+})();
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "59431ea6e48b47b49215d824ddbbe573"}'></script><!-- End Cloudflare Web Analytics -->
+</body></html>
