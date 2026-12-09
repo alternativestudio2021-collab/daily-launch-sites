@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>欠航・遅延したら その場の段取り帳 国内線 2026-27年末年始</title>
+<meta name="description" content="国内線が欠航・遅延したときに、払い戻しと振替、ホテル代・交通費が出るかどうか、取っておく書類、カード付帯の遅延保険の確かめ方を、航空会社(JAL・ANA・スカイマーク・Peach・ジェットスター)と原因(天候か会社側か)から順番に出します。12月9日のJAL・ANAシステム障害で影響を受けた人の確認点も。">
+<link rel="canonical" href="https://alternativestudio2021-collab.github.io/daily-launch-sites/day053-kekko-dandori/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="欠航・遅延したら その場の段取り帳 国内線 2026-27年末年始">
+<meta property="og:description" content="航空会社と原因を選ぶと、払い戻し・振替・ホテル代が出るか・取っておく書類・遅延保険の確かめ方を順番に。12/9のJAL・ANAシステム障害の確認点も。">
+<meta property="og:url" content="https://alternativestudio2021-collab.github.io/daily-launch-sites/day053-kekko-dandori/">
+<meta property="og:site_name" content="毎日ひとつの小さな道具箱">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"国内線が欠航したら、ホテル代は航空会社が払ってくれますか?","acceptedAnswer":{"@type":"Answer","text":"原因によって分かれます。JALとANAは、悪天候や災害など会社の都合ではない欠航・遅延では宿泊費・交通費はお客さま負担と案内しています。機材故障など会社側に原因がある場合は、代わりの便や交通機関が使えず泊まる必要が出たときに、各社が決めた範囲で支払うとしています。Peachは2026年8月19日から、自社が原因の大幅な遅延・欠航で国内線1人1万円までの宿泊費・交通費を補償する制度を始めたと報じられています。"}},
+{"@type":"Question","name":"欠航や遅延のとき、払い戻しの手数料はかかりますか?","acceptedAnswer":{"@type":"Answer","text":"JALとANAは、欠航や遅延(または見込み)の便は手数料なしで払い戻しや便の変更ができると案内しています。払い戻しには有効期限があるので、旅行をやめる場合は早めに手続きしてください。"}},
+{"@type":"Question","name":"12月9日のJAL・ANAのシステム障害で欠航した便も、同じ扱いですか?","acceptedAnswer":{"@type":"Answer","text":"12月9日の障害は空港の旅客システムの不具合で、天候が原因ではありません。報道では、ANAは同日14時以降に発着する国内線の航空券について、運航状況にかかわらず変更・払い戻しを受け付けるとしていました。宿泊費や交通費の扱いは各社の案内メールと公式ページで確かめてください。原因は12月9日時点で確認中とされています。"}},
+{"@type":"Question","name":"クレジットカードの航空機遅延保険は国内線でも使えますか?","acceptedAnswer":{"@type":"Answer","text":"カードによって違います。海外旅行だけが対象のカードも多く、国内線も対象のカードでも『出発予定から4時間以内に代わりの便に乗れなかった』などの条件と、食事代・宿泊代の上限があります。航空会社の補償とは別の仕組みなので、規約と請求期限を確かめてください。"}}
+]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&family=Share+Tech+Mono&display=swap">
+<style>
+:root{
+  --bg:#d9dde1;--board:#16191d;--board2:#22272d;--amber:#ffb627;--amber2:#ffd27a;--green:#53d769;--red:#ff5d4f;
+  --paper:#f7f6f2;--ink:#1a1d22;--sub:#5b6370;--line:#c4c9cf;--blue:#1f5fa8;--blue2:#e3ecf7;--warn:#a5431c;--warn2:#f9e4d9;--ok:#2e6b3d;--ok2:#e0efe3;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Zen Kaku Gothic New",system-ui,sans-serif;line-height:1.75;font-size:16px}
+a{color:var(--blue)}
+.wrap{max-width:920px;margin:0 auto;padding:0 16px 48px}
+.board{background:var(--board);color:var(--amber);border-radius:0 0 14px 14px;padding:22px 18px 18px;box-shadow:0 6px 0 #0b0d10}
+.board .row{display:flex;gap:10px;align-items:center;font-family:"Share Tech Mono",monospace;font-size:13px;letter-spacing:.08em;color:var(--amber2);flex-wrap:wrap}
+.board .row span{background:var(--board2);padding:2px 8px;border-radius:3px}
+.board .row .st{color:var(--red)}
+.board h1{margin:14px 0 6px;font-size:clamp(24px,5.4vw,38px);line-height:1.3;font-weight:900;color:#fff;letter-spacing:.02em}
+.board h1 em{font-style:normal;color:var(--amber)}
+.board p{color:#cfd5dc;margin:6px 0 0;font-size:15px}
+.flap{display:flex;gap:4px;margin-top:14px;flex-wrap:wrap}
+.flap b{font-family:"Share Tech Mono",monospace;background:#0e1013;color:var(--amber);border-top:1px solid #2c3238;padding:4px 7px;font-size:18px;border-radius:3px;position:relative}
+.flap b::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:#000}
+section{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:18px 18px 14px;margin-top:18px}
+h2{font-size:20px;margin:0 0 10px;display:flex;gap:10px;align-items:baseline}
+h2 .gate{font-family:"Share Tech Mono",monospace;font-size:13px;background:var(--board);color:var(--amber);padding:2px 8px;border-radius:3px;flex:none}
+.alert{background:var(--warn2);border-left:5px solid var(--warn);padding:12px 14px;border-radius:6px;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+fieldset{border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:0;background:#fff}
+legend{font-weight:700;font-size:14px;padding:0 4px}
+label{display:flex;gap:8px;align-items:flex-start;font-size:15px;padding:3px 0;cursor:pointer}
+input[type=radio],input[type=checkbox]{margin-top:6px;accent-color:var(--blue)}
+.go{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap}
+button{font:inherit;font-weight:700;border:0;border-radius:6px;padding:10px 18px;cursor:pointer}
+.primary{background:var(--board);color:var(--amber)}
+.ghost{background:#fff;border:1px solid var(--line);color:var(--ink)}
+#out{margin-top:16px}
+.verdicts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:12px}
+.v{border-radius:8px;padding:10px 12px;background:#fff;border:1px solid var(--line)}
+.v .k{font-size:12px;color:var(--sub);font-weight:700;letter-spacing:.05em}
+.v .x{font-size:17px;font-weight:900;line-height:1.4;margin-top:2px}
+.v.ok{background:var(--ok2);border-color:#a9cdb2}.v.ng{background:var(--warn2);border-color:#e1b49d}.v.mid{background:#fff6dc;border-color:#ead38c}
+ol.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+ol.steps li{counter-increment:s;position:relative;padding:10px 12px 10px 52px;border-bottom:1px dashed var(--line)}
+ol.steps li::before{content:counter(s,decimal-leading-zero);position:absolute;left:8px;top:9px;font-family:"Share Tech Mono",monospace;background:var(--board);color:var(--amber);padding:1px 6px;border-radius:3px;font-size:14px}
+ol.steps li b{display:block}
+.small{font-size:13px;color:var(--sub)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{border:1px solid var(--line);padding:8px;vertical-align:top;text-align:left}
+th{background:#eceef0}
+.tablewrap{overflow-x:auto}
+.check li{margin:4px 0}
+textarea{width:100%;min-height:120px;font:inherit;font-size:14px;padding:10px;border:1px solid var(--line);border-radius:6px}
+.share{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.share a,.share button{font-size:14px;padding:8px 14px;border-radius:6px;text-decoration:none;background:#fff;border:1px solid var(--line);color:var(--ink);font-weight:700}
+details{border-top:1px solid var(--line);padding:8px 0}
+summary{font-weight:700;cursor:pointer}
+.src li{font-size:14px;margin:4px 0;word-break:break-all}
+.tools a{display:block;padding:8px 0;border-bottom:1px dashed var(--line);text-decoration:none}
+footer{text-align:center;color:var(--sub);font-size:13px;margin-top:24px}
+@media print{.board{box-shadow:none}.go,.share{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="board">
+  <div class="row"><span>DOMESTIC</span><span>2026-27 年末年始</span><span class="st">CANCELLED / DELAYED</span></div>
+  <h1>欠航・遅延したら<br><em>その場の段取り帳</em></h1>
+  <p>航空会社と原因を選ぶと、払い戻し・振替・ホテル代が出るか・取っておく書類・遅延保険の確かめ方を、やる順に並べます。国内線向けです。</p>
+  <div class="flap" aria-hidden="true"><b>払</b><b>戻</b><b>・</b><b>振</b><b>替</b><b>・</b><b>宿</b><b>泊</b><b>・</b><b>証</b><b>明</b></div>
+</header>
+
+<section>
+  <h2><span class="gate">12/09</span>JAL・ANAのシステム障害で影響を受けた人へ</h2>
+  <div class="alert">
+    12月9日の昼ごろ、JALとANAなどで空港の旅客対応システムに不具合が出て、国内線で欠航と遅延が出ました。ITmediaはJALの国内線116便とANAの2便が欠航したと報じ、同日15時の時点では84便・9,278人に影響と伝えられていました。原因は、両社が使う航空ITのアマデウスのインフラの設定変更とする見方がある一方、12月9日時点では会社側は「確認中」としています。<br>
+    <b>天候が原因ではない</b>ので、下の判定では「システム障害・機材故障など会社側」を選んでください。報道によれば、ANAは同日14時以降に発着する国内線の航空券について、運航状況にかかわらず変更・払い戻しを受け付けるとしていました。宿泊費・交通費の扱いは、各社から届く案内メールと公式ページの条件で確かめてください。
+  </div>
+</section>
+
+<section id="tool">
+  <h2><span class="gate">GATE 1</span>いまの状況を選ぶ</h2>
+  <div class="grid">
+    <fieldset><legend>航空会社</legend>
+      <label><input type="radio" name="al" value="jal" checked>JAL(日本航空・JAL系列)</label>
+      <label><input type="radio" name="al" value="ana">ANA(ANA系列)</label>
+      <label><input type="radio" name="al" value="sky">スカイマーク</label>
+      <label><input type="radio" name="al" value="peach">Peach</label>
+      <label><input type="radio" name="al" value="jet">ジェットスター・ジャパン</label>
+      <label><input type="radio" name="al" value="other">そのほか</label>
+    </fieldset>
+    <fieldset><legend>何が起きた?</legend>
+      <label><input type="radio" name="ev" value="cancel" checked>欠航が決まった</label>
+      <label><input type="radio" name="ev" value="delay">30分以上の遅延(決まった・見込み)</label>
+      <label><input type="radio" name="ev" value="maybe">まだ決まっていないが、運航に影響が出そう</label>
+    </fieldset>
+    <fieldset><legend>原因(案内放送・メールの言葉)</legend>
+      <label><input type="radio" name="cz" value="weather" checked>天候・雪・台風・地震・空港閉鎖など</label>
+      <label><input type="radio" name="cz" value="company">機材故障・整備・システム障害・乗員の都合など</label>
+      <label><input type="radio" name="cz" value="unknown">わからない</label>
+    </fieldset>
+    <fieldset><legend>いまどこ? その日のうちに動ける?</legend>
+      <label><input type="radio" name="wh" value="home" checked>まだ家・出発前</label>
+      <label><input type="radio" name="wh" value="airport">空港にいる(出発地)</label>
+      <label><input type="radio" name="wh" value="transit">乗り継ぎ地・旅先で帰れない</label>
+      <label><input type="checkbox" id="stay">今日中に目的地に着けず、泊まりになりそう</label>
+    </fieldset>
+    <fieldset><legend>買い方・持っているもの</legend>
+      <label><input type="checkbox" id="tour">ツアー(航空券+ホテルのセット)で買った</label>
+      <label><input type="checkbox" id="card">遅延保険の付いたクレジットカードで払った(かもしれない)</label>
+      <label><input type="checkbox" id="kids">子ども・高齢の家族・薬が要る人が一緒</label>
+    </fieldset>
+  </div>
+  <div class="go">
+    <button class="primary" id="run" type="button">段取りを出す</button>
+    <button class="ghost" id="print" type="button">印刷・PDFで保存</button>
+  </div>
+  <div id="out" aria-live="polite"></div>
+</section>
+
+<section>
+  <h2><span class="gate">GATE 2</span>航空会社ごとの扱い(国内線・目安)</h2>
+  <div class="tablewrap"><table>
+    <tr><th>会社</th><th>払い戻し・変更</th><th>天候などが原因のとき</th><th>会社側が原因のとき</th></tr>
+    <tr><td>JAL</td><td>運航に影響が見込まれる便は、欠航が決まる前でも手数料なしで変更・払い戻し(予約詳細画面から)。振替は空席があれば手数料なしで1回、同じ路線の便へ</td><td>宿泊費・交通費はお客さま負担</td><td>代わりの便や地上交通が手配できず泊まる必要が出たとき、JALが定める範囲で支払い。いったん立て替え、後日払い戻し。上限と精算方法は対象者にメールで案内</td></tr>
+    <tr><td>ANA</td><td>欠航・遅延の便は手数料なしで払い戻し・便の変更</td><td>ANA便への変更か払い戻し。交通費・宿泊費はお客さま負担</td><td>30分以上の遅延・欠航で、到着空港から目的地まで公共交通が使えない場合などに、ANAが定める範囲で宿泊費・交通費を支払い</td></tr>
+    <tr><td>スカイマーク</td><td>自社の後続便への振替か払い戻し</td><td>他社便や他の交通機関への振替は原則なし</td><td>会社都合の費用を申請するときは、ホテルの領収書の原本を取っておく</td></tr>
+    <tr><td>Peach</td><td>手数料なしの全額払い戻しか、自社便への無料振替(出発予定日の翌日から一定期間内の空席便)</td><td>補償の対象外</td><td>2026年8月19日から、自社が原因の大幅な遅延・欠航で宿泊費・交通費を実費補償(国内線1人1万円まで、国際線2万円まで)。領収書で事後申請</td></tr>
+    <tr><td>ジェットスター</td><td>後続のジェットスター便への振替か払い戻し</td><td>補償なし</td><td>宿泊費の扱いは解説記事によって食い違いがあります。公式の案内で確かめてください</td></tr>
+  </table></div>
+  <p class="small">各社の公式FAQと報道・解説記事(下の出典)をもとに12月10日時点でまとめた目安です。最終的には、予約した会社の公式ページ、運送約款、届いた案内メールが優先します。</p>
+</section>
+
+<section>
+  <h2><span class="gate">GATE 3</span>年末年始に乗る人の前日チェック</h2>
+  <ul class="check">
+    <li>予約確認メールに登録した<b>メールアドレスと電話番号が、今使っているもの</b>になっているか(欠航や振替の案内はここに届きます)</li>
+    <li>航空会社のアプリかサイトで、<b>予約番号からすぐ予約詳細を開ける</b>状態にしておく(カウンターは混みます)</li>
+    <li>払ったカードに<b>国内の航空機遅延費用</b>が付いているか、会員ページで一度だけ確かめておく</li>
+    <li>毎日飲む薬は、帰りが1〜2日延びても足りる分を手荷物に。モバイルバッテリーの機内ルールは <a href="../day035-battery-kinai/">Day 35</a> に</li>
+    <li>雪の予報が出ている地域は、前日のうちに運航の見通しと、新幹線・高速バスの代わりの道を見ておく(車と新幹線の差額は <a href="../day047-kisei-sagaku/">Day 47</a>)</li>
+  </ul>
+</section>
+
+<section>
+  <h2><span class="gate">SHARE</span>一緒に移動する家族に送る</h2>
+  <p class="small">上で「段取りを出す」を押すと、結果の要点がここに入ります。</p>
+  <textarea id="msg" aria-label="家族に送る文">欠航・遅延したときの段取り(払い戻し・振替・ホテル代・取っておく書類)をここで確かめられます。
+https://alternativestudio2021-collab.github.io/daily-launch-sites/day053-kekko-dandori/</textarea>
+  <div class="share">
+    <a id="line" href="#" target="_blank" rel="noopener">LINEで送る</a>
+    <a id="x" href="#" target="_blank" rel="noopener">Xに投稿</a>
+    <button type="button" id="copy">文をコピー</button>
+  </div>
+</section>
+
+<section>
+  <h2><span class="gate">FAQ</span>よくある質問</h2>
+  <details><summary>国内線が欠航したら、ホテル代は航空会社が払ってくれますか?</summary><p>原因で分かれます。JAL・ANAは、悪天候や災害など会社の都合でない欠航・遅延では宿泊費・交通費はお客さま負担と案内しています。機材故障など会社側が原因で、代わりの便や交通機関が使えず泊まる必要が出たときは、各社が決めた範囲で支払うとしています。Peachは2026年8月19日から、自社が原因の大幅な遅延・欠航に国内線1人1万円までの補償を始めたと報じられています。</p></details>
+  <details><summary>払い戻しの手数料はかかりますか?</summary><p>JAL・ANAは、欠航・遅延(見込みを含む)の便は手数料なしで払い戻し・変更できると案内しています。払い戻しには有効期限があり、切れると受け付けられません。</p></details>
+  <details><summary>12月9日のシステム障害で欠航した便は?</summary><p>天候が原因ではありません。報道では、ANAは同日14時以降に発着する国内線の航空券について、運航状況にかかわらず変更・払い戻しを受け付けるとしていました。宿泊費・交通費は各社の案内メールと公式ページの条件で確かめてください。原因は12月9日時点で確認中とされています。</p></details>
+  <details><summary>カード付帯の航空機遅延保険は国内線でも使えますか?</summary><p>カードによります。海外旅行だけが対象のカードも多くあります。国内線も対象でも「出発予定から4時間以内に代わりの便に乗れなかった」などの条件や、食事代・宿泊代の上限(例:2万円まで)があります。航空会社の補償とは別の仕組みで、請求期限(例:30日以内)があるものもあるので、規約で確かめてください。</p></details>
+  <details><summary>ツアーで買った場合は?</summary><p>航空券とホテルがセットのツアーは、申し込んだ旅行会社が窓口になることが多く、航空会社の窓口で払い戻すと扱いが変わることがあります。まず旅行会社の案内(欠航時の取扱い)を確かめてください。</p></details>
+</section>
+
+<section>
+  <h2><span class="gate">SRC</span>出典(12月10日確認)</h2>
+  <ol class="src">
+    <li><a href="https://faq-jp.jal.co.jp/ja/s/article/jdsp000000R0000000030968dom" rel="nofollow">JAL よくあるご質問:国内線|予約便が遅延・欠航になり宿泊費や交通費が発生した場合、費用は負担してもらえますか。</a></li>
+    <li><a href="https://faq-jp.jal.co.jp/ja/s/article/jdsp000000R0000000029679dom" rel="nofollow">JAL よくあるご質問:国内線|予約便が欠航・遅延した(もしくは予想される)場合、予約の変更、払い戻しはできますか。</a></li>
+    <li><a href="https://www.jal.co.jp/jp/ja/domtour/info/index02.html" rel="nofollow">JAL国内ツアー:欠航、運航に影響が見込まれる際のお取り扱いについて</a></li>
+    <li><a href="https://www.ana.co.jp/ja/jp/guide/reservation/refund/domestic/weather/" rel="nofollow">ANA:悪天候などが理由の変更・払い戻し</a></li>
+    <li><a href="https://www.ana.co.jp/ja/jp/guide/reservation/refund/expenses/" rel="nofollow">ANA:機材故障などが理由の振り替えに伴う諸費用のご案内</a></li>
+    <li><a href="https://www.itmedia.co.jp/business/articles/2612/09/news078.html" rel="nofollow">ITmedia ビジネスオンライン(2026/12/9):JALとANAのシステム障害が復旧 原因は委託先ITインフラの「設定変更」:国内線116便欠航</a></li>
+    <li><a href="https://kn.itmedia.co.jp/kn/article/2612/09/2000003883/" rel="nofollow">キーマンズネット(2026/12/9):JAL、ANAでシステム障害 不具合の内容は異なるも共通の委託先が関係か</a></li>
+    <li><a href="https://www.techno-edge.net/article/2026/12/09/5952.html" rel="nofollow">テクノエッジ(2026/12/9):JALやANAなど国内航空5社で空港システムに不具合</a></li>
+    <li><a href="https://kurabetter.com/archives/33284" rel="nofollow">kurabetter(2026/12/9):JAL・ANAで80便以上が欠航 航空券の払い戻しやホテル代は補償される?(ANAの14時以降の取扱いの報道)</a></li>
+    <li><a href="https://japan-transportation.com/archives/33542" rel="nofollow">Peach 欠航・遅延時の補償制度を導入(2026年8月19日開始、国内最大1万円・国際最大2万円)</a></li>
+    <li><a href="https://sky-budget.com/2026/07/31/peach-aviation-news-7/" rel="nofollow">Peach、自社起因の大幅遅延・欠航発生時における宿泊・交通費の新補償制度を導入</a></li>
+    <li><a href="https://jp.trip.com/guide/info/skymark-flight-cancellation.html" rel="nofollow">Trip.com:スカイマーク欠航時の対処法まとめ</a></li>
+    <li><a href="https://lcc.tabiris.com/delay.html" rel="nofollow">格安航空会社LCC研究所:LCCの遅延・欠航時の対応</a></li>
+    <li><a href="https://www.smbc-card.com/nyukai/magazine/knowledge/plane-delay.jsp" rel="nofollow">三井住友カード:飛行機が遅延したら補償される? クレジットカード付帯の航空機遅延保険について</a></li>
+  </ol>
+  <p class="small">このページは航空会社・カード会社とは関係のない個人の道具箱です。補償の可否を約束するものではありません。</p>
+</section>
+
+<section class="tools">
+  <h2><span class="gate">MORE</span>ほかの道具</h2>
+  <a href="../day052-iryohi-wari/">Day 52 親の医療費 何割になる? 窓口負担 見直し試算帳</a>
+  <a href="../day047-kisei-sagaku/">Day 47 帰省は車か新幹線か 差額帳 2026-27年末年始</a>
+  <a href="../day041-kisei-jushin/">Day 41 帰省先で熱が出たら 年末年始の受診 段取り帳</a>
+  <a href="../">一覧:毎日ひとつの小さな道具箱</a>
+</section>
+
+<footer>毎日ひとつの小さな道具箱 · Day 53 · 2026年12月10日公開</footer>
+</div>
+
+<script>
+(function(){
+var NAME={jal:"JAL",ana:"ANA",sky:"スカイマーク",peach:"Peach",jet:"ジェットスター",other:"その航空会社"};
+function val(n){var e=document.querySelector('input[name="'+n+'"]:checked');return e?e.value:"";}
+function chk(id){return document.getElementById(id).checked;}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function run(){
+  var al=val("al"),ev=val("ev"),cz=val("cz"),wh=val("wh"),stay=chk("stay"),tour=chk("tour"),card=chk("card"),kids=chk("kids");
+  var n=NAME[al];
+  var refund,refundCls,hotel,hotelCls,card1,card1Cls;
+  if(ev==="maybe"){refund="多くは手数料なしで変更・払い戻しの受付あり";refundCls="ok";
+    if(al==="jal")refund="欠航が決まる前でも手数料なしで変更・払い戻しできる";
+  }else{refund="手数料なしで払い戻し・振替";refundCls="ok";}
+  if(tour){refund="まず旅行会社の案内に従う(航空会社で払い戻すと扱いが変わることも)";refundCls="mid";}
+  if(cz==="weather"){hotel="出ない(自己負担)";hotelCls="ng";}
+  else if(cz==="company"){
+    if(al==="jal"||al==="ana"){hotel=stay?"会社が定める範囲で出る可能性あり(立て替え→後日精算)":"泊まりにならなければ対象外のことが多い";hotelCls=stay?"ok":"mid";}
+    else if(al==="peach"){hotel=stay?"国内線1人1万円までの実費補償の対象になりうる":"大幅な遅延・欠航が条件";hotelCls=stay?"ok":"mid";}
+    else if(al==="sky"){hotel="申請の可能性あり。領収書原本を必ず保管";hotelCls="mid";}
+    else{hotel="公式の案内で確認(情報が食い違っています)";hotelCls="mid";}
+  }else{hotel="原因しだい。案内の言葉を確かめる";hotelCls="mid";}
+  if(card){card1="航空会社とは別に請求できるかも(国内対象か・4時間などの条件を確認)";card1Cls="mid";}
+  else{card1="なし、または未確認";card1Cls="ng";}
+  var steps=[];
+  if(wh==="home"){
+    steps.push(["空港へ向かう前に予約詳細を開く",n+"のアプリ・サイトで便の状況と、変更・払い戻しの受付が出ているかを見ます。カウンターより先にネットの方が空いています。"]);
+  }else{
+    steps.push(["列に並びながらネットでも手続き",n+"のアプリ・サイトの予約詳細から振替・払い戻しを試します。カウンターの列とネットの両方を同時に進めると早く席が取れることがあります。"]);
+  }
+  if(ev!=="maybe"){
+    steps.push(["振替か払い戻しかを決める","旅行を続けるなら空席のある後続便へ。"+(al==="jal"?"JALは空席があれば手数料なしで1回、同じ路線の便へ振り替えられます。":"")+(al==="peach"?"Peachは自社便の空席がある便へ無料で振り替えられます。":"")+(al==="sky"||al==="jet"?"他社便への振替は原則ありません。新幹線などに切り替えるなら払い戻しを選びます。":"")+"やめるなら払い戻し。払い戻しには有効期限があります。"]);
+  }else{
+    steps.push(["欠航が決まる前に動くか決める","代わりの便や新幹線の席が埋まる前に変更する手もあります。運航の見込みと、雪の予報や帰りの日程を見て判断します。"]);
+  }
+  if(cz==="unknown")steps.push(["原因を聞いて書き留める","カウンター・案内メール・アプリの表示で「天候」か「機材・システムなど」かを確かめ、時刻と一緒にメモします。ホテル代が出るかどうかがここで分かれます。"]);
+  if(stay){
+    if(cz==="weather")steps.push(["泊まる場所を先に押さえる","天候が原因の場合、宿泊費は自己負担です。空港近くのホテルは早く埋まるので、振替の手続きと並行して探します。カードの遅延保険が使えるなら、宿泊代は保険の請求に回せるか確かめます。"]);
+    else steps.push(["ホテル代・交通費は立て替えて領収書を取る","会社側が原因で泊まりになる場合、"+(al==="peach"?"Peachは国内線1人1万円までの実費補償の対象になりえます。":al==="jal"||al==="ana"?n+"が定める範囲で後日支払われます。上限や手続きは案内メールで届きます。":"会社に申請する可能性があります。")+"宛名つきの領収書の原本、タクシーなら領収書を必ず取っておきます。"]);
+  }
+  steps.push(["証拠を残す","欠航・遅延の案内画面のスクリーンショット、搭乗券・予約番号、領収書をまとめて1か所に。遅延・欠航の証明は航空会社のサイトやカウンターで出せることが多く、保険の請求に使います。"]);
+  if(card)steps.push(["カードの遅延保険を確かめる","会員ページの付帯保険で「国内」も対象か、何時間以内に代わりの便に乗れなかったら対象か、食事・宿泊の上限、請求期限を見ます。航空会社の補償とは別に請求できる場合があります。"]);
+  if(tour)steps.push(["旅行会社に連絡","ツアーは旅行会社が窓口です。ホテルの扱い(泊まれなかった分の取消料)も一緒に確かめます。"]);
+  if(kids)steps.push(["家族の分を先に確保","薬は手荷物に足りる分があるか、子どもの食事・おむつ、高齢の家族が座って待てる場所を先に。空港の案内カウンターに伝えると優先の案内がある場合があります。"]);
+  steps.push(["家族・行き先に連絡","着く時間が変わることと、振替後の便名・到着時刻を伝えます。下の「家族に送る」欄が使えます。"]);
+  var h='<div class="verdicts">'+
+    '<div class="v '+refundCls+'"><div class="k">払い戻し・振替</div><div class="x">'+esc(refund)+'</div></div>'+
+    '<div class="v '+hotelCls+'"><div class="k">ホテル代・交通費</div><div class="x">'+esc(hotel)+'</div></div>'+
+    '<div class="v '+card1Cls+'"><div class="k">カードの遅延保険</div><div class="x">'+esc(card1)+'</div></div></div>';
+  h+='<ol class="steps">'+steps.map(function(s){return '<li><b>'+esc(s[0])+'</b>'+esc(s[1])+'</li>';}).join("")+'</ol>';
+  h+='<p class="small">'+esc(n)+'の公式案内・運送約款が優先します。この判定は12月10日時点の公開情報にもとづく目安です。</p>';
+  document.getElementById("out").innerHTML=h;
+  var evs={cancel:"欠航",delay:"遅延",maybe:"運航に影響が出そう"}[ev];
+  var czs={weather:"天候など",company:"会社側(機材・システムなど)",unknown:"原因不明"}[cz];
+  var m=n+"の便が"+evs+"("+czs+")。\n払い戻し・振替: "+refund+"\nホテル代・交通費: "+hotel+"\n領収書と欠航の案内画面は取っておく。\n段取りの確認: https://alternativestudio2021-collab.github.io/daily-launch-sites/day053-kekko-dandori/";
+  document.getElementById("msg").value=m;setShare();
+  document.getElementById("out").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function setShare(){
+  var t=document.getElementById("msg").value;
+  document.getElementById("line").href="https://line.me/R/share?text="+encodeURIComponent(t);
+  document.getElementById("x").href="https://x.com/intent/post?text="+encodeURIComponent(t);
+}
+document.getElementById("run").addEventListener("click",run);
+document.getElementById("print").addEventListener("click",function(){window.print();});
+document.getElementById("msg").addEventListener("input",setShare);
+document.getElementById("copy").addEventListener("click",function(){
+  var t=document.getElementById("msg").value,b=this;
+  try{navigator.clipboard.writeText(t).then(function(){b.textContent="コピーしました";});}catch(e){document.getElementById("msg").select();}
+});
+setShare();
+})();
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "59431ea6e48b47b49215d824ddbbe573"}'></script><!-- End Cloudflare Web Analytics -->
+</body></html>
