@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>海外で払うと実質いくら? 支払い方別の円換算帳 2026-27年末年始</title>
+<meta name="description" content="1ドル161円台の円安と、カードの海外事務手数料の引き上げ(楽天・三井住友3.63%、三菱UFJニコス系は2026年11月から改定)で、年末年始の海外旅行の支払いは方法で差が出ます。現地での支出額とレートを入れると、カード・デビット・両替ごとの円の金額と差を出し、レジで『円で払いますか』と聞かれたときの判定もできます。">
+<link rel="canonical" href="https://alternativestudio2021-collab.github.io/daily-launch-sites/day054-kaigai-jisshitsu/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="海外で払うと実質いくら? 支払い方別の円換算帳 2026-27年末年始">
+<meta property="og:description" content="現地での支出額とレートから、カード・デビット・両替ごとの円の金額と差を出す。レジで『円で払いますか』と聞かれたときの判定つき。">
+<meta property="og:url" content="https://alternativestudio2021-collab.github.io/daily-launch-sites/day054-kaigai-jisshitsu/">
+<meta property="og:site_name" content="毎日ひとつの小さな道具箱">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"海外でクレジットカードを使うと、レート以外に何がかかりますか?","acceptedAnswer":{"@type":"Answer","text":"国際ブランドが決めた基準レートに、カード会社の海外事務手数料(事務処理手数料)が上乗せされて円に換算されます。楽天カードは2025年3月1日から3.63%(税込)、三井住友カードのVisa・Mastercardは2024年11月の改定で3.63%、JCBブランドの事務処理コストは1.60%です。三菱UFJニコスは2026年11月利用分から料率を改定しました。同じブランドでも発行会社で料率が違うので、会員ページで確かめてください。"}},
+{"@type":"Question","name":"海外のお店で『日本円で払いますか?』と聞かれたら、どちらを選べばいいですか?","acceptedAnswer":{"@type":"Answer","text":"円で払う方式(DCC、自国通貨決済)は、お店側の決めたレートで換算されるため割高になりやすいとされています。ただし差はレートとカードの手数料で変わるので、このページの『レジでの判定』に、現地通貨の金額と端末に出た円の金額を入れて比べられます。現地通貨を選んだつもりでも円になっていないか、レシートの通貨を確かめてください。"}},
+{"@type":"Question","name":"カードの請求額は、使った日のレートで決まりますか?","acceptedAnswer":{"@type":"Answer","text":"多くの場合、使った日ではなく、国際ブランドやカード会社が売上を処理した日のレートで換算されます。円安・円高が進むと、使った日に計算した金額と請求額がずれることがあります。"}},
+{"@type":"Question","name":"このページは、どのカードを作るべきかを勧めていますか?","acceptedAnswer":{"@type":"Answer","text":"勧めていません。手数料の料率は改定が続いているため、入っている料率は2026年12月11日時点で公表・報道で確かめられた目安です。自分のカードの料率に書き換えて使ってください。為替の予想もしていません。"}}
+]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700;800&family=IBM+Plex+Mono:wght@400;600&family=Noto+Sans+JP:wght@400;700&display=swap">
+<style>
+:root{
+  --bg:#efeadb;--note:#f8f4e6;--ink:#1d2a22;--sub:#58655c;--green:#24573c;--green2:#dfe9dc;--green3:#3d7a57;
+  --line:#c9c0a3;--seal:#9c2f2a;--seal2:#f3dcd6;--gold:#a8842c;--gold2:#f4ead0;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans JP",system-ui,sans-serif;line-height:1.75;font-size:16px;
+  background-image:repeating-linear-gradient(135deg,rgba(36,87,60,.035) 0 2px,transparent 2px 9px)}
+.wrap{max-width:900px;margin:0 auto;padding:16px}
+a{color:var(--green)}
+.belt{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.12em;color:var(--sub);text-transform:uppercase}
+.note{background:var(--note);border:1px solid var(--line);border-radius:14px;padding:22px 20px;position:relative;overflow:hidden;
+  box-shadow:0 1px 0 #fff inset,0 8px 24px rgba(40,50,30,.08)}
+.note::before{content:"";position:absolute;inset:8px;border:2px double rgba(36,87,60,.35);border-radius:10px;pointer-events:none}
+.bill{border-color:#b9ae8a}
+.bill::after{content:"";position:absolute;right:-40px;top:-40px;width:180px;height:180px;border-radius:50%;
+  background:repeating-radial-gradient(circle,rgba(36,87,60,.12) 0 1px,transparent 1px 7px);pointer-events:none}
+h1{font-family:"Shippori Mincho",serif;font-weight:800;font-size:clamp(24px,5.4vw,36px);line-height:1.35;margin:8px 0 10px;color:var(--green)}
+h2{font-family:"Shippori Mincho",serif;font-size:22px;margin:0 0 10px;color:var(--green);display:flex;gap:10px;align-items:baseline}
+h2 .n{font-family:"IBM Plex Mono",monospace;font-size:13px;background:var(--green);color:#f8f4e6;border-radius:4px;padding:1px 7px}
+section{margin:18px 0}
+.lead{margin:0 0 6px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:14px 0 4px}
+.fact{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.fact b{display:block;font-family:"IBM Plex Mono",monospace;font-size:22px;color:var(--green)}
+.fact span{font-size:13px;color:var(--sub)}
+label{font-size:14px;font-weight:700;display:block;margin-bottom:4px}
+input,select{font:inherit;font-family:"IBM Plex Mono","Noto Sans JP",monospace;width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.hint{font-size:13px;color:var(--sub);margin:4px 0 0}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:middle}
+th{font-size:12px;color:var(--sub);font-weight:700}
+td.num{font-family:"IBM Plex Mono",monospace;text-align:right;white-space:nowrap}
+.mtab input[type=number]{width:84px;padding:6px}
+.mtab input[type=checkbox]{width:auto}
+.mtab .nm{font-weight:700}
+.mtab .src{display:block;font-size:12px;color:var(--sub);font-weight:400}
+.scroll{overflow-x:auto}
+.go{font:inherit;font-weight:700;background:var(--green);color:#f8f4e6;border:0;border-radius:999px;padding:11px 22px;cursor:pointer;margin-top:12px}
+.go.sub{background:#fff;color:var(--green);border:1px solid var(--green)}
+.out{margin-top:14px}
+.bar{height:12px;background:var(--green3);border-radius:3px;min-width:2px}
+.bar.best{background:var(--gold)}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:4px;padding:0 6px;margin-left:4px}
+.tag.best{background:var(--gold2);color:#6b5315;border:1px solid var(--gold)}
+.verdict{border-radius:10px;padding:12px 14px;margin-top:12px;font-weight:700}
+.verdict.ok{background:var(--green2);border:1px solid var(--green3)}
+.verdict.ng{background:var(--seal2);border:1px solid var(--seal);color:#4b1714}
+.big{font-family:"IBM Plex Mono",monospace;font-size:26px;color:var(--green)}
+.chk{list-style:none;padding:0;margin:0}
+.chk li{padding:8px 0 8px 30px;border-bottom:1px dashed var(--line);position:relative}
+.chk li::before{content:"";position:absolute;left:4px;top:13px;width:14px;height:14px;border:2px solid var(--green);border-radius:3px}
+.say{font-family:"IBM Plex Mono",monospace;background:#fff;border:1px solid var(--line);border-radius:6px;padding:1px 6px}
+textarea{width:100%;min-height:130px;font:inherit;font-size:14px;padding:10px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.share{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.share a,.share button{font:inherit;font-size:14px;padding:8px 14px;border-radius:6px;text-decoration:none;background:#fff;border:1px solid var(--line);color:var(--ink);font-weight:700;cursor:pointer}
+details{border-bottom:1px solid var(--line);padding:8px 0}
+summary{font-weight:700;cursor:pointer}
+.srcs{font-size:13px;padding-left:18px}
+.srcs li{margin:3px 0;word-break:break-all}
+.disc{font-size:13px;color:var(--sub)}
+.stamp{position:absolute;right:16px;bottom:14px;font-family:"Shippori Mincho",serif;color:var(--seal);border:2px solid var(--seal);border-radius:6px;padding:2px 8px;transform:rotate(-6deg);font-size:13px;opacity:.75}
+footer{text-align:center;color:var(--sub);font-size:13px;margin:26px 0 10px}
+@media (max-width:560px){.note{padding:18px 14px}.stamp{display:none}td,th{padding:7px 4px}.mtab input[type=number]{width:68px}}
+@media print{body{background:#fff}.go,.share{display:none}}
+</style>
+</head><body>
+<div class="wrap">
+<header class="note bill">
+  <div class="belt">毎日ひとつの小さな道具箱 · DAY 054 · 2026.12.11</div>
+  <h1>海外で払うと実質いくら?<br>支払い方別の円換算帳</h1>
+  <p class="lead">ドル円は12月に入って一時1ドル161円台半ばまで動き、アメリカでは12月9日に追加の利上げが決まりました。同じ時期に、クレジットカードの海外事務手数料は1.6%台から4%台まで広がっています。年末年始に海外へ行く前に、<b>同じ買い物が払い方でいくら変わるか</b>を自分の数字で出せるようにしました。為替の予想はしません。</p>
+  <div class="facts">
+    <div class="fact"><b>161円台</b><span>12/2に一時161.48円。7月末以来の円安水準(OANDA)</span></div>
+    <div class="fact"><b>4.00–4.25%</b><span>FRBが12/8〜9の会合で0.25%利上げ(NHK)</span></div>
+    <div class="fact"><b>1.60〜4.50%</b><span>主なカードの海外事務手数料の幅(下の表の出典)</span></div>
+  </div>
+  <span class="stamp">為替予想なし</span>
+</header>
+
+<section class="note" id="s1">
+  <h2><span class="n">1</span>旅の支払いを、方法ごとに円にする</h2>
+  <div class="grid">
+    <div><label for="cur">通貨</label>
+      <select id="cur">
+        <option value="USD" data-u="ドル">米ドル(USD)</option><option value="EUR" data-u="ユーロ">ユーロ(EUR)</option>
+        <option value="KRW" data-u="ウォン">韓国ウォン(KRW)</option><option value="TWD" data-u="台湾ドル">台湾ドル(TWD)</option>
+        <option value="THB" data-u="バーツ">タイバーツ(THB)</option><option value="GBP" data-u="ポンド">英ポンド(GBP)</option>
+        <option value="AUD" data-u="豪ドル">豪ドル(AUD)</option><option value="SGD" data-u="シンガポールドル">シンガポールドル(SGD)</option>
+        <option value="HKD" data-u="香港ドル">香港ドル(HKD)</option><option value="CNY" data-u="人民元">中国人民元(CNY)</option>
+        <option value="VND" data-u="ドン">ベトナムドン(VND)</option><option value="OTHER" data-u="現地通貨">その他</option>
+      </select></div>
+    <div><label for="rate">今日の基準レート(1単位=何円)</label><input id="rate" type="number" step="0.0001" min="0" value="161" inputmode="decimal">
+      <p class="hint">「1ドル 円」などで検索した値(仲値に近い値)を入れます。ウォン・ドンは1単位あたり(例 0.11)。初期値は12月上旬の米ドルの水準です。</p></div>
+    <div><label for="amt">現地で使う予定の合計(現地通貨)</label><input id="amt" type="number" step="any" min="0" value="1500" inputmode="decimal">
+      <p class="hint">ホテル・食事・買い物・交通の合計。航空券など日本で円で払った分は除きます。</p></div>
+  </div>
+
+  <h3 style="font-size:16px;margin:18px 0 6px">比べる払い方(料率は自分のカードの値に書き換えられます)</h3>
+  <div class="scroll">
+  <table class="mtab" id="mtab">
+    <thead><tr><th>使う</th><th>払い方</th><th style="text-align:right">上乗せ率 %</th></tr></thead>
+    <tbody>
+      <tr><td><input type="checkbox" checked></td><td><span class="nm">JCBブランドのカード(事務処理コストのみの発行会社)</span><span class="src">JCBの事務処理コスト 1.60%。発行会社が上乗せする場合あり(三菱UFJカードのJCBは+0.44%)</span></td><td class="num"><input type="number" step="0.01" value="1.60"></td></tr>
+      <tr><td><input type="checkbox" checked></td><td><span class="nm">楽天カード / 三井住友カード(Visa・Mastercard)</span><span class="src">楽天カードは2025年3月1日から3.63%(税込、全ブランド共通)。三井住友カードは2024年11月の改定で3.63%</span></td><td class="num"><input type="number" step="0.01" value="3.63"></td></tr>
+      <tr><td><input type="checkbox" checked></td><td><span class="nm">三菱UFJニコス系のカード(Visa・Mastercard、2026年11月改定後)</span><span class="src">公式発表は「4.09%(税抜)」。解説記事では税込4.50%。適用は2026年11月6日または16日利用分から(会員区分で違う)</span></td><td class="num"><input type="number" step="0.01" value="4.50"></td></tr>
+      <tr><td><input type="checkbox"></td><td><span class="nm">デビット・プリペイド・外貨両替アプリなど</span><span class="src">サービスごとに違うので、公式の料率を入れてください</span></td><td class="num"><input type="number" step="0.01" value="2.00"></td></tr>
+      <tr><td><input type="checkbox" checked></td><td><span class="nm">日本で現金に両替して持っていく</span><span class="src">初期値は仮置きです。下の「3」で店頭のレートから実際の上乗せ率を出して書き換えてください</span></td><td class="num"><input type="number" step="0.01" value="3.00"></td></tr>
+      <tr><td><input type="checkbox"></td><td><span class="nm">お店で「円で払う」(DCC)</span><span class="src">店側のレートなので一定しません。初期値は解説記事の例(現地通貨払い10,363円に対し円払い10,800円、約4.2%高)。下の「2」で端末に出た円の金額から逆算できます</span></td><td class="num"><input type="number" step="0.01" value="4.20"></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <button class="go" id="run1">円にして比べる</button>
+  <div class="out" id="out1" aria-live="polite"></div>
+</section>
+
+<section class="note" id="s2">
+  <h2><span class="n">2</span>レジで「円で払いますか?」と聞かれたら</h2>
+  <p class="lead">端末に現地通貨と円の両方が出たときに、その場で入れて比べます。カードで現地通貨を選んだ場合の見込みと比べて、円払い(DCC)がいくら高いか・安いかを出します。</p>
+  <div class="grid">
+    <div><label for="d_loc">現地通貨の金額</label><input id="d_loc" type="number" step="any" min="0" value="80" inputmode="decimal"></div>
+    <div><label for="d_yen">端末に出た円の金額</label><input id="d_yen" type="number" step="1" min="0" value="13690" inputmode="numeric"></div>
+    <div><label for="d_rate">基準レート(1単位=何円)</label><input id="d_rate" type="number" step="0.0001" min="0" value="161" inputmode="decimal"></div>
+    <div><label for="d_fee">自分のカードの上乗せ率 %</label><input id="d_fee" type="number" step="0.01" min="0" value="3.63" inputmode="decimal"></div>
+  </div>
+  <button class="go" id="run2">その場で比べる</button>
+  <div class="out" id="out2" aria-live="polite"></div>
+  <p class="hint">断るときは <span class="say">Local currency, please.</span>(現地通貨でお願いします)。レシートの通貨表示がJPYになっていないかも見ておきます。カードの請求は売上処理日のレートなので、現地通貨払いの金額は目安です。</p>
+</section>
+
+<section class="note" id="s3">
+  <h2><span class="n">3</span>両替所のレートから上乗せ率を出す</h2>
+  <p class="lead">両替所や銀行の「売り(TTS)」の表示と、その日の基準レートから、何%上乗せされているかを出します。出た値を「1」の表に入れてください。</p>
+  <div class="grid">
+    <div><label for="x_shop">店頭の売りレート(1単位=何円)</label><input id="x_shop" type="number" step="0.0001" min="0" value="165" inputmode="decimal"></div>
+    <div><label for="x_mid">基準レート(1単位=何円)</label><input id="x_mid" type="number" step="0.0001" min="0" value="161" inputmode="decimal"></div>
+    <div><label for="x_fee">別にかかる両替手数料(円、なければ0)</label><input id="x_fee" type="number" step="1" min="0" value="0" inputmode="numeric"></div>
+    <div><label for="x_yen">両替する円の額</label><input id="x_yen" type="number" step="1000" min="0" value="50000" inputmode="numeric"></div>
+  </div>
+  <button class="go sub" id="run3">上乗せ率を出す</button>
+  <div class="out" id="out3" aria-live="polite"></div>
+</section>
+
+<section class="note" id="s4">
+  <h2><span class="n">4</span>出発前に済ませること</h2>
+  <ul class="chk">
+    <li>持っていくカードの会員ページで、<b>海外事務手数料の今の料率</b>を確かめる(2024〜2026年に改定が続いています)</li>
+    <li>ブランドの違うカードを2枚。1枚が使えない店や、止められたときの控えに</li>
+    <li>カードの<b>利用通知</b>と<b>海外利用の設定</b>をオンに。海外利用を止めている設定だと現地で通りません</li>
+    <li>現金は「最初の移動とチップ分」など使い道を決めて両替する。余った外貨を円に戻すときにも上乗せがかかります</li>
+    <li>レジでは現地通貨を選ぶ。レシートの通貨表示を確かめ、控えは帰国後の明細と照らすまで取っておく</li>
+    <li>家族カードを持つ人にも、上の「円で払いますか」の断り方を共有しておく(下の欄から送れます)</li>
+  </ul>
+</section>
+
+<section class="note" id="s5">
+  <h2><span class="n">5</span>家族・同行者に送る</h2>
+  <textarea id="msg" aria-label="送る文面"></textarea>
+  <div class="share">
+    <a id="line" href="#" target="_blank" rel="noopener">LINEで送る</a>
+    <a id="x" href="#" target="_blank" rel="noopener">Xに投稿</a>
+    <button id="copy" type="button">コピー</button>
+    <button id="print" type="button">印刷</button>
+  </div>
+</section>
+
+<section class="note" id="faq">
+  <h2><span class="n">Q</span>よくある質問</h2>
+  <details><summary>海外でクレジットカードを使うと、レート以外に何がかかりますか?</summary><p>国際ブランドの基準レートに、カード会社の海外事務手数料が上乗せされて円に換算されます。楽天カードは2025年3月1日から3.63%(税込)、三井住友カードのVisa・Mastercardは2024年11月の改定で3.63%、JCBブランドの事務処理コストは1.60%です。三菱UFJニコスは2026年11月利用分から料率を改定しました。同じブランドでも発行会社で違うので、会員ページで確かめてください。</p></details>
+  <details><summary>「日本円で払いますか?」と聞かれたら?</summary><p>円で払う方式(DCC)は店側のレートで換算されるため割高になりやすいとされています。ただ差はレートとカードの料率で変わるので、上の「2」で端末に出た金額を入れて比べられます。アメリカン・エキスプレスはDCCを認めていないとする解説もあります。</p></details>
+  <details><summary>請求額は使った日のレートで決まりますか?</summary><p>多くは、国際ブランドやカード会社が売上を処理した日のレートです。使った日から数日ずれるため、相場が動くと計算と請求がずれます。</p></details>
+  <details><summary>どのカードがいいか教えてもらえますか?</summary><p>このページは特定のカードを勧めません。料率は改定が続いており、入っている値は2026年12月11日時点で公表・報道で確かめた目安です。自分のカードの料率に書き換えて使ってください。</p></details>
+</section>
+
+<section class="note">
+  <h2><span class="n">出</span>出典(2026年12月11日に確認)</h2>
+  <ol class="srcs">
+    <li><a href="https://www.oanda.jp/lab-education/market_news/20261202_usdjpy_160_intervention/" rel="noopener">OANDA証券 ドル円が約4か月ぶりの160円台後半、為替介入はあるか(2026年12月2日)</a></li>
+    <li><a href="https://www.oanda.jp/lab-education/market_news/weekly-usdjpy-20261205/" rel="noopener">OANDA証券 ドル円・週間まとめ 一時161円台半ば</a></li>
+    <li><a href="https://news.web.nhk/newsweb/na/nd-20261209de89307" rel="noopener">NHK FRB利上げ決定 来年さらに2回の利上げ想定</a></li>
+    <li><a href="https://www.dlri.co.jp/report/macro/684371.html" rel="noopener">第一生命経済研究所 米国:FRBが追加利上げ(2026年12月8〜9日FOMC)</a></li>
+    <li><a href="https://www.rakuten-card.co.jp/info/news/comission/20241217/" rel="noopener">楽天カード 各種サービスにおける手数料改定および徴収について</a></li>
+    <li><a href="https://www.smbc-card.com/mem/cardinfo/cardinfo4010839.jsp" rel="noopener">三井住友カード 外貨でのショッピングご利用に伴う海外事務処理手数料改定のご案内</a></li>
+    <li><a href="https://www.cr.mufg.jp/member/new/20260515_02.html" rel="noopener">三菱UFJニコス 外貨でのショッピングご利用代金を円貨へ換算するための事務処理手数料改定のお知らせ</a></li>
+    <li><a href="https://www.bousaid.com/20260518-mufg-nicos-foreign-fee-4-5-2026/" rel="noopener">三菱UFJニコスが海外事務手数料を4.5%に変更(2026年11月から)</a></li>
+    <li><a href="https://www.cr.mufg.jp/mufgcard/service/payment/abroad/" rel="noopener">三菱UFJカード 海外でのご利用(JCB 1.60%+0.44%の説明)</a></li>
+    <li><a href="https://www.jal.co.jp/jp/ja/jalcard/guide/overseas.html" rel="noopener">JALカード 海外でのご利用について(JCBの事務処理コスト1.60%、換算日の説明)</a></li>
+    <li><a href="https://www.smbc-card.com/kamei/brand/dcc.jsp" rel="noopener">三井住友カード 外貨建て決済(DCC)取り扱いのご案内</a></li>
+    <li><a href="https://financial-field.com/credit/entry-519936" rel="noopener">ファイナンシャルフィールド 海外で円払いを選んだら思ったより高かった(現地通貨払いとの比較例)</a></li>
+    <li><a href="https://www.lifehacker.jp/2019/10/200551-why-you-should-always-pay-in-local-currency-when-traveling.html" rel="noopener">ライフハッカー 旅行中は現地通貨で払うべき理由</a></li>
+    <li><a href="https://www.smbc-card.com/nyukai/magazine/tabisapo/knowhow/commission_exchange.jsp" rel="noopener">三井住友カード 手数料を抑えて外貨両替をする方法(TTS・仲値の説明)</a></li>
+  </ol>
+  <p class="disc">計算は「現地通貨の額 × 基準レート × (1+上乗せ率)」の目安です。実際の請求は売上処理日のレート、端数処理、ATM手数料、キャッシングの利息などで変わります。料率は各社の公式ページで最新を確かめてください。特定の金融商品・カードの勧誘や推奨、為替の予想はしていません。</p>
+</section>
+
+<footer><a href="../">毎日ひとつの小さな道具箱</a> · Day 054 · 2026年12月11日公開</footer>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i);};
+function n(v){v=parseFloat(v);return isFinite(v)?v:NaN;}
+function yen(v){return Math.round(v).toLocaleString("ja-JP")+"円";}
+function unit(){var o=$("cur").selectedOptions[0];return o.getAttribute("data-u");}
+var last={};
+$("cur").addEventListener("change",function(){
+  var c=this.value;
+  if(c==="USD"){$("rate").value=161;}else{$("rate").value="";$("rate").placeholder="検索した値を入力";$("rate").focus();}
+});
+function run1(){
+  var r=n($("rate").value),a=n($("amt").value),out=$("out1");
+  if(!(r>0)||!(a>0)){out.innerHTML='<p class="verdict ng">基準レートと金額を入れてください。</p>';return;}
+  var rows=[].slice.call(document.querySelectorAll("#mtab tbody tr")),list=[];
+  rows.forEach(function(tr){
+    var on=tr.querySelector("input[type=checkbox]").checked,p=n(tr.querySelector("input[type=number]").value);
+    if(on&&isFinite(p))list.push({name:tr.querySelector(".nm").textContent,p:p,y:a*r*(1+p/100)});
+  });
+  if(!list.length){out.innerHTML='<p class="verdict ng">比べる払い方に1つ以上チェックを入れてください。</p>';return;}
+  var min=Math.min.apply(null,list.map(function(x){return x.y;})),max=Math.max.apply(null,list.map(function(x){return x.y;}));
+  var base=a*r;
+  var h='<p>現地で <b>'+a.toLocaleString("ja-JP")+' '+unit()+'</b> 使うと、手数料なしの換算で <b>'+yen(base)+'</b>。払い方ごとの見込み:</p><div class="scroll"><table><thead><tr><th>払い方</th><th style="text-align:right">円の見込み</th><th style="text-align:right">最安との差</th><th style="width:28%"></th></tr></thead><tbody>';
+  list.sort(function(x,y){return x.y-y.y;}).forEach(function(x){
+    var best=x.y===min;
+    h+='<tr><td>'+x.name+' <span style="color:var(--sub)">('+x.p.toFixed(2)+'%)</span>'+(best?'<span class="tag best">最安</span>':'')+'</td><td class="num">'+yen(x.y)+'</td><td class="num">'+(best?'—':'+'+yen(x.y-min))+'</td><td><div class="bar'+(best?' best':'')+'" style="width:'+Math.max(4,(x.y/max)*100)+'%"></div></td></tr>';
+  });
+  h+='</tbody></table></div>';
+  var bestP=list[0].p,worstP=list[list.length-1].p;
+  h+='<p style="margin-top:14px"><b>レートが動いたら</b>(最安と最高の払い方で)</p><div class="scroll"><table><thead><tr><th>1'+unit()+'あたり</th><th style="text-align:right">最安</th><th style="text-align:right">最高</th></tr></thead><tbody>';
+  [-0.06,-0.03,0,0.03].forEach(function(d){
+    var rr=r*(1+d);
+    h+='<tr><td class="num" style="text-align:left">'+(Math.round(rr*1000)/1000).toLocaleString("ja-JP")+'円'+(d===0?'(今)':' ('+(d>0?'+':'')+Math.round(d*100)+'%)')+'</td><td class="num">'+yen(a*rr*(1+bestP/100))+'</td><td class="num">'+yen(a*rr*(1+worstP/100))+'</td></tr>';
+  });
+  h+='</tbody></table></div><p class="hint">円安・円高の幅は仮の例で、予想ではありません。</p>';
+  h+='<div class="verdict ok">払い方の違いだけで <span class="big">'+yen(max-min)+'</span> の差(上乗せ率 '+bestP.toFixed(2)+'% と '+worstP.toFixed(2)+'%)。</div>';
+  out.innerHTML=h;
+  last={a:a,u:unit(),r:r,min:min,max:max,bn:list[0].name,bp:bestP,wn:list[list.length-1].name,wp:worstP};
+  setMsg();
+}
+function run2(){
+  var l=n($("d_loc").value),y=n($("d_yen").value),r=n($("d_rate").value),f=n($("d_fee").value),out=$("out2");
+  if(!(l>0)||!(y>0)||!(r>0)||!isFinite(f)){out.innerHTML='<p class="verdict ng">4つとも入れてください。</p>';return;}
+  var card=l*r*(1+f/100),imp=y/l,mk=(imp/r-1)*100,diff=y-card;
+  var h='<p>円払いのレートは 1単位=<b>'+(Math.round(imp*10000)/10000)+'円</b>(基準より <b>'+mk.toFixed(2)+'%</b> 上乗せ)。現地通貨で払った場合の見込みは <b>'+yen(card)+'</b>。</p>';
+  if(diff>0){h+='<div class="verdict ng">円で払うと約 <span class="big">'+yen(diff)+'</span> 高くなる見込み。現地通貨を選ぶ方が安くなります。</div>';}
+  else{h+='<div class="verdict ok">この金額なら円払いの方が約 '+yen(-diff)+' 安い見込み。ただし請求日のレート次第で変わります。</div>';}
+  h+='<p class="hint">この上乗せ率('+mk.toFixed(2)+'%)を「1」の「円で払う(DCC)」の欄に入れると、旅全体での差が出ます。</p>';
+  out.innerHTML=h;
+}
+function run3(){
+  var s=n($("x_shop").value),m=n($("x_mid").value),fe=n($("x_fee").value)||0,y=n($("x_yen").value),out=$("out3");
+  if(!(s>0)||!(m>0)||!(y>0)){out.innerHTML='<p class="verdict ng">店頭レート・基準レート・両替額を入れてください。</p>';return;}
+  var got=(y-fe)/s,eff=y/got,mk=(eff/m-1)*100,loss=y-got*m;
+  out.innerHTML='<p><b>'+y.toLocaleString("ja-JP")+'円</b> で受け取れるのは約 <b>'+(Math.floor(got*100)/100).toLocaleString("ja-JP")+'</b>。実質のレートは 1単位='+(Math.round(eff*10000)/10000)+'円。</p><div class="verdict ok">基準レートより <span class="big">'+mk.toFixed(2)+'%</span> 上乗せ(基準レートで換えた場合との差 約'+yen(loss)+')。</div><p class="hint">この値を「1」の「日本で現金に両替」の欄に入れてください。</p>';
+}
+function setMsg(){
+  var t;
+  if(last.a){
+    t="海外での支払いメモ\n現地で "+last.a.toLocaleString("ja-JP")+" "+last.u+" 使う予定(1"+last.u+"="+last.r+"円で計算)\n・いちばん安い払い方:"+last.bn+"("+last.bp.toFixed(2)+"%)→ 約"+yen(last.min)+"\n・いちばん高い払い方:"+last.wn+"("+last.wp.toFixed(2)+"%)→ 約"+yen(last.max)+"\n・差は約"+yen(last.max-last.min)+"\n";
+  }else{t="海外での支払いメモ\n";}
+  t+="レジで『円で払いますか?』と聞かれたら「Local currency, please.」(現地通貨で)。レシートの通貨も確認。\n計算: "+location.href.split("#")[0];
+  $("msg").value=t;setShare();
+}
+function setShare(){
+  var t=$("msg").value;
+  $("line").href="https://line.me/R/share?text="+encodeURIComponent(t);
+  $("x").href="https://x.com/intent/post?text="+encodeURIComponent(t);
+}
+$("run1").addEventListener("click",run1);
+$("run2").addEventListener("click",run2);
+$("run3").addEventListener("click",run3);
+$("msg").addEventListener("input",setShare);
+$("print").addEventListener("click",function(){window.print();});
+$("copy").addEventListener("click",function(){
+  var t=$("msg").value,b=this;
+  try{navigator.clipboard.writeText(t).then(function(){b.textContent="コピーしました";},function(){$("msg").select();});}catch(e){$("msg").select();}
+});
+run1();
+})();
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "59431ea6e48b47b49215d824ddbbe573"}'></script><!-- End Cloudflare Web Analytics -->
+</body></html>
