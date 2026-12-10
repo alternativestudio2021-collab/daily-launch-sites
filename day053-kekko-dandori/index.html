@@ -89,7 +89,7 @@ footer{text-align:center;color:var(--sub);font-size:13px;margin-top:24px}
 <section>
   <h2><span class="gate">12/09</span>JAL・ANAのシステム障害で影響を受けた人へ</h2>
   <div class="alert">
-    12月9日の昼ごろ、JALとANAなどで空港の旅客対応システムに不具合が出て、国内線で欠航と遅延が出ました。ITmediaはJALの国内線116便とANAの2便が欠航したと報じ、同日15時の時点では84便・9,278人に影響と伝えられていました。原因は、両社が使う航空ITのアマデウスのインフラの設定変更とする見方がある一方、12月9日時点では会社側は「確認中」としています。<br>
+    12月9日の昼ごろ、JALとANAなどで空港の旅客対応システムに不具合が出て、国内線で欠航と遅延が出ました。ITmediaはJALの国内線116便とANAの2便が欠航したと報じ、同日15時の時点では84便・9,278人に影響と伝えられていました。原因は、両社が使う航空ITのアマデウスのインフラの設定変更とする見方がある一方、12月9日時点では会社側は「確認中」としています。12月10日夕方の時点で、原因の正式な発表や、追加の補償の案内は検索では見つかっていません。<br>
     <b>天候が原因ではない</b>ので、下の判定では「システム障害・機材故障など会社側」を選んでください。報道によれば、ANAは同日14時以降に発着する国内線の航空券について、運航状況にかかわらず変更・払い戻しを受け付けるとしていました。宿泊費・交通費の扱いは、各社から届く案内メールと公式ページの条件で確かめてください。
   </div>
 </section>
@@ -142,7 +142,7 @@ footer{text-align:center;color:var(--sub);font-size:13px;margin-top:24px}
     <tr><td>ANA</td><td>欠航・遅延の便は手数料なしで払い戻し・便の変更</td><td>ANA便への変更か払い戻し。交通費・宿泊費はお客さま負担</td><td>30分以上の遅延・欠航で、到着空港から目的地まで公共交通が使えない場合などに、ANAが定める範囲で宿泊費・交通費を支払い</td></tr>
     <tr><td>スカイマーク</td><td>自社の後続便への振替か払い戻し</td><td>他社便や他の交通機関への振替は原則なし</td><td>会社都合の費用を申請するときは、ホテルの領収書の原本を取っておく</td></tr>
     <tr><td>Peach</td><td>手数料なしの全額払い戻しか、自社便への無料振替(出発予定日の翌日から一定期間内の空席便)</td><td>補償の対象外</td><td>2026年8月19日から、自社が原因の大幅な遅延・欠航で宿泊費・交通費を実費補償(国内線1人1万円まで、国際線2万円まで)。領収書で事後申請</td></tr>
-    <tr><td>ジェットスター</td><td>後続のジェットスター便への振替か払い戻し</td><td>補償なし</td><td>宿泊費の扱いは解説記事によって食い違いがあります。公式の案内で確かめてください</td></tr>
+    <tr><td>ジェットスター</td><td>後続のジェットスター便への振替か払い戻し</td><td>補償なし</td><td>原則は後続便への振替か払い戻しで、翌日以降になるときの宿泊・食事は自分で手配すると案内されています。代理店の案内では、会社側の事情による欠航でジェットスターの振替便を使う場合に限り、一部を会社が負担することがあるとされます。領収書を必ず取っておき、空港カウンターか公式の案内で確かめてください</td></tr>
   </table></div>
   <p class="small">各社の公式FAQと報道・解説記事(下の出典)をもとに12月10日時点でまとめた目安です。最終的には、予約した会社の公式ページ、運送約款、届いた案内メールが優先します。</p>
 </section>
@@ -195,6 +195,7 @@ https://alternativestudio2021-collab.github.io/daily-launch-sites/day053-kekko-d
     <li><a href="https://sky-budget.com/2026/07/31/peach-aviation-news-7/" rel="nofollow">Peach、自社起因の大幅遅延・欠航発生時における宿泊・交通費の新補償制度を導入</a></li>
     <li><a href="https://jp.trip.com/guide/info/skymark-flight-cancellation.html" rel="nofollow">Trip.com:スカイマーク欠航時の対処法まとめ</a></li>
     <li><a href="https://lcc.tabiris.com/delay.html" rel="nofollow">格安航空会社LCC研究所:LCCの遅延・欠航時の対応</a></li>
+    <li><a href="https://tour.jetstar.com/faq/detail.html?t=dd&amp;n=5009" rel="nofollow">ジェットスターツアーズ よくあるご質問:飛行機が欠航になった場合の対応について</a></li>
     <li><a href="https://www.smbc-card.com/nyukai/magazine/knowledge/plane-delay.jsp" rel="nofollow">三井住友カード:飛行機が遅延したら補償される? クレジットカード付帯の航空機遅延保険について</a></li>
   </ol>
   <p class="small">このページは航空会社・カード会社とは関係のない個人の道具箱です。補償の可否を約束するものではありません。</p>
@@ -230,7 +231,8 @@ function run(){
     if(al==="jal"||al==="ana"){hotel=stay?"会社が定める範囲で出る可能性あり(立て替え→後日精算)":"泊まりにならなければ対象外のことが多い";hotelCls=stay?"ok":"mid";}
     else if(al==="peach"){hotel=stay?"国内線1人1万円までの実費補償の対象になりうる":"大幅な遅延・欠航が条件";hotelCls=stay?"ok":"mid";}
     else if(al==="sky"){hotel="申請の可能性あり。領収書原本を必ず保管";hotelCls="mid";}
-    else{hotel="公式の案内で確認(情報が食い違っています)";hotelCls="mid";}
+    else if(al==="jet"){hotel=stay?"原則は自分で手配。振替便を使う場合に一部負担の例あり(領収書を保管し、カウンターで確認)":"泊まりにならなければ対象外";hotelCls="mid";}
+    else{hotel="公式の案内で確認";hotelCls="mid";}
   }else{hotel="原因しだい。案内の言葉を確かめる";hotelCls="mid";}
   if(card){card1="航空会社とは別に請求できるかも(国内対象か・4時間などの条件を確認)";card1Cls="mid";}
   else{card1="なし、または未確認";card1Cls="ng";}
