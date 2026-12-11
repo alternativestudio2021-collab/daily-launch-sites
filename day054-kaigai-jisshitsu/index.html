@@ -122,9 +122,9 @@ footer{text-align:center;color:var(--sub);font-size:13px;margin:26px 0 10px}
   <table class="mtab" id="mtab">
     <thead><tr><th>使う</th><th>払い方</th><th style="text-align:right">上乗せ率 %</th></tr></thead>
     <tbody>
-      <tr><td><input type="checkbox" checked></td><td><span class="nm">JCBブランドのカード(事務処理コストのみの発行会社)</span><span class="src">JCBの事務処理コスト 1.60%。発行会社が上乗せする場合あり(三菱UFJカードのJCBは+0.44%)</span></td><td class="num"><input type="number" step="0.01" value="1.60"></td></tr>
+      <tr><td><input type="checkbox" checked></td><td><span class="nm">JCBブランドのカード(事務処理コストのみの発行会社)</span><span class="src">JCBの事務処理コスト 1.60%。発行会社が上乗せする場合あり。三菱UFJニコス発行のJCBは2026年11月の改定後、解説記事で税込4.34%(改定前は1.60%+0.44%)</span></td><td class="num"><input type="number" step="0.01" value="1.60"></td></tr>
       <tr><td><input type="checkbox" checked></td><td><span class="nm">楽天カード / 三井住友カード(Visa・Mastercard)</span><span class="src">楽天カードは2025年3月1日から3.63%(税込、全ブランド共通)。三井住友カードは2024年11月の改定で3.63%</span></td><td class="num"><input type="number" step="0.01" value="3.63"></td></tr>
-      <tr><td><input type="checkbox" checked></td><td><span class="nm">三菱UFJニコス系のカード(Visa・Mastercard、2026年11月改定後)</span><span class="src">公式発表は「4.09%(税抜)」。解説記事では税込4.50%。適用は2026年11月6日または16日利用分から(会員区分で違う)</span></td><td class="num"><input type="number" step="0.01" value="4.50"></td></tr>
+      <tr><td><input type="checkbox" checked></td><td><span class="nm">三菱UFJニコス系のカード(Visa・Mastercard、2026年11月改定後)</span><span class="src">公式発表は「4.09%(税抜)」で、消費税10%を足すと4.50%。2026年11月利用分からの適用で、会員区分によって開始日が違うとする解説記事あり(会員ページで確認を)</span></td><td class="num"><input type="number" step="0.01" value="4.50"></td></tr>
       <tr><td><input type="checkbox"></td><td><span class="nm">デビット・プリペイド・外貨両替アプリなど</span><span class="src">サービスごとに違うので、公式の料率を入れてください</span></td><td class="num"><input type="number" step="0.01" value="2.00"></td></tr>
       <tr><td><input type="checkbox" checked></td><td><span class="nm">日本で現金に両替して持っていく</span><span class="src">初期値は仮置きです。下の「3」で店頭のレートから実際の上乗せ率を出して書き換えてください</span></td><td class="num"><input type="number" step="0.01" value="3.00"></td></tr>
       <tr><td><input type="checkbox"></td><td><span class="nm">お店で「円で払う」(DCC)</span><span class="src">店側のレートなので一定しません。初期値は解説記事の例(現地通貨払い10,363円に対し円払い10,800円、約4.2%高)。下の「2」で端末に出た円の金額から逆算できます</span></td><td class="num"><input type="number" step="0.01" value="4.20"></td></tr>
@@ -204,7 +204,7 @@ footer{text-align:center;color:var(--sub);font-size:13px;margin:26px 0 10px}
     <li><a href="https://www.smbc-card.com/mem/cardinfo/cardinfo4010839.jsp" rel="noopener">三井住友カード 外貨でのショッピングご利用に伴う海外事務処理手数料改定のご案内</a></li>
     <li><a href="https://www.cr.mufg.jp/member/new/20260515_02.html" rel="noopener">三菱UFJニコス 外貨でのショッピングご利用代金を円貨へ換算するための事務処理手数料改定のお知らせ</a></li>
     <li><a href="https://www.bousaid.com/20260518-mufg-nicos-foreign-fee-4-5-2026/" rel="noopener">三菱UFJニコスが海外事務手数料を4.5%に変更(2026年11月から)</a></li>
-    <li><a href="https://www.cr.mufg.jp/mufgcard/service/payment/abroad/" rel="noopener">三菱UFJカード 海外でのご利用(JCB 1.60%+0.44%の説明)</a></li>
+    <li><a href="https://www.cr.mufg.jp/mufgcard/service/payment/abroad/" rel="noopener">三菱UFJカード 海外でのご利用(改定前のJCB 1.60%+0.44%の説明)</a></li>
     <li><a href="https://www.jal.co.jp/jp/ja/jalcard/guide/overseas.html" rel="noopener">JALカード 海外でのご利用について(JCBの事務処理コスト1.60%、換算日の説明)</a></li>
     <li><a href="https://www.smbc-card.com/kamei/brand/dcc.jsp" rel="noopener">三井住友カード 外貨建て決済(DCC)取り扱いのご案内</a></li>
     <li><a href="https://financial-field.com/credit/entry-519936" rel="noopener">ファイナンシャルフィールド 海外で円払いを選んだら思ったより高かった(現地通貨払いとの比較例)</a></li>
@@ -212,6 +212,15 @@ footer{text-align:center;color:var(--sub);font-size:13px;margin:26px 0 10px}
     <li><a href="https://www.smbc-card.com/nyukai/magazine/tabisapo/knowhow/commission_exchange.jsp" rel="noopener">三井住友カード 手数料を抑えて外貨両替をする方法(TTS・仲値の説明)</a></li>
   </ol>
   <p class="disc">計算は「現地通貨の額 × 基準レート × (1+上乗せ率)」の目安です。実際の請求は売上処理日のレート、端数処理、ATM手数料、キャッシングの利息などで変わります。料率は各社の公式ページで最新を確かめてください。特定の金融商品・カードの勧誘や推奨、為替の予想はしていません。</p>
+</section>
+
+<section class="note">
+  <h2><span class="n">+</span>旅の前に、ほかの道具も</h2>
+  <ul>
+    <li>モバイルバッテリーの機内の決まり(Wh数と個数): <a href="../day035-battery-kinai/">Day 35 年末年始の飛行機 モバイルバッテリー持ち込み早見</a></li>
+    <li>国内線の乗り継ぎで欠航・遅延したときの払い戻し・振替の段取り: <a href="../day053-kekko-dandori/">Day 53 欠航・遅延したら その場の段取り帳</a></li>
+    <li>空港までの移動を車か新幹線かで比べる: <a href="../day047-kisei-sagaku/">Day 47 帰省は車か新幹線か 差額帳</a></li>
+  </ul>
 </section>
 
 <footer><a href="../">毎日ひとつの小さな道具箱</a> · Day 054 · 2026年12月11日公開</footer>
