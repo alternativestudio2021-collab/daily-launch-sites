@@ -1,11 +1,11 @@
 <!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>iDeCo 掛金を上げる 締切ノート 2026|書面12/11・e-iDeCo 12/24、1月26日引落から</title>
-<meta name="description" content="2026年12月分からiDeCoの上限が上がりましたが、掛金は自動では増えません。通常受付は12月1日から。書面は12月11日、e-iDeCoは12月24日が受付センター到着の締切の目安です。加入区分を選ぶと新しい上限、使える手続き、残り日数、引落の予定、1年でいくら増えるかを出します。">
+<title>iDeCo 掛金を上げる 締切ノート 2026|e-iDeCoは12/24まで、1月26日引落から(書面12/11は終了)</title>
+<meta name="description" content="2026年12月分からiDeCoの上限が上がりましたが、掛金は自動では増えません。通常受付は12月1日から。書面の目安(12月11日到着)は過ぎ、これから間に合わせるならe-iDeCo(12月24日まで)です。加入区分を選ぶと新しい上限、使える手続き、残り日数、引落の予定、1年でいくら増えるかを出します。">
 <link rel="canonical" href="https://alternativestudio2021-collab.github.io/daily-launch-sites/day044-ideco-zougaku/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="iDeCo 掛金を上げる 締切ノート 2026">
-<meta property="og:description" content="上限が上がっても掛金は自動では増えません。書面12/11・e-iDeCo 12/24が目安。区分別の新しい上限、手続きの選び方、残り日数、引落の予定を1枚に。">
+<meta property="og:description" content="上限が上がっても掛金は自動では増えません。1月26日の引落に間に合うのは、e-iDeCoで12/24まで(書面の目安12/11は終了)。区分別の新しい上限、手続きの選び方、残り日数、引落の予定を1枚に。">
 <meta property="og:url" content="https://alternativestudio2021-collab.github.io/daily-launch-sites/day044-ideco-zougaku/">
 <meta property="og:site_name" content="毎日ひとつの小さな道具箱">
 <meta property="og:locale" content="ja_JP">
@@ -99,7 +99,7 @@ footer.ft{margin-top:30px;font-size:13px;color:var(--sub);border-top:1px solid v
 <header class="cover">
   <div class="kicker">iDeCo · 2026.12 → 2027.01.26</div>
   <h1>iDeCo 掛金を上げる<br>締切ノート 2026</h1>
-  <p class="lead">12月分から上限が上がりましたが、<b>掛金は自動では増えません</b>。1月26日の引落から増やすなら、書面は12月11日、e-iDeCoは12月24日が受付センター到着の目安です(りそな銀行の案内)。</p>
+  <p class="lead">12月分から上限が上がりましたが、<b>掛金は自動では増えません</b>。1月26日の引落から増やすなら、<b>これからはe-iDeCoで12月24日まで</b>が目安です。書面の目安(12月11日に受付センター到着)は過ぎました(りそな銀行の案内)。書面しか使えない年単位拠出の人は、いつの引落から変わるかを加入先に確かめてください。</p>
   <div class="count" aria-live="polite">
     <div class="cd" id="cdPaper"><b id="dPaper">–</b><span>書面の締切 12/11(金)まで</span></div>
     <div class="cd" id="cdWeb"><b id="dWeb">–</b><span>e-iDeCoの締切 12/24(木)まで</span></div>
@@ -222,7 +222,7 @@ footer.ft{margin-top:30px;font-size:13px;color:var(--sub);border-top:1px solid v
 
 <section class="page share">
   <h2><span class="no">06</span>家族・同僚に送る</h2>
-  <p id="shareText" style="font-size:14.5px;background:var(--green-soft);padding:10px 12px;border-radius:6px">iDeCo、上限が上がっても掛金は自動では増えないそう。1月26日の引落から増やすなら、書面は12/11、e-iDeCoは12/24が締切の目安(加入先で要確認)。</p>
+  <p id="shareText" style="font-size:14.5px;background:var(--green-soft);padding:10px 12px;border-radius:6px">iDeCo、上限が上がっても掛金は自動では増えないそう。1月26日の引落から増やすなら、e-iDeCoで12/24までが目安(書面の12/11は終了、加入先で要確認)。</p>
   <div class="btns">
     <button type="button" id="copy">文をコピー</button>
     <a class="btn" id="line" href="#" target="_blank" rel="noopener">LINEで送る</a>
@@ -307,6 +307,8 @@ footer.ft{margin-top:30px;font-size:13px;color:var(--sub);border-top:1px solid v
     else{way='<b>書面</b> か、先に利用申込をして <b>e-iDeCo</b>';dead='書面:12/11到着 — '+$('dPaper').textContent+'/ e-iDeCo:12/24 — '+$('dWeb').textContent;notes.push(['note','e-iDeCoを初めて使うときは「利用申込(アカウント登録)」が先に要り、受付時間があります。12月下旬は混みやすいので、使うなら今週のうちに登録を。'])}
     if(k==='k3'&&now<=23000&&want===now){way='手続き不要'}
     $('oWay').innerHTML=way;$('oDead').textContent=dead;
+    if(left('2026-12-11')<0&&left('2026-12-24')>=0&&p!=='y'&&want>now)notes.push(['note','書面の目安(12/11到着)は過ぎました。1月26日の引落に合わせるなら、e-iDeCoで12/24までに出してください(初めてなら先に利用申込)。']);
+    if(left('2026-12-11')<0&&p==='y'&&want!==now)notes.push(['bad','書面の目安(12/11到着)は過ぎました。年単位拠出は書面のみなので、いつの引落から反映されるかを加入先に確かめてください。']);
     if(left('2026-12-24')<0)notes.push(['bad','締切の目安を過ぎています。届出は出せますが、反映は2月以降の引落からになることがあります。加入先に確かめてください。']);
     if(p==='y'){$('oYear').textContent='年単位拠出は、届け出る拠出計画(どの月にいくら)で決まります';}
     if(p!=='y'&&want>now&&want<=lim1000)notes.push(['ok','1月26日の引落額は'+yen(want)+'の予定です(12月28日は11月分なので'+yen(now)+'のまま)。']);
