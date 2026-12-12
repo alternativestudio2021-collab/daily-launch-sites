@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>年末年始のお金 締め日どけい 2026-27|振込・引き落とし・ATM・家賃の実際の日</title>
+<meta name="description" content="銀行は2026年12月31日(木)から2027年1月3日(日)まで休み、年内の最終営業日は12月30日(水)です。引き落とし日・振込の期日を入れると、休みでずれた実際の日、残高を入れておく日、振込を出す最後の日を並べます。ATMの年末年始の時間、モアタイム、ゆうちょPay終了(12/20)も。">
+<link rel="canonical" href="https://alternativestudio2021-collab.github.io/daily-launch-sites/day056-nenmatsu-okane/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="年末年始のお金 締め日どけい 2026-27">
+<meta property="og:description" content="銀行の年内最終営業日は12/30(水)、再開は1/4(月)。27日のカード引き落としは12/28(月)へ。期日を入れると実際の日と、残高を入れておく日・振込を出す最後の日がわかります。">
+<meta property="og:url" content="https://alternativestudio2021-collab.github.io/daily-launch-sites/day056-nenmatsu-okane/">
+<meta property="og:site_name" content="毎日ひとつの小さな道具箱">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"2026年の年末、銀行はいつまで開いていますか?","acceptedAnswer":{"@type":"Answer","text":"銀行の休日は法令で土日・祝日と12月31日〜1月3日と決まっています。2026-27年は12月31日が木曜なので、年内の最終営業日は12月30日(水)、再開は2027年1月4日(月)です。12月26日(土)・27日(日)も休みなので、12月28日(月)〜30日(水)の3日間に用事が集まります。"}},
+{"@type":"Question","name":"12月27日が引き落とし日のカードは、いつ引き落とされますか?","acceptedAnswer":{"@type":"Answer","text":"2026年12月27日は日曜です。多くのカード会社は引き落とし日が土日祝なら翌営業日としているため、12月28日(月)になるのが一般的です。ただし支払日を前倒しするカードもあるので、会員ページや利用明細で日付を確かめてください。残高は前日の12月26日(土)までに入れておくと安心です。"}},
+{"@type":"Question","name":"12月31日〜1月3日に振り込んだら、相手にはいつ届きますか?","acceptedAnswer":{"@type":"Answer","text":"送る銀行と受け取る銀行の両方が、その時間に24時間365日の振込(モアタイムシステム)につながっていれば、休みの日でもすぐ入金されることがあります。どちらかがつながっていない場合や時間外の場合は、1月4日(月)の扱いです。年内に確実に届けたいなら、12月30日(水)の当日扱いの時間内(他行あては15時までとする銀行が多い)に出すのが安全です。"}},
+{"@type":"Question","name":"1月分の家賃を12月31日までに振り込む契約の場合は?","acceptedAnswer":{"@type":"Answer","text":"12月31日は銀行の休日なので、通常の振込は1月4日着になり期日を過ぎる場合があります。契約書に『期日が休日なら前営業日』などの定めがあればそれに従い、定めがなければ12月30日(水)の当日扱いの時間内に出しておくと確実です。口座振替(自動引き落とし)の家賃なら、多くは翌営業日の1月4日に引き落とされます。"}},
+{"@type":"Question","name":"年末年始にATMは使えますか?手数料は?","acceptedAnswer":{"@type":"Answer","text":"窓口が休みでも多くのATMは動いています。例えばセブン銀行ATMは12月31日と1月3日は24時間、1月1日は0時〜21時、1月2日は7時〜24時と案内されています(提携先の銀行の案内による)。ゆうちょ銀行は1月1日〜3日も約18,000台で預け入れ・払い戻しができますが、駅やコンビニなどの小型ATMは終日料金がかかります。手数料は12月31日〜1月3日を土日祝と同じ扱いにする銀行が多いので、カードの銀行の案内を確かめてください。"}}
+]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@700;900&family=M+PLUS+1p:wght@400;700&family=Share+Tech+Mono&display=swap">
+<style>
+/* 通帳の見開き。罫線は青鼠、記帳の数字は等幅、休業日は朱の角印、営業日は藍 */
+:root{
+  --bg:#dfe5e2; --page:#f7f8f3; --ink:#1c2422; --sub:#5b6663; --rule:#b9c6c2; --rule2:#dde5e2; --band:#e9efec;
+  --ai:#1f4d7a; --ai-soft:#dbe6f2; --shu:#b8321f; --shu-soft:#f5dcd5; --moegi:#3f7a2c; --moegi-soft:#dfeed6;
+  --kin:#8a6514; --kin-soft:#f4e8c8; --cover:#2f5d55; --link:#1d55a3;
+  --mi:"Zen Old Mincho","Hiragino Mincho ProN","Yu Mincho",serif;
+  --go:"M PLUS 1p","Hiragino Sans","Noto Sans JP",sans-serif;
+  --mo:"Share Tech Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#111715; --page:#182120; --ink:#e3ebe8; --sub:#9fb0ab; --rule:#354543; --rule2:#24302e; --band:#1d2826;
+  --ai:#9cc2ef; --ai-soft:#182a3d; --shu:#ff8a73; --shu-soft:#3a1c16; --moegi:#9ad685; --moegi-soft:#1b2e15;
+  --kin:#e8c467; --kin-soft:#33290f; --cover:#3f7b70; --link:#94bdff; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#111715; --page:#182120; --ink:#e3ebe8; --sub:#9fb0ab; --rule:#354543; --rule2:#24302e; --band:#1d2826;
+  --ai:#9cc2ef; --ai-soft:#182a3d; --shu:#ff8a73; --shu-soft:#3a1c16; --moegi:#9ad685; --moegi-soft:#1b2e15;
+  --kin:#e8c467; --kin-soft:#33290f; --cover:#3f7b70; --link:#94bdff; color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--go);line-height:1.8;font-size:16px}
+a{color:var(--link)}
+.wrap{max-width:880px;margin:0 auto;padding:20px 16px 64px}
+.crumb{font-size:13px;color:var(--sub);margin-bottom:10px}
+.crumb a{color:var(--sub)}
+.book{background:var(--page);border:1px solid var(--rule);border-radius:4px 14px 14px 4px;box-shadow:inset 14px 0 0 var(--cover),0 1px 0 var(--rule);padding:26px 22px 26px 36px}
+.book+.book{margin-top:18px}
+@media (max-width:560px){.book{padding:20px 14px 20px 26px;box-shadow:inset 8px 0 0 var(--cover),0 1px 0 var(--rule)}}
+.kicker{margin:0;font-size:13px;letter-spacing:.12em;color:var(--cover);font-weight:700}
+h1{font-family:var(--mi);font-weight:900;font-size:clamp(26px,5.6vw,40px);line-height:1.3;margin:4px 0 12px;text-wrap:balance}
+h1 small{display:block;font-size:.42em;color:var(--sub);font-weight:700;margin-top:6px;letter-spacing:.04em}
+h2{font-family:var(--mi);font-size:clamp(20px,4vw,25px);margin:0 0 12px;line-height:1.4;display:flex;gap:10px;align-items:baseline}
+h2 .n{font-family:var(--mo);font-size:15px;color:var(--page);background:var(--cover);border-radius:3px;padding:0 7px;flex:none}
+h3{font-size:16px;margin:16px 0 6px}
+p{margin:0 0 10px}
+.lead{font-size:16.5px}
+.note{font-size:13.5px;color:var(--sub)}
+sup a{text-decoration:none;font-size:11px}
+/* 記帳ストリップ */
+.ledger{width:100%;border-collapse:collapse;font-size:14.5px;margin:6px 0 4px}
+.ledger th,.ledger td{border-bottom:1px solid var(--rule2);padding:7px 6px;text-align:left;vertical-align:top}
+.ledger thead th{font-size:12px;color:var(--sub);font-weight:700;border-bottom:2px solid var(--rule);letter-spacing:.06em}
+.ledger td.d{font-family:var(--mo);white-space:nowrap;font-size:15.5px}
+.ledger tr.off td{background:var(--band)}
+.ledger tr.key td{background:var(--kin-soft)}
+.stamp{display:inline-block;font-size:12px;font-weight:700;border:1.5px solid currentColor;border-radius:3px;padding:0 6px;line-height:1.6;white-space:nowrap}
+.stamp.open{color:var(--ai)}
+.stamp.closed{color:var(--shu);transform:rotate(-3deg)}
+.stamp.last{color:var(--kin)}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+/* 入力 */
+.items{display:grid;gap:10px;margin:8px 0}
+.item{display:grid;grid-template-columns:1.4fr 1.6fr .9fr 1.3fr auto;gap:8px;align-items:end;padding:10px;border:1px dashed var(--rule);border-radius:6px;background:var(--page)}
+@media (max-width:720px){.item{grid-template-columns:1fr 1fr}.item .lab{grid-column:1/-1}.item .kind{grid-column:1/-1}}
+label{display:grid;gap:2px;font-size:12.5px;color:var(--sub);font-weight:700}
+input,select,button,textarea{font:inherit;color:inherit}
+input,select,textarea{width:100%;padding:8px 9px;border:1px solid var(--rule);border-radius:5px;background:var(--page);font-size:15.5px;min-height:42px}
+textarea{min-height:110px;font-size:14.5px;line-height:1.7}
+button{cursor:pointer;border-radius:6px;border:1px solid var(--cover);background:var(--cover);color:#fff;padding:9px 14px;font-weight:700;min-height:42px}
+button.ghost{background:transparent;color:var(--cover)}
+button.x{background:transparent;color:var(--sub);border-color:var(--rule);padding:6px 10px;min-height:42px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}
+.presets button{background:var(--ai-soft);color:var(--ai);border-color:transparent;font-weight:700;font-size:13.5px;padding:6px 10px;min-height:36px}
+/* 結果 */
+.out{display:grid;gap:10px;margin-top:12px}
+.res{border-left:5px solid var(--ai);background:var(--ai-soft);padding:10px 12px;border-radius:0 6px 6px 0}
+.res.warn{border-color:var(--shu);background:var(--shu-soft)}
+.res.ok{border-color:var(--moegi);background:var(--moegi-soft)}
+.res b.big{font-family:var(--mo);font-size:19px}
+.res .ttl{font-weight:700}
+.res ul{margin:4px 0 0;padding-left:1.2em}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:640px){.grid2{grid-template-columns:1fr}}
+.card{border:1px solid var(--rule);border-radius:6px;padding:12px 14px;background:var(--page)}
+.card h3{margin-top:0}
+.faq details{border-bottom:1px solid var(--rule2);padding:8px 0}
+.faq summary{cursor:pointer;font-weight:700}
+.src{font-size:13px;padding-left:1.4em}
+.src li{margin:3px 0;word-break:break-all}
+.links{display:grid;gap:6px;padding:0;list-style:none}
+.links a{display:block;padding:8px 10px;border:1px solid var(--rule);border-radius:6px;text-decoration:none;color:var(--ink);background:var(--page)}
+.links a span{display:block;font-size:13px;color:var(--sub)}
+footer{font-size:13px;color:var(--sub);margin-top:20px}
+.today{font-family:var(--mo);color:var(--kin)}
+@media print{.noprint{display:none!important}body{background:#fff}.book{box-shadow:none;border:none;padding:0}}
+</style>
+</head><body>
+<div class="wrap">
+<div class="crumb noprint"><a href="../">毎日ひとつの小さな道具箱</a> / Day 56</div>
+
+<section class="book">
+  <p class="kicker">2026-27 年末年始 ・ 振込/引き落とし/ATM/家賃</p>
+  <h1>年末年始のお金 締め日どけい<small>銀行が4日休むあいだに、何がいつ動くか</small></h1>
+  <p class="lead">銀行は<b>12月31日(木)から1月3日(日)</b>まで休みます<sup><a href="#s1">[1]</a></sup>。その前の12月26日(土)・27日(日)も休みなので、年内に銀行が動くのは<b>12月28日(月)・29日(火)・30日(水)の3日だけ</b>。引き落としの日や振込の期日を入れると、休みでずれた実際の日と、残高を入れておく日、振込を出す最後の日を並べます。</p>
+  <p class="note">2026年12月13日時点の公開情報で作っています。<span class="today" id="todayLbl"></span> 入力した内容はこの端末の中だけで使い、どこにも送りません。</p>
+</section>
+
+<section class="book">
+  <h2><span class="n">1</span>年末年始の銀行の暦</h2>
+  <div class="scroll">
+  <table class="ledger" aria-label="2026年12月26日から2027年1月5日の銀行の営業">
+    <thead><tr><th>日付</th><th>銀行</th><th>この日に起きること</th></tr></thead>
+    <tbody>
+      <tr class="off"><td class="d">12/26 土</td><td><span class="stamp closed">休</span></td><td>26日引き落としの分は28日(月)へずれる例が多い</td></tr>
+      <tr class="off"><td class="d">12/27 日</td><td><span class="stamp closed">休</span></td><td>27日引き落としの分は28日(月)へずれる例が多い</td></tr>
+      <tr><td class="d">12/28 月</td><td><span class="stamp open">営業</span></td><td>土日にずれた引き落としが重なる日。官公庁の仕事納め</td></tr>
+      <tr><td class="d">12/29 火</td><td><span class="stamp open">営業</span></td><td>役所の窓口は多くが休み。銀行は通常どおり</td></tr>
+      <tr class="key"><td class="d">12/30 水</td><td><span class="stamp last">年内最終</span></td><td>年内に相手へ届けたい振込はこの日の当日扱いの時間内に(他行あては15時までとする銀行が多い<sup><a href="#s9">[9]</a></sup>)</td></tr>
+      <tr class="off"><td class="d">12/31 木</td><td><span class="stamp closed">休</span></td><td>31日・月末の引き落としと期日は、契約によって1/4(月)か12/30(水)に</td></tr>
+      <tr class="off"><td class="d">1/1 金</td><td><span class="stamp closed">休</span></td><td>元日。ATMは時間を短くして動くところが多い</td></tr>
+      <tr class="off"><td class="d">1/2 土</td><td><span class="stamp closed">休</span></td><td></td></tr>
+      <tr class="off"><td class="d">1/3 日</td><td><span class="stamp closed">休</span></td><td></td></tr>
+      <tr class="key"><td class="d">1/4 月</td><td><span class="stamp open">再開</span></td><td>休み中の振込(モアタイム以外)と、ずれた引き落としがまとめて動く。窓口・ATMが混みやすい</td></tr>
+      <tr><td class="d">1/5 火</td><td><span class="stamp open">営業</span></td><td></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="note">2027年1月11日(月)は成人の日で銀行は休みです<sup><a href="#s2">[2]</a></sup>。1月10日・11日の引き落としは12日(火)にずれる例が多くなります。</p>
+</section>
+
+<section class="book">
+  <h2><span class="n">2</span>わが家の引き落とし・振込を入れる</h2>
+  <p>カードの引き落とし、家賃、口座振替の公共料金・保険料、自分が出す振込などを1行ずつ。よくある日付はボタンで足せます。</p>
+  <div class="presets noprint" id="presets">
+    <button type="button" data-p="card|26|12">カード 12月26日</button>
+    <button type="button" data-p="card|27|12">カード 12月27日</button>
+    <button type="button" data-p="rentsend|31|12">家賃(月末までに振込)</button>
+    <button type="button" data-p="debit|31|12">月末の口座振替</button>
+    <button type="button" data-p="card|10|1">カード 1月10日</button>
+    <button type="button" data-p="receive|25|12">給料・入金を待つ 25日</button>
+    <button type="button" data-p="send|30|12">年内に届けたい振込</button>
+  </div>
+  <div class="items" id="items"></div>
+  <div class="btns noprint">
+    <button type="button" id="add" class="ghost">＋ 1行ふやす</button>
+    <button type="button" id="calc">実際の日を出す</button>
+  </div>
+  <div class="out" id="out" aria-live="polite"></div>
+  <div class="btns noprint" id="after" hidden>
+    <button type="button" id="ics" class="ghost">カレンダーに入れる(.ics)</button>
+    <button type="button" id="print" class="ghost">この表を印刷</button>
+  </div>
+  <p class="note">休日のずれ方は「翌営業日」がいちばん多い形です<sup><a href="#s7">[7]</a></sup>。ただし支払日を前倒しするカードもあり<sup><a href="#s8">[8]</a></sup>、家賃や会費は契約書の定めが優先します。わからないときは「わからない」を選ぶと、早い方(前営業日)と遅い方(翌営業日)の両方を出します。引き落としは当日の朝から何度か残高を見に来る会社が多いものの、時刻は会社ごとに違うため<sup><a href="#s11">[11]</a></sup>、残高は前の日までに入れておく前提で出しています。</p>
+</section>
+
+<section class="book">
+  <h2><span class="n">3</span>休みのあいだの振込と現金</h2>
+  <div class="grid2">
+    <div class="card">
+      <h3>振込: 「モアタイム」なら休みでも届くことがある</h3>
+      <p>全国の銀行をつなぐ仕組みには、平日昼の「コアタイム」に加えて、夜間・休日も動く「モアタイムシステム」があります<sup><a href="#s10">[10]</a></sup>。送る側と受け取る側の<b>両方</b>がその時間にモアタイムにつながっていれば、12月31日〜1月3日でもすぐ入金されることがあります。</p>
+      <p>どちらかが非対応、またはシステムの休止時間に当たると<b>1月4日(月)扱い</b>です。相手の銀行の対応は外からは見分けにくいので、期日のある振込は12月30日(水)の当日扱いの時間内に出すのが確実です。</p>
+    </div>
+    <div class="card">
+      <h3>現金: ATMは動くが、時間と手数料が変わる</h3>
+      <ul style="margin:0;padding-left:1.2em">
+        <li>セブン銀行ATM: 12/31と1/3は24時間、1/1は0時〜21時、1/2は7時〜24時(提携銀行の案内による。店舗によって違う)<sup><a href="#s3">[3]</a></sup></li>
+        <li>ゆうちょ銀行: 1/1〜1/3も全国約14,000か所・約18,000台で預け入れ・払い戻し可。駅・ショッピングセンターと、ファミリーマートなどの小型ATMは終日料金<sup><a href="#s4">[4]</a></sup></li>
+        <li>多くの銀行は12/31〜1/3を土日祝と同じ手数料の扱いにします。自分のカードの銀行の「年末年始のお知らせ」を一度見ておくと、時間外料金を避けられます<sup><a href="#s6">[6]</a></sup></li>
+      </ul>
+    </div>
+  </div>
+  <div class="res warn" style="margin-top:12px">
+    <p class="ttl" style="margin:0">ゆうちょPayは12月20日(日)23時59分で終わります</p>
+    <p style="margin:4px 0 0">12月21日以降は支払いに使えません。残ったポイントは2027年1月31日時点の残高を1ポイント1円として、登録口座へ2月下旬以降に入る(申し込み不要)と案内されています<sup><a href="#s5">[5]</a></sup>。年末年始の買い物に使う予定なら、別の払い方を先に用意しておきます。</p>
+  </div>
+</section>
+
+<section class="book">
+  <h2><span class="n">4</span>12/28〜30の3日間でやること</h2>
+  <ol style="padding-left:1.3em;margin:0">
+    <li>上の表で出た「残高を入れておく日」に間に合うよう、給料口座から引き落とし口座へ移す(同じ銀行の口座間なら休日でも即時の銀行が多い)</li>
+    <li>1月分の家賃・月謝・会費など、期日のある振込を12/30(水)の当日扱いの時間内に出す</li>
+    <li>年末年始に使う現金を、手数料のかからない時間帯にまとめて引き出す(1/4は混みやすい)</li>
+    <li>ふるさと納税を銀行振込で払うなら、自治体の口座に入金された日が寄附日。年内分は12/30が実質の最終日<a href="../day048-furusato-shimekiri/">(Day 48)</a></li>
+    <li>ネットバンキングのワンタイムパスワードや認証アプリを確かめる。休み中は電話窓口も止まりがちで、ロックされると1/4まで戻せないことがあります</li>
+  </ol>
+</section>
+
+<section class="book faq">
+  <h2><span class="n">5</span>よくある質問</h2>
+  <details open><summary>2026年の年末、銀行はいつまで開いていますか?</summary><p>銀行の休日は土日・祝日と12月31日〜1月3日と決まっています<sup><a href="#s1">[1]</a></sup>。2026-27年は年内の最終営業日が12月30日(水)、再開が1月4日(月)です。</p></details>
+  <details><summary>12月27日引き落としのカードはいつ落ちますか?</summary><p>27日は日曜なので、翌営業日の12月28日(月)とするカードが多いです<sup><a href="#s7">[7]</a></sup>。前倒しのカードもあるため<sup><a href="#s8">[8]</a></sup>、会員ページで日付を確かめ、残高は26日(土)までに入れておくと安心です。</p></details>
+  <details><summary>12月31日〜1月3日に振り込んだら、いつ届きますか?</summary><p>送る銀行と受け取る銀行の両方がその時間にモアタイムにつながっていれば即時のことがあります<sup><a href="#s10">[10]</a></sup>。そうでなければ1月4日(月)扱いです。</p></details>
+  <details><summary>1月分の家賃を「12月末までに振込」の契約です</summary><p>契約書に休日の扱いがあればそれに従います。書いていなければ、12月30日(水)の当日扱いの時間内に出すと期日を過ぎる心配がありません。口座振替の家賃なら、多くは1月4日(月)の引き落としです。</p></details>
+  <details><summary>年末年始のATMの手数料は?</summary><p>12月31日〜1月3日を土日祝と同じ扱いにする銀行が多く、時間外料金がかかる時間帯があります。ゆうちょ銀行は1/1〜1/3、駅・ショッピングセンターと小型ATMで終日料金がかかります<sup><a href="#s4">[4]</a></sup>。</p></details>
+</section>
+
+<section class="book noprint">
+  <h2><span class="n">6</span>家族に送る</h2>
+  <textarea id="msg" aria-label="家族に送る文"></textarea>
+  <div class="btns">
+    <button type="button" id="copy" class="ghost">コピー</button>
+    <a id="line" class="ghost" style="display:inline-flex;align-items:center;padding:9px 14px;border:1px solid var(--cover);border-radius:6px;font-weight:700;text-decoration:none;color:var(--cover)" target="_blank" rel="noopener">LINEで送る</a>
+    <a id="x" style="display:inline-flex;align-items:center;padding:9px 14px;border:1px solid var(--cover);border-radius:6px;font-weight:700;text-decoration:none;color:var(--cover)" target="_blank" rel="noopener">Xに投稿</a>
+  </div>
+</section>
+
+<section class="book noprint">
+  <h2><span class="n">7</span>年末年始のほかの道具</h2>
+  <ul class="links">
+    <li><a href="../day048-furusato-shimekiri/">ふるさと納税 年内に間に合う? 締切どけい 2026<span>カードは12/31の決済完了、振込は12/30。ワンストップの投函日も逆算</span></a></li>
+    <li><a href="../day044-ideco-zougaku/">iDeCo 掛金を上げる 締切ノート 2026<span>1月26日の引き落としから増やすならe-iDeCoは12/24が目安</span></a></li>
+    <li><a href="../day054-kaigai-jisshitsu/">海外で払うと実質いくら? 支払い方別の円換算帳<span>年末年始の海外旅行で、カード・デビット・両替の円の差</span></a></li>
+    <li><a href="../day055-ksc-taisho/">全銀協の信用情報センター漏えい 自分は対象?<span>年末年始に窓口がつながる日と、届いたメール・SMSの見分け</span></a></li>
+  </ul>
+</section>
+
+<section class="book">
+  <h2><span class="n">8</span>出典</h2>
+  <ol class="src">
+    <li id="s1">金融庁「銀行法施行令等の一部を改正する政令(案)等の公表について」(銀行の休日の規定) https://www.fsa.go.jp/news/30/ginkou/20180601-3.html</li>
+    <li id="s2">内閣府「国民の祝日」について https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html</li>
+    <li id="s3">ドコモSMTBネット銀行「年末年始の営業について」(2026年12月8日、セブン銀行ATM等の稼働時間) https://www.netbk.co.jp/contents/company/info/2026/1208_006778.html</li>
+    <li id="s4">ゆうちょ銀行 年末年始のATM等の取扱い(2026年) https://www.jp-bank.japanpost.jp/news/2026/news_id002529.html</li>
+    <li id="s5">ゆうちょ銀行「ゆうちょPayサービス終了のご案内(個人のお客さま)」 https://www.jp-bank.japanpost.jp/kojin/sokin/yuchopay/kj_sk_yp_finish_user.html</li>
+    <li id="s6">りそな銀行 年末年始のお知らせ(2026年) https://www.resonabank.co.jp/kojin/oshirase_s/2026/detail/oshirase_10256.html</li>
+    <li id="s7">三井住友カード「クレジットカードの引き落とし日・締め日はいつ?土日・祝日の場合も解説」 https://www.smbc-card.com/nyukai/magazine/knowledge/withdrawal_date.jsp</li>
+    <li id="s8">三菱UFJニコス「クレジットカードの基礎知識」(支払日を前倒しするカード) https://www.cr.mufg.jp/mycard/knowledge/20041/index.html</li>
+    <li id="s9">三井住友信託銀行 ビジネスダイレクト オンラインマニュアル(他行宛の当日扱い 8:45〜15:00の例) https://www.smtb.jp/business/businessdirect2/manual/bsl1508.html</li>
+    <li id="s10">Impress Watch「『モアタイム』知ってる? 夜も休日も銀行振込が即時入金」 https://www.watch.impress.co.jp/docs/topic/1210817.html</li>
+    <li id="s11">楽天カード「クレジットカードの引き落とし時間は何時?」 https://www.rakuten-card.co.jp/minna-money/credit-card/knowledge/article_2206_90061/</li>
+  </ol>
+  <footer>このページは公開情報をもとにした日付の早見で、金融機関・カード会社とは関係ありません。実際の引き落とし日・受付時間は、各社の会員ページ・お知らせ・契約書でお確かめください。<br>毎日ひとつの小さな道具箱 Day 56(2026年12月13日公開)</footer>
+</section>
+</div>
+
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+// 銀行の休日: 土日・祝日・12/31〜1/3。対象 2026-12 〜 2027-02
+var HOL={"2026-12-31":1,"2027-01-01":1,"2027-01-02":1,"2027-01-03":1,"2027-01-11":1,"2027-02-11":1,"2027-02-23":1};
+var WD=["日","月","火","水","木","金","土"];
+function key(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function isBiz(d){var w=d.getDay();return w!==0&&w!==6&&!HOL[key(d)]}
+function add(d,n){var x=new Date(d.getTime());x.setDate(x.getDate()+n);return x}
+function next(d){var x=new Date(d.getTime());while(!isBiz(x))x=add(x,1);return x}
+function prev(d){var x=new Date(d.getTime());while(!isBiz(x))x=add(x,-1);return x}
+function fmt(d){return (d.getMonth()+1)+"/"+d.getDate()+"("+WD[d.getDay()]+")"}
+function lastDay(y,m){return new Date(y,m,0).getDate()}
+function mk(mon,day){var y=mon==="1"?2027:2026,m=mon==="1"?1:12;var dd=Math.min(day,lastDay(y,m));return new Date(y,m-1,dd)}
+var now=new Date();
+try{var t=new Date(now.toLocaleString("en-US",{timeZone:"Asia/Tokyo"}));$("todayLbl").textContent="今日は "+t.getFullYear()+"年"+fmt(t)+"。"}catch(e){}
+
+var KINDS=[["card","カードの引き落とし"],["debit","口座振替(公共料金・保険料など)"],["rentsend","期日までに振り込む(家賃・月謝など)"],["send","年内に相手へ届けたい振込"],["receive","入金を待つ(給料・売上など)"]];
+var RULES=[["next","休みなら翌営業日"],["prev","休みなら前営業日"],["unk","わからない"]];
+function row(o){
+  o=o||{};
+  var div=document.createElement("div");div.className="item";
+  var kOpt=KINDS.map(function(k){return '<option value="'+k[0]+'"'+(o.kind===k[0]?' selected':'')+'>'+k[1]+'</option>'}).join("");
+  var rOpt=RULES.map(function(r){return '<option value="'+r[0]+'"'+((o.rule||"unk")===r[0]?' selected':'')+'>'+r[1]+'</option>'}).join("");
+  var dOpt="";for(var i=1;i<=31;i++)dOpt+='<option value="'+i+'"'+(String(o.day||27)===String(i)?' selected':'')+'>'+(i===31?"31日・末日":i+"日")+'</option>';
+  div.innerHTML='<label class="lab">名前(任意)<input type="text" maxlength="24" placeholder="例: Aカード" value="'+(o.label||"").replace(/"/g,"&quot;")+'"></label>'+
+   '<label class="kind">種類<select>'+kOpt+'</select></label>'+
+   '<label>月<select><option value="12"'+(o.mon!=="1"?' selected':'')+'>12月</option><option value="1"'+(o.mon==="1"?' selected':'')+'>1月</option></select></label>'+
+   '<label>日<select>'+dOpt+'</select></label>'+
+   '<label>休日の扱い<select>'+rOpt+'</select></label>'+
+   '<button type="button" class="x" aria-label="この行を消す">×</button>';
+  div.querySelector(".x").addEventListener("click",function(){div.remove();save()});
+  div.addEventListener("change",save);div.addEventListener("input",save);
+  $("items").appendChild(div);
+}
+function read(){
+  return Array.prototype.map.call(document.querySelectorAll("#items .item"),function(it){
+    var s=it.querySelectorAll("select"),i=it.querySelector("input");
+    return {label:i.value.trim(),kind:s[0].value,mon:s[1].value,day:+s[2].value,rule:s[3].value};
+  });
+}
+function save(){try{localStorage.setItem("d56items",JSON.stringify(read()))}catch(e){}}
+var results=[];
+function calc(){
+  var list=read();results=[];var html="";
+  if(!list.length){$("out").innerHTML='<div class="res">行を1つ以上入れてください。</div>';return}
+  list.forEach(function(o){
+    var due=mk(o.mon,o.day),name=o.label||KINDS.filter(function(k){return k[0]===o.kind})[0][1];
+    var moved=!isBiz(due),lines=[],cls="res",head="",ev=null;
+    var nx=next(due),pv=prev(due);
+    if(o.kind==="card"||o.kind==="debit"){
+      if(!moved){head='<b class="big">'+fmt(due)+'</b> に引き落とし(営業日なのでずれません)';
+        lines.push("残高は前日の "+fmt(add(due,-1))+" までに");ev=[due,"引き落とし"];cls="res ok"}
+      else if(o.rule==="next"){head='<b class="big">'+fmt(nx)+'</b> に引き落とし('+fmt(due)+'が休みのため)';
+        lines.push("残高は前日の "+fmt(add(nx,-1))+" までに。前倒しのカードなら "+fmt(pv)+" になるので、明細の日付も確かめて");ev=[nx,"引き落とし"]}
+      else if(o.rule==="prev"){head='<b class="big">'+fmt(pv)+'</b> に引き落とし(前倒し)';cls="res warn";
+        lines.push("残高は "+fmt(add(pv,-1))+" までに");ev=[pv,"引き落とし(前倒し)"]}
+      else{head='<b class="big">'+fmt(pv)+'</b> か <b class="big">'+fmt(nx)+'</b>';cls="res warn";
+        lines.push("翌営業日なら "+fmt(nx)+"、前倒しなら "+fmt(pv)+"。会員ページか明細で確かめてください");
+        lines.push("残高は早い方に合わせて "+fmt(add(pv,-1))+" までに");ev=[pv,"引き落としの可能性(早い方)"]}
+      if(fmt(nx).indexOf("1/4")===0&&moved)lines.push("1/4(月)は休み中の分がまとめて動く日です。残高不足だと再振替のない会社もあります");
+    }else if(o.kind==="rentsend"){
+      var last=prev(due);
+      if(!moved){head='<b class="big">'+fmt(due)+'</b> の当日扱いの時間内に振込(他行あては15時までが多い)';cls="res ok"}
+      else{head='振込は <b class="big">'+fmt(last)+'</b> の当日扱いの時間内に';cls="res warn";
+        lines.push(fmt(due)+" は銀行の休日。休み中に出すとモアタイムの両方対応でない限り "+fmt(nx)+" 着で、期日を過ぎることがあります");
+        if(o.rule==="next")lines.push("契約が「休日なら翌営業日」なら "+fmt(nx)+" でも間に合いますが、契約書で確かめてから");}
+      ev=[moved?last:due,"振込を出す最終日"];
+    }else if(o.kind==="send"){
+      var l2=prev(due);
+      head='相手に届くのは、<b class="big">'+fmt(l2)+'</b> の当日扱いの時間内に出した分まで';cls=moved?"res warn":"res ok";
+      if(moved)lines.push(fmt(due)+" 以降に出すと、モアタイムの両方対応でなければ "+fmt(nx)+" 着");
+      ev=[l2,"振込を出す最終日"];
+    }else{
+      if(!moved){head='<b class="big">'+fmt(due)+'</b> に入金(営業日)';cls="res ok"}
+      else{head='入金は <b class="big">'+fmt(pv)+'</b>(前倒し)か <b class="big">'+fmt(nx)+'</b>(後ろ倒し)';cls="res warn";
+        lines.push("給料は前営業日に前倒しする会社が多い一方、売上の入金や振込は翌営業日の例もあります。支払う側の案内で確かめてください")}
+      ev=[moved?pv:due,"入金予定(早い方)"];
+    }
+    results.push({name:name,date:ev[0],what:ev[1]});
+    html+='<div class="'+cls+'"><p class="ttl" style="margin:0">'+esc(name)+'('+(o.mon==="1"?"1月":"12月")+(o.day===31?"末日":o.day+"日")+')</p><p style="margin:2px 0 0">'+head+'</p>'+(lines.length?'<ul>'+lines.map(function(x){return '<li>'+x+'</li>'}).join("")+'</ul>':'')+'</div>';
+  });
+  $("out").innerHTML=html;$("after").hidden=false;
+}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function ics(){
+  if(!results.length)return;
+  var p=function(n){return String(n).padStart(2,"0")};
+  var out=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//daily-launch-sites//day056//JA","CALSCALE:GREGORIAN"];
+  results.forEach(function(r,i){var d=r.date,s=d.getFullYear()+p(d.getMonth()+1)+p(d.getDate()),e=add(d,1),es=e.getFullYear()+p(e.getMonth()+1)+p(e.getDate());
+    out.push("BEGIN:VEVENT","UID:d56-"+s+"-"+i+"@daily-launch-sites","DTSTAMP:20261213T000000Z","DTSTART;VALUE=DATE:"+s,"DTEND;VALUE=DATE:"+es,"SUMMARY:"+(r.name+" "+r.what).replace(/[,;\\]/g," "),"END:VEVENT")});
+  out.push("END:VCALENDAR");
+  var b=new Blob([out.join("\r\n")],{type:"text/calendar"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="nenmatsu-okane-2026.ics";document.body.appendChild(a);a.click();a.remove();
+}
+document.querySelectorAll("#presets button").forEach(function(b){b.addEventListener("click",function(){var p=b.getAttribute("data-p").split("|");
+  row({kind:p[0],day:+p[1],mon:p[2],rule:p[0]==="card"||p[0]==="debit"?"next":"unk",label:b.textContent.replace(/ .*/,"")});save()})});
+$("add").addEventListener("click",function(){row();save()});
+$("calc").addEventListener("click",calc);
+$("ics").addEventListener("click",ics);
+$("print").addEventListener("click",function(){window.print()});
+var saved=null;try{saved=JSON.parse(localStorage.getItem("d56items")||"null")}catch(e){}
+if(saved&&saved.length)saved.forEach(row);else{row({kind:"card",day:27,mon:"12",rule:"next",label:"カード"});row({kind:"rentsend",day:31,mon:"12",rule:"unk",label:"1月分の家賃"})}
+calc();
+var msg="年末年始、銀行は12/31(木)〜1/3(日)休み。年内に動くのは12/28(月)〜30(水)の3日だけ。\n・27日引き落としのカードは12/28(月)になることが多い\n・月末までの家賃振込は12/30(水)15時ごろまでが安全\n・ゆうちょPayは12/20で終了\nうちの分の日付: "+location.href.split("#")[0];
+$("msg").value=msg;
+function share(){var t=$("msg").value;$("line").href="https://line.me/R/share?text="+encodeURIComponent(t);$("x").href="https://x.com/intent/post?text="+encodeURIComponent(t)}
+$("msg").addEventListener("input",share);share();
+$("copy").addEventListener("click",function(){var b=this,t=$("msg").value;try{navigator.clipboard.writeText(t).then(function(){b.textContent="コピーしました"},function(){$("msg").select()})}catch(e){$("msg").select()}});
+})();
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "59431ea6e48b47b49215d824ddbbe573"}'></script><!-- End Cloudflare Web Analytics -->
+</body></html>
