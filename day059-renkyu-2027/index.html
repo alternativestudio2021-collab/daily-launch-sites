@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2027年 有給のつなぎ方 早見|連休の飛び石帳(祝日17日・GW・お盆・年末年始)</title>
+<meta name="description" content="2027年(令和9年)の祝日17日と、年末年始2026-27・2027-28の会社の休みをもとに、有給を何日どこに置けば何連休になるかを計算します。持っている有給の日数と休みの曜日を入れると、効率のいい1日・2日・3日の置き場所と、全部使ったときの組み合わせを出し、カレンダーに書き込めます(端末内で計算・保存)。">
+<link rel="canonical" href="https://alternativestudio2021-collab.github.io/daily-launch-sites/day059-renkyu-2027/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="2027年 有給のつなぎ方 早見|連休の飛び石帳">
+<meta property="og:description" content="有給1日で9連休(2026-27年末年始)、1日で7連休(GW)。有給の日数と休みの曜日を入れると、置き場所と連休の長さが並び、カレンダー(.ics)に書き出せます。">
+<meta property="og:url" content="https://alternativestudio2021-collab.github.io/daily-launch-sites/day059-renkyu-2027/">
+<meta property="og:site_name" content="毎日ひとつの小さな道具箱">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;700&family=Kaisei+Decol:wght@700&display=swap">
+<style>
+:root{
+  --water:#dfeaf0; --water2:#cfdfe8; --paper:#fbfaf5; --ink:#1f2b33; --sub:#56656f; --line:#b5c7d1;
+  --stone:#6f7f6a; --stone-soft:#e3e9dc; --holi:#c2412d; --holi-soft:#f7dfd8; --plank:#b9772a; --plank-soft:#f6e6cc;
+  --co:#4f5fa8; --co-soft:#e0e3f4; --link:#1d5f8a;
+  --f:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif; --d:"Kaisei Decol","Zen Maru Gothic",serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --water:#111a20; --water2:#16222a; --paper:#1b262d; --ink:#e7eef2; --sub:#a6b6bf; --line:#37505e;
+  --stone:#a9c0a0; --stone-soft:#243228; --holi:#ff8f7a; --holi-soft:#3b221d; --plank:#f0b464; --plank-soft:#3b2c17;
+  --co:#a7b2ff; --co-soft:#252a48; --link:#8fc8ef; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --water:#111a20; --water2:#16222a; --paper:#1b262d; --ink:#e7eef2; --sub:#a6b6bf; --line:#37505e;
+  --stone:#a9c0a0; --stone-soft:#243228; --holi:#ff8f7a; --holi-soft:#3b221d; --plank:#f0b464; --plank-soft:#3b2c17;
+  --co:#a7b2ff; --co-soft:#252a48; --link:#8fc8ef; color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);font-family:var(--f);line-height:1.85;font-size:16px;background-color:var(--water);
+  background-image:radial-gradient(ellipse 60px 8px at 30% 20%,var(--water2) 60%,transparent 62%),radial-gradient(ellipse 80px 9px at 75% 70%,var(--water2) 60%,transparent 62%);background-size:220px 120px}
+a{color:var(--link)}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px 60px}
+.crumb{font-size:13px;color:var(--sub);padding:14px 0 6px}
+.crumb a{color:var(--sub)}
+header.top{background:var(--paper);border-radius:22px;padding:26px 20px 20px;margin-top:6px;box-shadow:0 2px 0 var(--line)}
+.kicker{font-size:12.5px;letter-spacing:.14em;color:var(--stone);margin:0 0 4px;font-weight:700}
+h1{font-family:var(--d);font-weight:700;font-size:clamp(25px,5.6vw,40px);line-height:1.3;margin:0 0 12px;text-wrap:balance}
+.stones{display:flex;align-items:center;gap:0;margin:6px 0 14px;flex-wrap:wrap}
+.stones span{display:inline-flex;align-items:center;justify-content:center;width:34px;height:26px;border-radius:50%;background:var(--stone-soft);color:var(--stone);font-size:12px;font-weight:700;margin:2px}
+.stones span.h{background:var(--holi-soft);color:var(--holi)}
+.stones span.p{background:var(--plank-soft);color:var(--plank);border-radius:4px;width:30px;height:14px;font-size:10px}
+.lead{margin:0 0 10px}
+.big3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 0}
+.big3 div{background:var(--water);border-radius:14px;padding:8px 10px;font-size:12.5px;line-height:1.5;color:var(--sub)}
+.big3 b{display:block;font-family:var(--d);font-size:24px;color:var(--ink)}
+.note-top{font-size:13px;color:var(--sub);margin:12px 0 0}
+nav.toc{margin:16px 0 0;font-size:14px;display:flex;flex-wrap:wrap;gap:6px 14px}
+nav.toc a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
+h2{font-family:var(--d);font-size:22px;line-height:1.4;margin:40px 0 12px;display:flex;gap:10px;align-items:center}
+h2 .n{font-family:var(--f);font-size:13px;color:var(--paper);background:var(--stone);border-radius:50%;width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+h3{font-size:17px;margin:20px 0 6px}
+.card{background:var(--paper);border-radius:18px;padding:16px}
+fieldset{border:0;margin:0 0 14px;padding:0;min-width:0}
+legend{font-weight:700;margin-bottom:6px;padding:0}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opts label{display:flex;gap:6px;align-items:center;border:1.5px solid var(--line);border-radius:999px;padding:5px 12px;background:var(--paper);cursor:pointer;font-size:14.5px;line-height:1.4}
+.opts label:has(input:checked){border-color:var(--stone);background:var(--stone-soft)}
+.opts input{accent-color:var(--stone);margin:0}
+.row{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.hint{font-size:13px;color:var(--sub);margin:4px 0 0}
+input[type=number],input[type=date],select{font:inherit;font-size:15px;padding:5px 8px;border:1.5px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink)}
+input[type=number]{width:5em}
+button{font:inherit;font-size:14.5px;padding:7px 14px;border-radius:999px;border:1.5px solid var(--ink);background:var(--paper);color:var(--ink);cursor:pointer}
+button.main{background:var(--ink);color:var(--paper)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+.bridges{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.br{background:var(--paper);border-radius:16px;padding:12px 14px;border-left:6px solid var(--plank);position:relative}
+.br .len{font-family:var(--d);font-size:28px;line-height:1.2}
+.br .len small{font-family:var(--f);font-size:13px;color:var(--sub);margin-left:4px}
+.br .cost{font-size:13px;color:var(--plank);font-weight:700}
+.br .rng{font-size:14px}
+.br .pd{font-size:13px;color:var(--sub)}
+.br .lab{position:absolute;top:10px;right:12px;font-size:11.5px;background:var(--holi-soft);color:var(--holi);border-radius:999px;padding:0 8px}
+.br button{font-size:12.5px;padding:3px 10px;margin-top:6px}
+.plan-sum{font-size:15px;margin:0 0 10px}
+.plan-sum b{font-family:var(--d);font-size:22px}
+ol.plan{margin:0;padding-left:1.3em}
+ol.plan li{margin:4px 0}
+.cal{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.mon{background:var(--paper);border-radius:16px;padding:10px 10px 8px}
+.mon h4{margin:0 0 4px;font-size:15px}
+.mon .g{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center;font-size:13px}
+.mon .g .w{font-size:11px;color:var(--sub)}
+.d{border-radius:8px;padding:3px 0;line-height:1.5;cursor:pointer;user-select:none;position:relative;font-variant-numeric:tabular-nums}
+.d.off{background:var(--stone-soft);color:var(--stone)}
+.d.hol{background:var(--holi-soft);color:var(--holi);font-weight:700}
+.d.co{background:var(--co-soft);color:var(--co)}
+.d.pl{background:var(--plank);color:#fff;font-weight:700}
+.d.inrun{box-shadow:inset 0 -3px 0 var(--plank)}
+.d.out{visibility:hidden}
+.d.past{opacity:.45}
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:13px;margin:0 0 10px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:4px}
+.tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:14.5px;background:var(--paper)}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left}
+th{background:var(--water2);font-size:13px}
+.box{background:var(--paper);border-radius:16px;padding:12px 16px;margin:10px 0}
+.box.warn{border:2px dashed var(--holi)}
+.share-box{background:var(--paper);border:1.5px dashed var(--ink);border-radius:14px;padding:12px 14px;white-space:pre-wrap;font-size:14.5px}
+details{background:var(--paper);border-radius:14px;padding:10px 14px;margin:8px 0}
+summary{cursor:pointer;font-weight:700}
+.src{font-size:13px;color:var(--sub)}
+.src li{margin:3px 0;word-break:break-all}
+.others a{display:block;margin:4px 0}
+footer.ft{font-size:12.5px;color:var(--sub);margin-top:40px}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--paper);border-radius:999px;padding:6px 16px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
+#toast.on{opacity:1}
+@media (max-width:480px){.big3 b{font-size:20px}.br .len{font-size:24px}}
+@media print{
+  body{background:#fff;color:#000}
+  .noprint,nav.toc,.btns,#share-sec,#others-sec,footer.ft,#bridges-sec,#facts-sec,#faq-sec,#src-sec{display:none!important}
+  .mon{break-inside:avoid;border:1px solid #999}
+}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"2027年の祝日は何日ありますか","acceptedAnswer":{"@type":"Answer","text":"国民の祝日16日と、春分の日(3月21日・日曜)の振替休日3月22日(月)の合計17日です。国民の休日(祝日にはさまれた平日)は2027年にはありません。春分の日・秋分の日は国立天文台の暦要項(2026年2月発表)で3月21日・9月23日と示されています。"}},
+{"@type":"Question","name":"2027年のゴールデンウィークは有給何日で何連休になりますか","acceptedAnswer":{"@type":"Answer","text":"5月1日(土)〜5日(水)が5連休です。4月30日(金)に有給を1日置くと、4月29日(木・昭和の日)から5月5日まで7連休になります。さらに5月6日・7日も休むと5月9日(日)まで11連休です(有給3日)。"}},
+{"@type":"Question","name":"2026年から2027年の年末年始は何連休ですか","acceptedAnswer":{"@type":"Answer","text":"会社の休みが12月29日(火)〜1月3日(日)の場合は6連休です。12月28日(月)に有給を1日置くと、12月26日(土)〜1月3日の9連休になります。休みの範囲は会社によって違うので、このページでは自分の会社の日付に変えて計算できます。"}},
+{"@type":"Question","name":"有給は年に何日取らないといけませんか","acceptedAnswer":{"@type":"Answer","text":"年10日以上の有給が与えられる人については、会社は1年に5日を確実に取らせる義務があります(2019年4月から、労働基準法39条7項)。本人が取った日や計画的付与の日も5日に数えます。半日単位は数えられますが、時間単位の分は5日から差し引けません。"}},
+{"@type":"Question","name":"このページの計算結果どおりに有給を取れますか","acceptedAnswer":{"@type":"Answer","text":"このページは暦の上での組み合わせを出すだけです。会社の休日カレンダー、計画的付与の日、シフト、繁忙期の時季変更などで変わります。申請の前に職場の決まりを確かめてください。"}}
+]}
+</script>
+</head><body>
+<div class="wrap">
+<div class="crumb"><a href="../">毎日ひとつの小さな道具箱</a> › Day 59</div>
+<header class="top">
+  <p class="kicker">2026年12月16日 公開 · 2027年(令和9年)の暦で計算</p>
+  <h1>2027年 有給のつなぎ方 早見<br>連休の飛び石帳</h1>
+  <div class="stones" aria-hidden="true"><span>土</span><span>日</span><span class="p">有給</span><span class="h">祝</span><span>土</span><span>日</span><span class="p">有給</span><span class="h">祝</span></div>
+  <p class="lead">休みの日を石、有給を板と見立てて、どこに板を渡すと一番遠くまで歩けるかを数えます。持っている有給の日数と休みの曜日、会社の年末年始を入れると、効率のいい置き場所と、全部使ったときの組み合わせが出ます。結果はカレンダーで確かめて、そのまま手帳アプリに書き出せます。</p>
+  <div class="big3">
+    <div><b>17日</b>2027年の祝日・休日(振替1日を含む)</div>
+    <div><b>1日→9連休</b>2026-27年末年始(12/28を休む場合)</div>
+    <div><b>1日→7連休</b>GW(4/30を休む場合)</div>
+  </div>
+  <p class="note-top">入力した内容は、この端末の中だけで計算・保存します。会社の休日カレンダーや計画的付与の日があれば、そちらが優先です。</p>
+  <nav class="toc"><a href="#input">1 条件</a><a href="#bridges-sec">2 効率のいい置き場所</a><a href="#plan-sec">3 全部使う組み合わせ</a><a href="#cal-sec">4 カレンダー</a><a href="#facts-sec">5 2027年の祝日と決まり</a><a href="#faq-sec">よくある質問</a><a href="#src-sec">出典</a></nav>
+</header>
+
+<h2 id="input"><span class="n">1</span>条件を入れる</h2>
+<div class="card noprint">
+  <fieldset>
+    <legend>使える有給の日数</legend>
+    <div class="row"><label><input type="number" id="budget" min="0" max="40" value="5"> 日</label>
+    <label>1回の連休に使うのは最大 <select id="perMax"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option><option value="10">制限なし</option></select> 日まで</label></div>
+    <p class="hint">2026年12月19日〜2028年1月10日の間で数えます。有給は与えられた日から2年で消えるので、古い分から使う前提で考えてください。</p>
+  </fieldset>
+  <fieldset>
+    <legend>ふだんの休みの曜日</legend>
+    <div class="opts" id="wk"></div>
+  </fieldset>
+  <fieldset>
+    <legend>祝日</legend>
+    <div class="opts"><label><input type="checkbox" id="holOff" checked> 祝日は休み</label></div>
+    <p class="hint">祝日に出勤する職場なら外してください。祝日の色は残りますが、休みとしては数えません。</p>
+  </fieldset>
+  <fieldset>
+    <legend>会社の休み(年末年始・夏季)</legend>
+    <div class="row" style="margin-bottom:6px"><span>2026-27年末年始</span><input type="date" id="ny1a" value="2026-12-29"> 〜 <input type="date" id="ny1b" value="2027-01-03"></div>
+    <div class="row" style="margin-bottom:6px"><span>2027-28年末年始</span><input type="date" id="ny2a" value="2027-12-29"> 〜 <input type="date" id="ny2b" value="2028-01-03"></div>
+    <div class="row"><span class="opts"><label><input type="checkbox" id="obonOn"> 夏季休暇あり</label></span><input type="date" id="oba" value="2027-08-13"> 〜 <input type="date" id="obb" value="2027-08-16"></div>
+    <p class="hint">お盆は祝日ではありません。会社の夏季休暇があるときだけ入れてください。日付を空にすると、その休みはないものとして計算します。</p>
+  </fieldset>
+  <div class="btns"><button type="button" class="main" id="go">計算する</button><button type="button" id="reset">初めの値に戻す</button></div>
+</div>
+
+<section id="bridges-sec">
+<h2><span class="n">2</span>効率のいい置き場所</h2>
+<p>有給1日あたり何日休めるかの順に並べました。「カレンダーに置く」で4のカレンダーに書き込みます。</p>
+<div class="bridges" id="bridges"></div>
+</section>
+
+<section id="plan-sec">
+<h2><span class="n">3</span>有給を全部使ったときの組み合わせ</h2>
+<div class="card">
+  <p class="plan-sum" id="planSum"></p>
+  <ol class="plan" id="plan"></ol>
+  <div class="btns"><button type="button" class="main" id="applyPlan">この組み合わせをカレンダーに置く</button></div>
+  <p class="hint">連休の合計日数が一番長くなるように選んでいます(1回あたりの上限は1の設定)。同じ長さなら早い日付を優先します。</p>
+</div>
+</section>
+
+<section id="cal-sec">
+<h2><span class="n">4</span>カレンダーで確かめる</h2>
+<p class="noprint">平日の日付を押すと有給を置く・外すを切り替えられます。下線は、有給をはさんで3日以上続く連休です。</p>
+<div class="legend"><span><i style="background:var(--stone-soft)"></i>ふだんの休み</span><span><i style="background:var(--holi-soft)"></i>祝日・休日</span><span><i style="background:var(--co-soft)"></i>会社の休み</span><span><i style="background:var(--plank)"></i>有給</span></div>
+<div class="card" style="margin-bottom:10px"><p class="plan-sum" id="calSum" style="margin:0"></p><ol class="plan" id="calRuns"></ol>
+<div class="btns noprint"><button type="button" id="ics">手帳アプリに書き出す(.ics)</button><button type="button" id="copyList">日付をコピー</button><button type="button" id="clearPl">有給を全部外す</button><button type="button" onclick="print()">印刷</button></div></div>
+<div class="cal" id="cal"></div>
+</section>
+
+<!-- PR枠(楽天トラベル): オーナーから公式コードを受け取ったらここに置く。「PR」表記必須。owner_actions rakuten-travel-day034 -->
+
+<section id="facts-sec">
+<h2><span class="n">5</span>2027年の祝日と、有給の決まり</h2>
+<div class="tbl-wrap"><table>
+<thead><tr><th>日付</th><th>名前</th><th>つながり方(土日休みの場合)</th></tr></thead>
+<tbody id="holTbl"></tbody></table></div>
+<p class="hint">春分の日・秋分の日は、国立天文台の暦要項(2026年2月2日発表、官報に掲載)で3月21日・9月23日です。2028年の成人の日(1月10日)は祝日法の「1月の第2月曜日」から求めました。</p>
+<h3>有給について押さえておくこと</h3>
+<div class="box">
+<ul>
+<li><b>年5日は必ず取る</b>: 年10日以上の有給が与えられる人は、会社が1年に5日を取らせる義務があります(2019年4月から)。自分で取った日、計画的付与の日も5日に数えます。半日単位は数えられ、時間単位の分は数えません。</li>
+<li><b>計画的付与</b>: 労使協定があれば、5日を超える分は会社が日付を決めて一斉に休ませることができます。年末年始やお盆の前後に入っている職場は、その日を「会社の休み」として入れてください。</li>
+<li><b>2年で消える</b>: 有給の請求権は2年で時効になります(労働基準法115条)。前年からの繰り越し分を先に使う会社が多いですが、扱いは就業規則で確かめてください。</li>
+<li><b>時季変更</b>: 事業の正常な運営を妨げる場合、会社は取る時季を変えるよう求められます。繁忙期に重なる連休は早めに相談しておくと通りやすくなります。</li>
+</ul>
+</div>
+<div class="box warn"><b>このページで決まることではありません。</b>結果は暦の上の組み合わせです。会社の休日カレンダー、シフト、学校や保育園の行事、交通機関の混雑で選び方は変わります。</div>
+<p>帰省するなら、きっぷの申込日は <a href="../day034-kisei-kippu/">Day 34 帰省きっぷ 申込日カレンダー</a>、車と新幹線の差額は <a href="../day047-kisei-sagaku/">Day 47 帰省は車か新幹線か 差額帳</a> で数えられます。</p>
+</section>
+
+<section id="faq-sec">
+<h2><span class="n">?</span>よくある質問</h2>
+<details><summary>2027年の祝日は何日ありますか</summary><p>国民の祝日16日と、春分の日(3月21日・日曜)の振替休日3月22日(月)の合計17日です。祝日にはさまれた「国民の休日」は2027年にはありません。</p></details>
+<details><summary>2027年のGWは有給何日で何連休?</summary><p>5月1日(土)〜5日(水)が5連休です。4月30日(金)を休むと4月29日(木)から7連休、5月6日・7日も休むと5月9日(日)まで11連休(有給3日)になります。</p></details>
+<details><summary>2026-27年の年末年始は何連休?</summary><p>会社の休みが12月29日(火)〜1月3日(日)なら6連休、12月28日(月)を休むと12月26日(土)からの9連休です。さらに1月4日〜8日を休むと、成人の日の1月11日(月)までつながります(有給6日で17連休)。</p></details>
+<details><summary>有給は年に何日取らないといけませんか</summary><p>年10日以上与えられる人は、1年に5日を確実に取ることになっています。会社の義務で、取れていない分は会社が日付を指定します。</p></details>
+<details><summary>計算どおりに休めますか</summary><p>暦の上の組み合わせを出しているだけです。申請の前に、職場の休日カレンダーと就業規則を確かめてください。</p></details>
+</section>
+
+<section id="share-sec">
+<h2><span class="n">✉</span>家族や同僚に送る</h2>
+<div class="share-box" id="share">2027年の連休、有給の置き場所の目安:
+・2026-27年末年始 12/28を休む→12/26〜1/3の9連休
+・GW 4/30を休む→4/29〜5/5の7連休
+・シルバーウィーク 9/21・22・24を休む→9/18〜26の9連休
+有給の日数と会社の休みを入れて計算できる:
+https://alternativestudio2021-collab.github.io/daily-launch-sites/day059-renkyu-2027/</div>
+<div class="btns"><button type="button" id="copyShare">文をコピー</button><button type="button" id="lineBtn">LINEで送る</button><button type="button" id="xBtn">Xに投稿</button></div>
+</section>
+
+<section id="src-sec">
+<h2><span class="n">§</span>出典</h2>
+<ol class="src">
+<li>内閣府「国民の祝日」について https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html</li>
+<li>国立天文台 暦計算室「令和9年(2027)暦要項」 https://eco.mtk.nao.ac.jp/koyomi/yoko/2027/rekiyou272.html</li>
+<li>e-Gov法令検索「国民の祝日に関する法律」 https://laws.e-gov.go.jp/law/323AC1000000178</li>
+<li>厚生労働省「年5日の年次有給休暇の確実な取得 わかりやすい解説」 https://www.mhlw.go.jp/content/000463186.pdf</li>
+<li>厚生労働省 働き方・休み方改善ポータル(事業者向け) https://work-holiday.mhlw.go.jp/kyuuka-sokushin/jigyousya.html</li>
+<li>e-Gov法令検索「労働基準法」(39条・115条) https://laws.e-gov.go.jp/law/322AC0000000049</li>
+<li>nippon.com「2027年の祝日」 https://www.nippon.com/ja/japan-data/h02794/</li>
+</ol>
+<p class="src">2026年12月16日時点。祝日の追加・変更があれば更新します。</p>
+</section>
+
+<section id="others-sec">
+<h2><span class="n">→</span>ほかの道具</h2>
+<div class="others"><a href="../day056-nenmatsu-okane/">Day 56 年末年始のお金 締め日どけい 2026-27</a><a href="../day053-kekko-dandori/">Day 53 欠航・遅延したら その場の段取り帳</a><a href="../">一覧へ戻る</a></div>
+</section>
+<footer class="ft">毎日ひとつの小さな道具箱 · 掲載内容は公開資料をもとにした情報提供です。個別の判断は職場の決まりで確認してください。</footer>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+(function(){
+"use strict";
+var HOL={"2027-01-01":"元日","2027-01-11":"成人の日","2027-02-11":"建国記念の日","2027-02-23":"天皇誕生日","2027-03-21":"春分の日","2027-03-22":"休日(春分の日の振替)","2027-04-29":"昭和の日","2027-05-03":"憲法記念日","2027-05-04":"みどりの日","2027-05-05":"こどもの日","2027-07-19":"海の日","2027-08-11":"山の日","2027-09-20":"敬老の日","2027-09-23":"秋分の日","2027-10-11":"スポーツの日","2027-11-03":"文化の日","2027-11-23":"勤労感謝の日","2028-01-01":"元日","2028-01-10":"成人の日"};
+var START=Date.UTC(2026,11,19), END=Date.UTC(2028,0,10), DAY=86400000;
+var WD="日月火水木金土";
+var KEY="day059-renkyu-v1";
+var $=function(id){return document.getElementById(id)};
+function iso(t){return new Date(t).toISOString().slice(0,10)}
+function md(t){var d=new Date(t);return (d.getUTCMonth()+1)+"/"+d.getUTCDate()+"("+WD[d.getUTCDay()]+")"}
+function ymd(t){var d=new Date(t);return d.getUTCFullYear()+"年"+md(t)}
+function parse(s){if(!s)return null;var p=s.split("-");return Date.UTC(+p[0],+p[1]-1,+p[2])}
+var days=[];for(var t=START;t<=END;t+=DAY)days.push(t);
+var N=days.length;
+var defaults={budget:5,perMax:"3",wk:[0,6],holOff:true,ny1a:"2026-12-29",ny1b:"2027-01-03",ny2a:"2027-12-29",ny2b:"2028-01-03",obonOn:false,oba:"2027-08-13",obb:"2027-08-16"};
+var st={};var paid={};
+function load(){try{var s=JSON.parse(localStorage.getItem(KEY)||"null");if(s){st=Object.assign({},defaults,s.st||{});paid=s.paid||{};return}}catch(e){}st=Object.assign({},defaults);paid={}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({st:st,paid:paid}))}catch(e){}}
+function toast(m){var e=$("toast");e.textContent=m;e.classList.add("on");setTimeout(function(){e.classList.remove("on")},1600)}
+// weekday checkboxes
+var wkBox=$("wk");
+for(var i=0;i<7;i++){var j=(i+1)%7;var l=document.createElement("label");l.innerHTML='<input type="checkbox" value="'+j+'"> '+WD[j];wkBox.appendChild(l)}
+function toForm(){$("budget").value=st.budget;$("perMax").value=st.perMax;$("holOff").checked=st.holOff;["ny1a","ny1b","ny2a","ny2b","oba","obb"].forEach(function(k){$(k).value=st[k]||""});$("obonOn").checked=st.obonOn;
+  wkBox.querySelectorAll("input").forEach(function(c){c.checked=st.wk.indexOf(+c.value)>=0})}
+function fromForm(){st.budget=Math.max(0,Math.min(40,parseInt($("budget").value,10)||0));st.perMax=$("perMax").value;st.holOff=$("holOff").checked;["ny1a","ny1b","ny2a","ny2b","oba","obb"].forEach(function(k){st[k]=$(k).value});st.obonOn=$("obonOn").checked;
+  st.wk=[];wkBox.querySelectorAll("input:checked").forEach(function(c){st.wk.push(+c.value)})}
+function inRange(t,a,b){a=parse(a);b=parse(b);return a!==null&&b!==null&&t>=a&&t<=b}
+function kind(t){ // base kind without paid
+  var k=iso(t);
+  if(HOL[k]&&st.holOff)return "hol";
+  if(inRange(t,st.ny1a,st.ny1b)||inRange(t,st.ny2a,st.ny2b)||(st.obonOn&&inRange(t,st.oba,st.obb)))return "co";
+  if(st.wk.indexOf(new Date(t).getUTCDay())>=0)return "off";
+  return "work";
+}
+var base=[];
+function rebuild(){base=days.map(kind)}
+// blocks of off days
+function blocks(){var b=[],s=-1;for(var i=0;i<N;i++){if(base[i]!=="work"){if(s<0)s=i}else if(s>=0){b.push([s,i-1]);s=-1}}if(s>=0)b.push([s,N-1]);return b}
+function windows(maxCost){
+  var B=blocks(),W=[];
+  for(var a=0;a<B.length;a++){var cost=0;for(var b=a;b<B.length;b++){if(b>a)cost+=B[b][0]-B[b-1][1]-1;if(cost>maxCost)break;if(cost>0)W.push({a:a,b:b,s:B[a][0],e:B[b][1],cost:cost,len:B[b][1]-B[a][0]+1})}}
+  return {B:B,W:W};
+}
+function paidIn(w){var r=[];for(var i=w.s;i<=w.e;i++)if(base[i]==="work")r.push(i);return r}
+function label(w){
+  var names=[];for(var i=w.s;i<=w.e;i++){var k=iso(days[i]);if(HOL[k]&&names.indexOf(HOL[k])<0&&names.length<2)names.push(HOL[k].replace(/\(.*\)/,""))}
+  var s=iso(days[w.s]),e=iso(days[w.e]);
+  if(s<="2027-01-03"&&e>="2026-12-31")return "年末年始";
+  if(s<="2028-01-01"&&e>="2027-12-31")return "年末年始";
+  if(s<="2027-05-05"&&e>="2027-05-01")return "GW";
+  if(s<="2027-09-23"&&e>="2027-09-18")return "シルバーウィーク";
+  if(s<="2027-08-16"&&e>="2027-08-11")return "夏";
+  return names.join("・");
+}
+var todayT=(function(){var n=new Date(Date.now()+9*3600000);return Date.UTC(n.getUTCFullYear(),n.getUTCMonth(),n.getUTCDate())})();
+function renderBridges(){
+  var r=windows(3).W.filter(function(w){return w.len>=w.cost+3&&days[w.s]>=todayT-0});
+  r.sort(function(x,y){return (y.len/y.cost)-(x.len/x.cost)||y.len-x.len||x.s-y.s});
+  var seen={},out=[];
+  r.forEach(function(w){var k=paidIn(w).join(",");if(seen[k])return;seen[k]=1;out.push(w)});
+  out=out.slice(0,15);
+  $("bridges").innerHTML=out.map(function(w,ix){var p=paidIn(w);var lb=label(w);
+    return '<div class="br">'+(lb?'<span class="lab">'+lb+'</span>':'')+'<div class="len">'+w.len+'連休<small>有給'+w.cost+'日</small></div><div class="rng">'+ymd(days[w.s])+' 〜 '+md(days[w.e])+'</div><div class="pd">休む日: '+p.map(function(i){return md(days[i])}).join("・")+'</div><button type="button" data-put="'+p.join(",")+'">カレンダーに置く</button></div>'}).join("")||'<p>条件に合う置き場所がありません。</p>';
+}
+var plan=[];
+function computePlan(){
+  var K=st.budget,per=st.perMax==="10"?40:+st.perMax;var ww=windows(Math.min(K,per));var B=ww.B,W=ww.W;
+  var M=B.length;var byEnd=[];for(var i=0;i<M;i++)byEnd.push([]);W.forEach(function(w){if(days[w.s]>=todayT)byEnd[w.b].push(w)});
+  // f[k][c] best value using blocks < k with cost c used exactly <= c
+  var f=[],ch=[];for(var k=0;k<=M;k++){f.push(new Array(K+1).fill(0));ch.push(new Array(K+1).fill(null))}
+  for(var k2=0;k2<M;k2++){for(var c=0;c<=K;c++){f[k2+1][c]=f[k2][c];ch[k2+1][c]=null;
+    byEnd[k2].forEach(function(w){if(w.cost<=c){var v=f[w.a][c-w.cost]+w.len;if(v>f[k2+1][c]){f[k2+1][c]=v;ch[k2+1][c]=w}}})}}
+  plan=[];var kk=M,cc=K;while(kk>0){var w=ch[kk][cc];if(w){plan.unshift(w);cc-=w.cost;kk=w.a}else kk--}
+  var used=plan.reduce(function(a,w){return a+w.cost},0),tot=plan.reduce(function(a,w){return a+w.len},0);
+  $("planSum").innerHTML=plan.length?'有給 <b>'+used+'</b>日で、連休が <b>'+plan.length+'</b>回・合計 <b>'+tot+'</b>日':'今日以降で、有給をはさんで休みをつなげられる組み合わせがありません。';
+  $("plan").innerHTML=plan.map(function(w){var lb=label(w);return '<li>'+(lb?'<b>'+lb+'</b> ':'')+ymd(days[w.s])+'〜'+md(days[w.e])+' <b>'+w.len+'連休</b>(有給 '+paidIn(w).map(function(i){return md(days[i])}).join("・")+')</li>'}).join("");
+}
+function runs(){ // runs including at least one paid
+  var r=[],s=-1,hasP=false;
+  for(var i=0;i<=N;i++){var off=i<N&&(base[i]!=="work"||paid[iso(days[i])]);if(off){if(s<0){s=i;hasP=false}if(base[i]==="work")hasP=true}else if(s>=0){if(hasP)r.push([s,i-1]);s=-1}}
+  return r;
+}
+function renderCal(){
+  var rr=runs(),inr={};rr.forEach(function(x){if(x[1]-x[0]+1>=3)for(var i=x[0];i<=x[1];i++)inr[i]=1});
+  var html="",m0=new Date(START),y=m0.getUTCFullYear(),m=m0.getUTCMonth();
+  while(Date.UTC(y,m,1)<=END){
+    html+='<div class="mon"><h4>'+y+'年'+(m+1)+'月</h4><div class="g">';
+    for(var w=0;w<7;w++)html+='<div class="w">'+WD[w]+'</div>';
+    var first=Date.UTC(y,m,1),dow=new Date(first).getUTCDay();for(var e=0;e<dow;e++)html+='<div class="d out"></div>';
+    for(var t=first;new Date(t).getUTCMonth()===m;t+=DAY){var d=new Date(t).getUTCDate();var idx=Math.round((t-START)/DAY);
+      if(t<START||t>END){html+='<div class="d" style="opacity:.3">'+d+'</div>';continue}
+      var k=iso(t),b=base[idx],cl=b==="work"?(paid[k]?"pl":""):b;if(!st.holOff&&HOL[k]&&b==="work"&&!paid[k])cl="";
+      var tt=HOL[k]||(b==="co"?"会社の休み":"");
+      html+='<div class="d '+cl+(inr[idx]?" inrun":"")+(t<todayT?" past":"")+'" data-i="'+idx+'"'+(tt?' title="'+tt+'"':'')+'>'+d+'</div>'}
+    html+='</div></div>';m++;if(m>11){m=0;y++}
+  }
+  $("cal").innerHTML=html;
+  var cnt=Object.keys(paid).length,long=rr.filter(function(x){return x[1]-x[0]+1>=3});
+  $("calSum").innerHTML='置いた有給 <b>'+cnt+'</b>日'+(long.length?' · 有給をはさむ連休 <b>'+long.length+'</b>回':'');
+  $("calRuns").innerHTML=long.map(function(x){return '<li>'+ymd(days[x[0]])+'〜'+md(days[x[1]])+' '+(x[1]-x[0]+1)+'連休</li>'}).join("");
+}
+function cleanPaid(){Object.keys(paid).forEach(function(k){var t=parse(k);var i=Math.round((t-START)/DAY);if(i<0||i>=N||base[i]!=="work")delete paid[k]})}
+function all(){fromForm();rebuild();cleanPaid();renderBridges();computePlan();renderCal();renderHolTbl();save()}
+function renderHolTbl(){
+  var rows="";Object.keys(HOL).forEach(function(k){if(k<"2027-01-01"||k>"2027-12-31")return;var t=parse(k);var i=Math.round((t-START)/DAY);
+    var s=i,e=i;while(s>0&&base[s-1]!=="work")s--;while(e<N-1&&base[e+1]!=="work")e++;
+    var note=base[i]==="work"?"(祝日出勤の設定)":(e-s+1>=3?md(days[s])+"〜"+md(days[e])+" "+(e-s+1)+"連休":(e-s+1)===1?"飛び石(前後に平日)":"2連休");
+    rows+='<tr><td>'+md(t)+'</td><td>'+HOL[k]+'</td><td>'+note+'</td></tr>'});
+  $("holTbl").innerHTML=rows;
+}
+document.addEventListener("click",function(ev){
+  var p=ev.target.closest("[data-put]");if(p){p.getAttribute("data-put").split(",").forEach(function(i){paid[iso(days[+i])]=1});save();renderCal();toast("カレンダーに置きました");return}
+  var d=ev.target.closest(".d[data-i]");if(d){var i=+d.getAttribute("data-i");if(base[i]!=="work")return;var k=iso(days[i]);if(paid[k])delete paid[k];else paid[k]=1;save();renderCal()}
+});
+$("go").onclick=function(){all();toast("計算しました")};
+document.querySelectorAll("#input input,#input select").forEach(function(e){e.addEventListener("change",all)});
+$("reset").onclick=function(){st=Object.assign({},defaults);toForm();all()};
+$("applyPlan").onclick=function(){paid={};plan.forEach(function(w){paidIn(w).forEach(function(i){paid[iso(days[i])]=1})});save();renderCal();location.hash="cal-sec";toast("組み合わせを置きました")};
+$("clearPl").onclick=function(){paid={};save();renderCal()};
+function copy(text){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){toast("コピーしました")},function(){fallback(text)})}else fallback(text)}
+function fallback(text){var ta=document.createElement("textarea");ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");toast("コピーしました")}catch(e){}ta.remove()}
+$("copyList").onclick=function(){var ks=Object.keys(paid).sort();if(!ks.length){toast("有給が置かれていません");return}copy("有給の予定: "+ks.map(function(k){return ymd(parse(k))}).join("、"))};
+$("ics").onclick=function(){var ks=Object.keys(paid).sort();if(!ks.length){toast("有給が置かれていません");return}
+  var L=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//daily-launch-sites//day059//JA","CALSCALE:GREGORIAN"];var stamp=new Date().toISOString().replace(/[-:]/g,"").slice(0,15)+"Z";
+  ks.forEach(function(k){var a=k.replace(/-/g,""),b=iso(parse(k)+DAY).replace(/-/g,"");L.push("BEGIN:VEVENT","UID:day059-"+a+"@daily-launch-sites","DTSTAMP:"+stamp,"DTSTART;VALUE=DATE:"+a,"DTEND;VALUE=DATE:"+b,"SUMMARY:有給(予定)","TRANSP:TRANSPARENT","END:VEVENT")});
+  L.push("END:VCALENDAR");var blob=new Blob([L.join("\r\n")],{type:"text/calendar"});var u=URL.createObjectURL(blob);var a=document.createElement("a");a.href=u;a.download="yukyu-2027.ics";document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},2000)};
+$("copyShare").onclick=function(){copy($("share").textContent)};
+$("lineBtn").onclick=function(){window.open("https://line.me/R/share?text="+encodeURIComponent($("share").textContent),"_blank","noopener")};
+$("xBtn").onclick=function(){window.open("https://x.com/intent/post?text="+encodeURIComponent($("share").textContent),"_blank","noopener")};
+load();toForm();all();
+})();
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "59431ea6e48b47b49215d824ddbbe573"}'></script><!-- End Cloudflare Web Analytics -->
+</body></html>
