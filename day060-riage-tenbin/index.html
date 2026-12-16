@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>日銀1.5%なら わが家の利息てんびん|預金とローンの差し引き帳 2026-27</title>
+<meta name="description" content="12月17・18日の日銀会合で政策金利が1.25%から1.5%に上がった場合、普通預金・定期預金の利息(税引後)がいくら増え、変動金利の住宅ローンの利息がいくら増えるかを、月ごとに差し引きします。預金の金利が変わる時期と、ローンの見直しタイプ(毎月型・年2回型・固定期間中)ごとに返済に効いてくる時期の見込みも並べます(端末内で計算)。">
+<link rel="canonical" href="https://alternativestudio2021-collab.github.io/daily-launch-sites/day060-riage-tenbin/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="日銀1.5%なら わが家の利息てんびん|預金とローンの差し引き帳">
+<meta property="og:description" content="預金の残高とローンの残高を入れると、利上げ0.25%で増える利息(税引後)と増えるローン利息を月ごとに差し引き。ローン3,000万円を打ち消すのに要る預金はいくら?">
+<meta property="og:url" content="https://alternativestudio2021-collab.github.io/daily-launch-sites/day060-riage-tenbin/">
+<meta property="og:site_name" content="毎日ひとつの小さな道具箱">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=BIZ+UDPGothic:wght@400;700&display=swap">
+<style>
+:root{
+  --bg:#f2efe6; --card:#fffdf7; --ink:#1b2433; --sub:#5a6272; --line:#d8cfbb;
+  --brass:#a3741f; --brass-soft:#f4e7c9; --dep:#1f7a5c; --dep-soft:#dcefe6; --loan:#b04a2a; --loan-soft:#f6e0d7;
+  --navy:#22324d; --link:#1d4f8f;
+  --f:"BIZ UDPGothic","Hiragino Sans","Noto Sans JP",sans-serif; --d:"Shippori Mincho B1","Hiragino Mincho ProN",serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#12161d; --card:#1a2029; --ink:#e8ebf0; --sub:#a4adbb; --line:#343d4b;
+  --brass:#e0b45c; --brass-soft:#3a2f18; --dep:#6fd1a8; --dep-soft:#173328; --loan:#f0896a; --loan-soft:#3b221a;
+  --navy:#b9c8e6; --link:#93bdf2; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12161d; --card:#1a2029; --ink:#e8ebf0; --sub:#a4adbb; --line:#343d4b;
+  --brass:#e0b45c; --brass-soft:#3a2f18; --dep:#6fd1a8; --dep-soft:#173328; --loan:#f0896a; --loan-soft:#3b221a;
+  --navy:#b9c8e6; --link:#93bdf2; color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f);line-height:1.85;font-size:16px}
+a{color:var(--link)}
+.wrap{max-width:880px;margin:0 auto;padding:0 16px 64px}
+.crumb{font-size:13px;color:var(--sub);padding:14px 0 4px}.crumb a{color:var(--sub)}
+header.top{display:grid;grid-template-columns:1fr 210px;gap:18px;align-items:center;padding:22px 0 18px;border-bottom:3px double var(--line)}
+@media (max-width:640px){header.top{grid-template-columns:1fr}.scale{max-width:240px;margin:0 auto}}
+.kicker{font-size:12.5px;letter-spacing:.16em;color:var(--brass);font-weight:700;margin:0}
+h1{font-family:var(--d);font-weight:800;font-size:clamp(26px,5.4vw,40px);line-height:1.32;margin:4px 0 10px;text-wrap:balance}
+.lead{margin:0;color:var(--sub)}
+.scale svg{width:100%;height:auto;display:block}
+#beam{transition:transform .6s cubic-bezier(.3,1.4,.5,1);transform-origin:105px 52px}
+.band{background:var(--brass-soft);border-left:5px solid var(--brass);padding:12px 14px;border-radius:4px;margin:18px 0;font-size:15px}
+section{margin-top:34px}
+h2{font-family:var(--d);font-size:clamp(20px,4vw,26px);margin:0 0 12px;line-height:1.4;display:flex;gap:10px;align-items:baseline}
+h2 .n{font-family:var(--f);font-size:13px;color:var(--card);background:var(--navy);border-radius:3px;padding:1px 7px;flex:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:640px){.grid2{grid-template-columns:1fr}}
+.pan{border-top:6px solid var(--dep)}.pan.l{border-top-color:var(--loan)}
+.pan h3{margin:0 0 8px;font-size:17px}
+label{display:block;font-size:14px;color:var(--sub);margin:10px 0 3px}
+input[type=number],select{width:100%;font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg label{margin:0;display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);border-radius:99px;padding:5px 12px;cursor:pointer;color:var(--ink);background:var(--card);font-size:14.5px}
+.seg input{accent-color:var(--brass)}
+.hint{font-size:13px;color:var(--sub);margin:4px 0 0}
+.big{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:6px}
+@media (max-width:640px){.big{grid-template-columns:1fr}}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.stat .k{font-size:13px;color:var(--sub)}.stat .v{font-family:var(--d);font-size:28px;font-weight:800;line-height:1.3}
+.stat.dep .v{color:var(--dep)}.stat.loan .v{color:var(--loan)}
+.verdict{font-size:17px;margin:14px 0 0;padding:12px 14px;border-radius:8px;background:var(--card);border:1px dashed var(--brass)}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left;vertical-align:top}
+th{font-size:13px;color:var(--sub);font-weight:700}
+td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tblwrap{overflow-x:auto}
+.chart svg{width:100%;height:auto}
+.legend{display:flex;gap:14px;font-size:13px;color:var(--sub);flex-wrap:wrap}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+ol.steps{margin:0;padding-left:1.3em}ol.steps li{margin:6px 0}
+.tag{display:inline-block;font-size:12px;border-radius:3px;padding:0 6px;margin-right:4px;font-weight:700}
+.tag.done{background:var(--dep-soft);color:var(--dep)}.tag.est{background:var(--brass-soft);color:var(--brass)}
+details{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:8px 0}
+summary{cursor:pointer;font-weight:700}
+.prbox{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px;font-size:14.5px;display:grid;gap:8px}
+.tagpr{display:inline-block;border:1px solid var(--sub);color:var(--sub);font-size:11.5px;padding:0 5px;border-radius:3px;margin-right:6px;font-weight:700}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+button{font:inherit;font-size:14.5px;padding:8px 14px;border-radius:6px;border:1px solid var(--navy);background:var(--navy);color:var(--card);cursor:pointer}
+button.ghost{background:transparent;color:var(--navy)}
+textarea{width:100%;font:inherit;font-size:14px;padding:8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);min-height:96px}
+.src{font-size:13.5px;word-break:break-all}.src li{margin:4px 0}
+footer{margin-top:40px;font-size:13px;color:var(--sub);border-top:1px solid var(--line);padding-top:14px}
+@media print{.noprint,.prbox,header .scale{display:none}body{background:#fff}}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"12月18日に利上げが決まったら、普通預金の金利はいつ上がりますか?","acceptedAnswer":{"@type":"Answer","text":"前回(2026年9月18日の利上げ)は、3メガバンクが決定の当日に普通預金を年0.40%から0.50%へ上げると発表し、適用は11月2日(ゆうちょ銀行は11月9日)からでした。決定から約6週間後です。今回も同じ間隔なら2027年2月初めごろが目安ですが、実際の日付は各銀行の発表で確かめてください。上がった分の利息が入るのは、3メガバンクでは2月と8月です。"}},
+{"@type":"Question","name":"変動金利の住宅ローンの返済には、いつから効いてきますか?","acceptedAnswer":{"@type":"Answer","text":"金利の見直し方によって違います。前回の三菱UFJ銀行では、短期プライムレートの改定が11月2日、毎月見直す型は12月1日に基準金利を見直して2027年2月の返済分から、年2回見直す型は次の基準日(4月1日)の金利を7月の返済分から使うと報じられました。今回も同じ流れなら、毎月型は2027年5月ごろ、年2回型は7月ごろの返済分からが目安です。固定期間中の人は固定期間が終わるまで変わりません。"}},
+{"@type":"Question","name":"5年ルールがあれば返済額は変わらないので、負担は増えないのでは?","acceptedAnswer":{"@type":"Answer","text":"5年ルールでは毎月の返済額は次の見直しまで変わりませんが、その中の利息の割合が増え、元金の減りが遅くなります。増えた利息は払っているので負担は増えています。返済額が見直されるときに、残った元金に応じて返済額が上がります(上限は前の返済額の125%が多い)。"}},
+{"@type":"Question","name":"定期預金の金利はいつから上がりますか?","acceptedAnswer":{"@type":"Answer","text":"固定金利の定期預金は、満期までは預けたときの金利のままです。新しい金利になるのは、満期で継続(自動継続を含む)したときや新しく預けたときです。満期前に解約すると中途解約利率が使われるのが一般的です。"}},
+{"@type":"Question","name":"預金の利息にかかる税金はいくらですか?","acceptedAnswer":{"@type":"Answer","text":"国内の預金の利息には、所得税・復興特別所得税15.315%と住民税5%の合計20.315%が差し引かれます(源泉分離課税)。このページの預金の利息は、この税を引いた後の額です。"}}
+]}
+</script>
+</head><body>
+<div class="wrap">
+<div class="crumb"><a href="../">毎日ひとつの小さな道具箱</a> › 060</div>
+
+<header class="top">
+  <div>
+    <p class="kicker">DAY 060 ・ 2026年12月17日公開</p>
+    <h1>日銀1.5%なら わが家の利息てんびん</h1>
+    <p class="lead">預金の利息は増え、変動金利のローンの利息も増えます。どちらが重いかは、残高と時期で決まります。わが家の数字を入れて、2027年の1年を月ごとに差し引きします。</p>
+  </div>
+  <div class="scale" aria-hidden="true">
+    <svg viewBox="0 0 210 170">
+      <rect x="99" y="52" width="12" height="96" rx="3" fill="var(--brass)"/>
+      <rect x="62" y="146" width="86" height="10" rx="4" fill="var(--brass)"/>
+      <g id="beam">
+        <rect x="18" y="48" width="174" height="8" rx="4" fill="var(--navy)"/>
+        <line x1="30" y1="56" x2="18" y2="100" stroke="var(--sub)" stroke-width="1.5"/><line x1="30" y1="56" x2="42" y2="100" stroke="var(--sub)" stroke-width="1.5"/>
+        <line x1="180" y1="56" x2="168" y2="100" stroke="var(--sub)" stroke-width="1.5"/><line x1="180" y1="56" x2="192" y2="100" stroke="var(--sub)" stroke-width="1.5"/>
+        <path d="M8 100 h44 a22 12 0 0 1 -44 0z" fill="var(--dep)"/>
+        <path d="M158 100 h44 a22 12 0 0 1 -44 0z" fill="var(--loan)"/>
+        <text x="30" y="128" text-anchor="middle" font-size="12" fill="var(--dep)" font-weight="700">預金</text>
+        <text x="180" y="128" text-anchor="middle" font-size="12" fill="var(--loan)" font-weight="700">ローン</text>
+      </g>
+      <circle cx="105" cy="52" r="7" fill="var(--brass)"/>
+    </svg>
+  </div>
+</header>
+
+<div class="band"><b>いまの状況(12月17日朝):</b> 日銀の金融政策決定会合は12月17日(木)・18日(金)。結果は18日の昼ごろ公表の予定です。政策金利を1.25%から1.5%へ上げるとの見方が強いものの、<b>まだ決まっていません</b>。下の「上げ幅」で据え置き・0.5%も試せます。決定後は日銀の公表文と、取引先の銀行の「金利改定のお知らせ」で確かめてください。</div>
+
+<section>
+<h2><span class="n">01</span>上げ幅と、わが家の残高</h2>
+<div class="card" style="margin-bottom:14px">
+  <label style="margin-top:0">日銀の政策金利の上げ幅</label>
+  <div class="seg" id="segRate">
+    <label><input type="radio" name="rate" value="0"> 据え置き(1.25%のまま)</label>
+    <label><input type="radio" name="rate" value="0.25" checked> +0.25%(1.5%へ・有力)</label>
+    <label><input type="radio" name="rate" value="0.5"> +0.5%(1.75%へ)</label>
+  </div>
+  <p class="hint">預金とローンがどれだけ動くかは銀行が決めます。前回・前々回は、政策金利+0.25%に対し普通預金は+0.10%、短期プライムレート(変動ローンの基準)は+0.25%でした。下で変えられます。</p>
+</div>
+<div class="grid2">
+  <div class="card pan">
+    <h3 style="color:var(--dep)">預金の皿</h3>
+    <div class="row">
+      <div><label for="futsu">普通預金の残高(万円)</label><input id="futsu" type="number" min="0" step="10" value="300"></div>
+      <div><label for="futsuUp">普通預金の上がり幅(%)</label><input id="futsuUp" type="number" min="0" step="0.01" value="0.10"></div>
+    </div>
+    <p class="hint">3メガバンク・ゆうちょの普通預金はいま年0.50%。ネット銀行などは各行の発表で。</p>
+    <div class="row">
+      <div><label for="teiki">定期預金の残高(万円)</label><input id="teiki" type="number" min="0" step="10" value="0"></div>
+      <div><label for="teikiUp">定期の上がり幅(%)</label><input id="teikiUp" type="number" min="0" step="0.01" value="0.10"></div>
+    </div>
+    <label for="teikiMat">定期の満期(この月から新しい金利で継続)</label>
+    <select id="teikiMat"></select>
+    <label for="depStart">普通預金の新しい金利が始まる月(見込み)</label>
+    <select id="depStart"></select>
+    <p class="hint">前回は9/18決定→11/2適用(約6週間)。同じなら2月初め。</p>
+  </div>
+  <div class="card pan l">
+    <h3 style="color:var(--loan)">ローンの皿</h3>
+    <div class="row">
+      <div><label for="loan">住宅ローンの残高(万円)</label><input id="loan" type="number" min="0" step="10" value="3000"></div>
+      <div><label for="years">残りの年数</label><input id="years" type="number" min="1" max="50" step="1" value="30"></div>
+    </div>
+    <div class="row">
+      <div><label for="cur">いまの適用金利(%)</label><input id="cur" type="number" min="0" step="0.001" value="1.0"></div>
+      <div><label for="loanUp">ローン金利の上がり幅(%)</label><input id="loanUp" type="number" min="0" step="0.01" value="0.25"></div>
+    </div>
+    <label for="ltype">金利の見直し方(返済予定表・契約書で確認)</label>
+    <select id="ltype">
+      <option value="half" selected>変動・年2回見直し(4月1日・10月1日が基準日)</option>
+      <option value="month">変動・毎月見直し</option>
+      <option value="fixedend">固定期間中(期間が終わる月から変動)</option>
+      <option value="fixed">全期間固定(影響なし)</option>
+      <option value="none">住宅ローンはない</option>
+    </select>
+    <div id="fixedEndWrap" hidden><label for="fixedEnd">固定期間が終わって変動になる月</label><select id="fixedEnd"></select></div>
+    <label>返済額の5年ルール・125%ルール</label>
+    <div class="seg">
+      <label><input type="radio" name="r5" value="1" checked> あり(多くの銀行)</label>
+      <label><input type="radio" name="r5" value="0"> なし(すぐ返済額が変わる)</label>
+    </div>
+  </div>
+</div>
+</section>
+
+<section>
+<h2><span class="n">02</span>てんびんの結果(2027年1〜12月)</h2>
+<div class="big">
+  <div class="stat dep"><div class="k">預金の利息 増える分(税引後)</div><div class="v" id="oDep">–</div><div class="hint" id="oDepY"></div></div>
+  <div class="stat loan"><div class="k">ローンの利息 増える分</div><div class="v" id="oLoan">–</div><div class="hint" id="oLoanY"></div></div>
+  <div class="stat"><div class="k">差し引き(2027年)</div><div class="v" id="oNet">–</div><div class="hint" id="oNetY"></div></div>
+</div>
+<p class="verdict" id="verdict"></p>
+<div class="card chart" style="margin-top:14px">
+  <div class="legend"><span><i style="background:var(--dep)"></i>預金の利息 増(税引後)</span><span><i style="background:var(--loan)"></i>ローンの利息 増</span><span><i style="background:var(--brass)"></i>差し引きの累計</span></div>
+  <div id="chart"></div>
+</div>
+<div class="card" style="margin-top:14px">
+  <h3 style="margin:0 0 6px;font-size:16px">毎月の返済額はどう動くか</h3>
+  <p id="payNote" style="margin:0"></p>
+</div>
+<div class="tblwrap card" style="margin-top:14px">
+  <table><thead><tr><th>月</th><th>できごと(見込み)</th><th class="num">預金+</th><th class="num">ローン−</th><th class="num">累計</th></tr></thead><tbody id="tbl"></tbody></table>
+</div>
+<p class="hint">計算の前提: 預金の利息は残高×上がり幅×(1−20.315%)÷12を、新金利の月から毎月計上(実際の入金は普通預金なら年2回)。ローンの利息は残高×上がり幅÷12を、返済に効く月から計上(残高の減りは無視した目安)。円未満・端数は四捨五入。</p>
+</section>
+
+<section>
+<h2><span class="n">03</span>100万円あたりで見ると</h2>
+<div class="card">
+  <table><tbody id="per100"></tbody></table>
+  <p class="hint" style="margin-top:8px" id="breakEven"></p>
+</div>
+</section>
+
+<section>
+<h2><span class="n">04</span>前回(9月18日)はこう動いた</h2>
+<div class="card">
+<ol class="steps">
+  <li><span class="tag done">済</span><b>9月18日(金)</b> 日銀が政策金利を1.0%から1.25%へ。同じ日に3メガバンクが普通預金を年0.40%→0.50%、短期プライムレートの引き上げを発表。</li>
+  <li><span class="tag done">済</span><b>11月2日(月)</b> 3メガバンク・りそなの普通預金0.50%と、三菱UFJ銀行の短期プライムレート2.625%(+0.25%)を適用。ゆうちょ銀行の通常貯金0.50%は11月9日から。</li>
+  <li><span class="tag done">済</span><b>12月1日</b> 三菱UFJ銀行(毎月型)・三井住友銀行の変動の基準金利が年3.625%に。既存の毎月型の人は2027年2月の返済分から新しい金利と報じられた。</li>
+  <li><span class="tag est">見込み</span><b>2027年4月1日</b> 年2回見直しの次の基準日。三菱UFJ(年2回型)・みずほ・りそなの基準金利はこの日の水準で見直され、7月の返済分から(報道ベース)。</li>
+  <li><span class="tag est">見込み</span><b>2月・8月</b> 普通預金の利息の入金(3メガバンク)。上がった分は、適用後の最初の入金日から通帳に出てくる。</li>
+</ol>
+<p class="hint">今回12月18日に上がった場合、同じ間隔なら預金・短プラは2027年2月初めごろ、毎月型の返済は5月ごろ、年2回型は4月1日の基準日をはさんで7月ごろの返済分から、が目安です。銀行ごとに違うので、決定後の各行の発表で上の「始まる月」を直してください。</p>
+</div>
+</section>
+
+<section>
+<h2><span class="n">05</span>決定の日(12月18日)に確かめる3つ</h2>
+<div class="card">
+<ol class="steps">
+  <li>日銀の公表文で、上げ幅と次の会合(2027年1月)の日程。</li>
+  <li>給与の振込口座・ローンの銀行の「金利改定のお知らせ」(普通預金・短期プライムレート・住宅ローン基準金利と、それぞれの適用日)。出たら01の「始まる月」と「上がり幅」を直す。</li>
+  <li>住宅ローンの返済予定表か契約書で、見直し方(毎月・年2回・固定期間)と5年ルール・125%ルールの有無、いまの適用金利。</li>
+</ol>
+<div class="btns noprint">
+  <button id="copyMemo">結果をメモにコピー</button>
+  <button class="ghost" onclick="window.print()">印刷</button>
+</div>
+</div>
+</section>
+
+<section class="noprint">
+<h2><span class="n">06</span>家族・知り合いに送る</h2>
+<div class="card">
+<textarea id="share" readonly></textarea>
+<div class="btns"><button id="copyShare">文面をコピー</button><a id="xShare" class="ghost" style="padding:8px 14px;border:1px solid var(--navy);border-radius:6px;text-decoration:none;color:var(--navy)" target="_blank" rel="noopener">Xで送る</a><a id="lineShare" style="padding:8px 14px;border:1px solid var(--navy);border-radius:6px;text-decoration:none;color:var(--navy)" target="_blank" rel="noopener">LINEで送る</a></div>
+</div>
+</section>
+
+<section>
+<h2><span class="n">07</span>よくある質問</h2>
+<details><summary>12月18日に利上げが決まったら、普通預金の金利はいつ上がる?</summary><p>前回(9月18日)は、3メガバンクが決定の当日に普通預金を年0.40%から0.50%へ上げると発表し、適用は11月2日(ゆうちょ銀行は11月9日)からでした。決定から約6週間後です。同じ間隔なら2027年2月初めごろが目安ですが、日付は各銀行の発表で確かめてください。上がった分の利息が入るのは、3メガバンクでは2月と8月です。</p></details>
+<details><summary>変動金利の住宅ローンの返済には、いつから効いてくる?</summary><p>見直し方で違います。前回の三菱UFJ銀行では、短期プライムレートの改定が11月2日、毎月見直す型は12月1日に基準金利を見直して2027年2月の返済分から、年2回見直す型は次の基準日(4月1日)の金利を7月の返済分から使うと報じられました。同じ流れなら、今回は毎月型が5月ごろ、年2回型が7月ごろの返済分からです。固定期間中は、固定期間が終わるまで変わりません。</p></details>
+<details><summary>5年ルールがあれば返済額は変わらないので、負担は増えないのでは?</summary><p>毎月の返済額は次の見直しまで同じですが、その中の利息の割合が増え、元金の減りが遅くなります。増えた利息は払っているので、負担は増えています。返済額の見直し(5年ごと)で、残った元金に合わせて返済額が上がります(上限は前の返済額の125%が多い)。過去の計算は <a href="../day014-hendo-kinri/">Day 14 変動金利 返済の階段</a> にもあります(9月時点の資料)。</p></details>
+<details><summary>定期預金はいつから上がる?</summary><p>固定金利の定期預金は、満期までは預けたときの金利のままです。満期で継続したとき・新しく預けたときから新しい金利になります。満期前に解約すると中途解約利率になるのが一般的です。</p></details>
+<details><summary>預金の利息にかかる税金は?</summary><p>国内の預金の利息からは、所得税・復興特別所得税15.315%と住民税5%の合計20.315%が差し引かれます(源泉分離課税)。このページの預金の利息は、この税を引いた後の額です。</p></details>
+</section>
+
+<section class="noprint">
+<h2><span class="n">PR</span>家計の組み立てを相談したいとき</h2>
+<div class="prbox">
+  <div><span class="tagpr">PR</span>金利が動く年は、預金・ローン・保険の置き場所を一度まとめて見直す人が増えます。お金の専門家(FP)に無料で相談できるサービスの広告です。上の計算は広告と関係なく作っています。</div>
+  <div><a href="https://px.a8.net/svt/ejp?a8mat=4BEFL6+1U34XE+4GN2+1NJK7M" rel="nofollow">老後資金・資産形成をFPに無料相談！厳選プロが丁寧サポート【ガーデン】</a>
+<img border="0" width="1" height="1" src="https://www15.a8.net/0.gif?a8mat=4BEFL6+1U34XE+4GN2+1NJK7M" alt=""></div>
+</div>
+</section>
+
+<section>
+<h2><span class="n">08</span>ほかの道具</h2>
+<ul>
+  <li><a href="../day056-nenmatsu-okane/">年末年始のお金 締め日どけい 2026-27</a>(年末の引き落とし・振込の締め日)</li>
+  <li><a href="../day054-kaigai-jisshitsu/">海外で払うと実質いくら? 支払い方別の円換算帳</a></li>
+  <li><a href="../day059-renkyu-2027/">2027年 有給のつなぎ方 早見</a></li>
+</ul>
+</section>
+
+<section>
+<h2><span class="n">09</span>出典(12月17日朝時点)</h2>
+<ul class="src">
+  <li>日本銀行「金融政策決定会合等の日程」 <a href="https://www.boj.or.jp/announcements/calendar/index.htm">https://www.boj.or.jp/announcements/calendar/index.htm</a></li>
+  <li>Bloomberg「日銀が12月会合で利上げの公算大」(2026/12/1) <a href="https://www.bloomberg.com/jp/news/articles/2026-12-01/TPCO2BKK3NY800">https://www.bloomberg.com/jp/news/articles/2026-12-01/TPCO2BKK3NY800</a></li>
+  <li>外為どっとコム「日銀会合 直前解説」(2026/12/16) <a href="https://www.gaitame.com/media/entry/2026/12/16/150242">https://www.gaitame.com/media/entry/2026/12/16/150242</a></li>
+  <li>野村総合研究所 木内登英「日銀は12月利上げへ」(2026/11/30) <a href="https://www.nri.com/jp/media/column/kiuchi/20261130_3.html">https://www.nri.com/jp/media/column/kiuchi/20261130_3.html</a></li>
+  <li>時事通信「普通預金金利、0.5%に引き上げ 3メガ銀」(2026/9/18) <a href="https://www.jiji.com/jc/article?k=2026091801052&amp;g=eco">https://www.jiji.com/jc/article?k=2026091801052&amp;g=eco</a></li>
+  <li>LIMO「3メガバンクの普通預金、11月2日から年0.5%に。利息が入るのは2月と8月」 <a href="https://news.yahoo.co.jp/articles/855e05790987856ae179f37e2a3631a002004092">https://news.yahoo.co.jp/articles/855e05790987856ae179f37e2a3631a002004092</a></li>
+  <li>ゆうちょ銀行 報道発表(2026/9/18) <a href="https://www.jp-bank.japanpost.jp/aboutus/press/2026/pdf/pr26091803.pdf">https://www.jp-bank.japanpost.jp/aboutus/press/2026/pdf/pr26091803.pdf</a></li>
+  <li>LIV+「短期プライムレート引き上げで住宅ローン変動金利見直しへ、三菱UFJ銀行が発表」 <a href="https://liv-plus.jp/business_news/54486/">https://liv-plus.jp/business_news/54486/</a></li>
+  <li>ひまニュース「住宅ローン変動金利、2行が0.25%引き上げ 既存契約者は来年2月から負担増」(2026/11) <a href="https://himanews.jp/412615-2/">https://himanews.jp/412615-2/</a></li>
+  <li>みずほリサーチ&amp;テクノロジーズ「12月追加利上げによる家計・企業への影響」 <a href="https://www.mizuhobank.co.jp/corporate/mhri/research/report/2026-0160/index.html">https://www.mizuhobank.co.jp/corporate/mhri/research/report/2026-0160/index.html</a></li>
+  <li>国税庁 タックスアンサーNo.1310 預貯金の利子の課税関係 <a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1310.htm">https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1310.htm</a></li>
+</ul>
+<p class="hint">このページは計算の目安を示す情報提供で、預け替え・借り換え・繰上げ返済などをすすめるものではありません。実際の金利・適用日・返済額は、取引先の金融機関の案内と返済予定表で確かめてください。</p>
+</section>
+
+<footer>毎日ひとつの小さな道具箱 ・ Day 060 ・ 入力した数字はこの端末の中だけで計算し、送信しません。<br><a href="../">一覧へもどる</a></footer>
+</div>
+
+<script>
+(function(){
+var $=function(id){return document.getElementById(id)};
+var TAX=0.20315;
+var MONTHS=[];for(var m=1;m<=12;m++)MONTHS.push(m);
+function fillSel(id,def,extra){var s=$(id),h="";if(extra)h+=extra;MONTHS.forEach(function(m){h+='<option value="'+m+'"'+(m===def?' selected':'')+'>2027年'+m+'月</option>'});s.innerHTML=h}
+fillSel("depStart",2);
+fillSel("teikiMat",13,'<option value="13" selected>2027年中に満期は来ない</option>');
+fillSel("fixedEnd",13,'<option value="13" selected>2028年以降</option>');
+function yen(x){var s=Math.round(x);return (s<0?"−":"")+Math.abs(s).toLocaleString("ja-JP")+"円"}
+function syen(x){var s=Math.round(x);return (s>0?"+":s<0?"−":"±")+Math.abs(s).toLocaleString("ja-JP")+"円"}
+function num(id){var v=parseFloat($(id).value);return isFinite(v)&&v>0?v:0}
+function radio(n){var r=document.querySelector('input[name="'+n+'"]:checked');return r?r.value:null}
+function pmt(P,r,n){if(n<=0)return 0;if(r<=0)return P/n;var i=r/12;return P*i/(1-Math.pow(1+i,-n))}
+var lastRate=radio("rate");
+function onRate(){var r=parseFloat(radio("rate"));
+  $("futsuUp").value=(r*0.4).toFixed(2);$("teikiUp").value=(r*0.4).toFixed(2);$("loanUp").value=r.toFixed(2);calc()}
+document.querySelectorAll('input[name="rate"]').forEach(function(e){e.addEventListener("change",onRate)});
+["futsu","futsuUp","teiki","teikiUp","teikiMat","depStart","loan","years","cur","loanUp","ltype","fixedEnd"].forEach(function(id){$(id).addEventListener("input",calc);$(id).addEventListener("change",calc)});
+document.querySelectorAll('input[name="r5"]').forEach(function(e){e.addEventListener("change",calc)});
+
+var state={};
+function calc(){
+  var futsu=num("futsu")*1e4, fu=num("futsuUp")/100, teiki=num("teiki")*1e4, tu=num("teikiUp")/100;
+  var tm=parseInt($("teikiMat").value,10), ds=parseInt($("depStart").value,10);
+  var L=num("loan")*1e4, yrs=num("years"), cur=num("cur")/100, lu=num("loanUp")/100, lt=$("ltype").value, r5=radio("r5")==="1";
+  $("fixedEndWrap").hidden=lt!=="fixedend";
+  var ls=13, lsLabel="";
+  if(lt==="half"){ls=7;lsLabel="年2回型: 4/1の基準日→7月返済分から"}
+  else if(lt==="month"){ls=5;lsLabel="毎月型: 短プラ改定の翌月見直し→5月返済分から"}
+  else if(lt==="fixedend"){ls=parseInt($("fixedEnd").value,10);lsLabel=ls<=12?"固定期間終了→"+ls+"月から変動":"2027年中は固定"}
+  else if(lt==="fixed"){ls=13;lsLabel="全期間固定"}
+  else {L=0;ls=13}
+  if(lt==="none")L=0;
+  var depM=futsu*fu*(1-TAX)/12, teiM=teiki*tu*(1-TAX)/12, loanM=L*lu/12;
+  var rows="",cum=0,data=[],dSum=0,lSum=0;
+  MONTHS.forEach(function(m){
+    var d=(m>=ds?depM:0)+(m>=tm?teiM:0), l=(m>=ls?loanM:0);
+    dSum+=d;lSum+=l;cum+=d-l;data.push({m:m,d:d,l:l,c:cum});
+    var ev=[];if(m===ds&&futsu>0)ev.push("普通預金が新金利に");if(m===tm&&teiki>0)ev.push("定期が満期→新金利で継続");if(m===ls&&L>0)ev.push(lsLabel);if(m===2||m===8)ev.push("普通預金の利息入金(3メガ)");if(m===4&&lt==="half")ev.push("年2回型の基準日(4/1)");
+    rows+='<tr><td>'+m+'月</td><td>'+(ev.join("・")||"")+'</td><td class="num">'+yen(d)+'</td><td class="num">'+yen(l)+'</td><td class="num">'+syen(cum)+'</td></tr>'});
+  $("tbl").innerHTML=rows;
+  var depY=futsu*fu*(1-TAX)+teiki*tu*(1-TAX), loanY=L*lu;
+  $("oDep").textContent="+"+yen(dSum);$("oDepY").textContent="通年になると 年"+yen(depY);
+  $("oLoan").textContent="−"+yen(lSum);$("oLoanY").textContent=L>0&&(lt==="fixed")?"全期間固定のため増えない":"通年になると 年"+yen(L>0&&lt!=="fixed"?loanY:0);
+  var net=dSum-lSum, netY=depY-(lt==="fixed"?0:loanY);
+  $("oNet").textContent=syen(net);$("oNet").style.color=net>=0?"var(--dep)":"var(--loan)";
+  $("oNetY").textContent="通年では 年"+syen(netY);
+  var v;
+  if(futsu+teiki===0&&L===0)v="預金とローンの残高を入れてください。";
+  else if(lt==="fixed"||L===0)v="ローン側は動かないので、てんびんは預金の側に傾きます。2027年は利息が"+yen(dSum)+"(税引後)増える見込みです。";
+  else if(netY>=0)v="通年では預金の利息の増え方がローンの利息の増え方を上回ります(年"+syen(netY)+")。";
+  else v="通年ではローンの利息の増え方が大きく、年"+yen(-netY)+"の負担増です。月にすると約"+yen(-netY/12)+"。"+(r5&&lt!=="fixedend"?"5年ルールのため毎月の返済額は変わらず、その分だけ元金の減りが遅くなる形で出てきます。":"");
+  $("verdict").textContent=v;
+  var tot=Math.abs(netY)>0?netY:0, ang=Math.max(-14,Math.min(14,(-(netY)/Math.max(depY+(lt==="fixed"?0:loanY),1))*14));
+  $("beam").style.transform="rotate("+ang.toFixed(1)+"deg)";
+  // payment
+  var pn="";
+  if(L>0&&lt!=="fixed"&&yrs>0){var n=Math.round(yrs*12),p0=pmt(L,cur,n),p1=pmt(L,cur+lu,n);
+    if(r5)pn="5年ルールありの場合、毎月の返済額(いま約"+yen(p0)+")は次の返済額の見直しまで同じです。その中の利息が月約"+yen(loanM)+"増え、元金の減りが同じだけ遅くなります。見直しのときに返済額が上がり、上限は前の返済額の125%(約"+yen(p0*1.25)+")が多いです。";
+    else pn="5年ルールなしの場合、金利が変わる月から返済額は約"+yen(p0)+"→約"+yen(p1)+"(月"+syen(p1-p0)+")になる計算です(元利均等・残高と残り年数から)。返済額の増え方が利息の増え方(月約"+yen(loanM)+")より小さいのは、返済額のうち元金にまわる分が減るためです。";
+    if(lt==="fixedend"&&ls>12)pn="2027年中は固定期間なので返済額は変わりません。固定期間が終わったときの変動金利は、そのときの基準金利から決まります。";
+  }else if(lt==="fixed")pn="全期間固定の返済額は変わりません。";else pn="住宅ローンの入力がありません。";
+  $("payNote").textContent=pn;
+  // per 100万
+  var dp=1e6*fu*(1-TAX), lp=1e6*lu;
+  $("per100").innerHTML='<tr><td>普通預金100万円の利息 増える分(1年・税引後)</td><td class="num" style="color:var(--dep)">+'+yen(dp)+'</td></tr><tr><td>変動ローン100万円の利息 増える分(1年)</td><td class="num" style="color:var(--loan)">−'+yen(lp)+'</td></tr>';
+  var be=dp>0&&L>0&&lt!=="fixed"?L*lu/(fu*(1-TAX)):0;
+  $("breakEven").textContent=be>0?"ローン"+(L/1e4).toLocaleString("ja-JP")+"万円の利息の増え方を普通預金の利息だけで打ち消すには、約"+Math.round(be/1e4).toLocaleString("ja-JP")+"万円の普通預金が要る計算です(上がり幅が預金"+(fu*100).toFixed(2)+"%・ローン"+(lu*100).toFixed(2)+"%のとき)。":"預金とローンの上がり幅は銀行ごとに違います。前回は普通預金+0.10%、短期プライムレート+0.25%でした。";
+  drawChart(data);
+  state={dSum:dSum,lSum:lSum,net:net,netY:netY,lsLabel:lsLabel};
+  var txt="日銀が1.5%に上げたら、わが家は2027年で預金の利息+"+yen(dSum)+"(税引後)、ローンの利息−"+yen(lSum)+"、差し引き"+syen(net)+"の見込み。預金とローンの残高で月ごとに計算できます。";
+  $("share").value=txt+"\n"+location.origin+location.pathname;
+  $("xShare").href="https://twitter.com/intent/tweet?text="+encodeURIComponent(txt)+"&url="+encodeURIComponent(location.origin+location.pathname);
+  $("lineShare").href="https://social-plugins.line.me/lineit/share?url="+encodeURIComponent(location.origin+location.pathname);
+}
+function drawChart(data){
+  var W=640,H=240,pad=34,mid=H/2,bw=(W-pad*2)/12;
+  var mx=1;data.forEach(function(d){mx=Math.max(mx,d.d,d.l,Math.abs(d.c)/6)});
+  var sc=(H/2-24)/mx, s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="2027年の月ごとの預金とローンの利息の増減">';
+  s+='<line x1="'+pad+'" y1="'+mid+'" x2="'+(W-pad)+'" y2="'+mid+'" stroke="var(--line)"/>';
+  var path="";
+  data.forEach(function(d,i){var x=pad+i*bw+bw*0.18,w=bw*0.64;
+    if(d.d>0)s+='<rect x="'+x+'" y="'+(mid-d.d*sc)+'" width="'+w+'" height="'+(d.d*sc)+'" fill="var(--dep)" rx="2"><title>'+d.m+'月 預金+'+yen(d.d)+'</title></rect>';
+    if(d.l>0)s+='<rect x="'+x+'" y="'+mid+'" width="'+w+'" height="'+(d.l*sc)+'" fill="var(--loan)" rx="2"><title>'+d.m+'月 ローン−'+yen(d.l)+'</title></rect>';
+    var cy=mid-(d.c/6)*sc, cx=pad+i*bw+bw/2;path+=(i?"L":"M")+cx.toFixed(1)+" "+cy.toFixed(1);
+    s+='<text x="'+cx+'" y="'+(H-4)+'" text-anchor="middle" font-size="11" fill="var(--sub)">'+d.m+'月</text>'});
+  s+='<path d="'+path+'" fill="none" stroke="var(--brass)" stroke-width="2.5"/>';
+  var last=data[data.length-1];s+='<text x="'+(W-pad)+'" y="14" text-anchor="end" font-size="11" fill="var(--sub)">累計(線)は縦を1/6に縮小 ・ 12月末 '+syen(last.c)+'</text>';
+  s+='</svg>';$("chart").innerHTML=s}
+function copy(t,b){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent="コピーしました"},function(){b.textContent="コピーできませんでした"});setTimeout(function(){b.textContent=b.dataset.l},1800)}
+$("copyShare").dataset.l="文面をコピー";$("copyMemo").dataset.l="結果をメモにコピー";
+$("copyShare").addEventListener("click",function(){copy($("share").value,this)});
+$("copyMemo").addEventListener("click",function(){var t="【利息てんびん メモ】\n上げ幅: 政策金利+"+radio("rate")+"%\n普通預金 "+$("futsu").value+"万円(+"+$("futsuUp").value+"%、"+$("depStart").value+"月から)\n定期 "+$("teiki").value+"万円\n住宅ローン "+$("loan").value+"万円・残り"+$("years").value+"年・いま"+$("cur").value+"%(+"+$("loanUp").value+"%、"+(state.lsLabel||"—")+")\n2027年: 預金+"+yen(state.dSum)+" / ローン−"+yen(state.lSum)+" / 差し引き"+syen(state.net)+"\n通年: "+syen(state.netY)+"\n確かめる: 日銀の公表文・銀行の金利改定のお知らせ・返済予定表";copy(t,this)});
+calc();
+})();
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "59431ea6e48b47b49215d824ddbbe573"}'></script><!-- End Cloudflare Web Analytics -->
+</body></html>
