@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>都心に雪が降る日の段取り帳|前日・降る夜・翌朝・凍る3日間 2026-27</title>
+<meta name="description" content="関東の平地に雪が降る予報が出たら、前日・降り始め前・降る夜・翌朝の通勤通学・その後の凍結する数日に、何をしておくかを自分の暮らし方(電車・車・自転車・子ども・高齢の家族)に合わせて並べます。家を出る時刻の逆算、チェックの保存、家族への共有、カレンダー(.ics)への書き出しつき。2026年12月20日夜〜21日朝の予報に合わせて公開。">
+<link rel="canonical" href="https://alternativestudio2021-collab.github.io/daily-launch-sites/day061-yuki-dandori/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="都心に雪が降る日の段取り帳|前日・降る夜・翌朝・凍る3日間">
+<meta property="og:description" content="降り始めの時刻と暮らし方を選ぶと、前日から凍結の3日間までの「やること」が時刻つきで並びます。家を出る時刻の逆算と、家族への共有文つき。">
+<meta property="og:url" content="https://alternativestudio2021-collab.github.io/daily-launch-sites/day061-yuki-dandori/">
+<meta property="og:site_name" content="毎日ひとつの小さな道具箱">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol:wght@700&family=BIZ+UDGothic:wght@400;700&display=swap">
+<style>
+:root{
+  --bg:#eef2f6; --card:#ffffff; --ink:#18212e; --sub:#566173; --line:#cfd8e3;
+  --night:#1c2a44; --night-ink:#eef3fb; --ice:#2a6fa8; --ice-soft:#dcebf7; --warn:#b3412a; --warn-soft:#f8e1d9; --ok:#2c7a55; --ok-soft:#ddf0e5;
+  --link:#1d55a0;
+  --f:"BIZ UDGothic","Hiragino Sans","Noto Sans JP",sans-serif; --d:"Kaisei Decol","Hiragino Mincho ProN",serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0e141d; --card:#151d29; --ink:#e6ecf4; --sub:#9eabbd; --line:#2c3848;
+  --night:#0a1120; --night-ink:#e6ecf4; --ice:#7fb8e8; --ice-soft:#14283b; --warn:#f08c72; --warn-soft:#3a1f18; --ok:#78d0a4; --ok-soft:#14301f;
+  --link:#8fbff0; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e141d; --card:#151d29; --ink:#e6ecf4; --sub:#9eabbd; --line:#2c3848;
+  --night:#0a1120; --night-ink:#e6ecf4; --ice:#7fb8e8; --ice-soft:#14283b; --warn:#f08c72; --warn-soft:#3a1f18; --ok:#78d0a4; --ok-soft:#14301f;
+  --link:#8fbff0; color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f);line-height:1.85;font-size:16px}
+a{color:var(--link)}
+.hero{background:var(--night);color:var(--night-ink);position:relative;overflow:hidden}
+.hero .in{max-width:880px;margin:0 auto;padding:14px 16px 30px;position:relative;z-index:1}
+.hero .crumb{font-size:13px;opacity:.8}.hero .crumb a{color:inherit}
+.hero h1{font-family:var(--d);font-size:clamp(26px,5.6vw,42px);line-height:1.3;margin:18px 0 10px;text-wrap:balance;font-weight:700}
+.hero p{margin:0;max-width:640px;opacity:.9}
+.flakes{position:absolute;inset:0;pointer-events:none}
+.flakes i{position:absolute;width:5px;height:5px;border-radius:50%;background:#fff;opacity:.55}
+@media (prefers-reduced-motion:no-preference){.flakes i{animation:fall linear infinite}}
+@keyframes fall{from{transform:translateY(-20px)}to{transform:translateY(420px)}}
+.wrap{max-width:880px;margin:0 auto;padding:0 16px 64px}
+.band{margin:18px 0 0;padding:12px 14px;border-left:5px solid var(--ice);background:var(--ice-soft);border-radius:4px;font-size:14.5px}
+h2{font-family:var(--d);font-size:clamp(20px,4vw,26px);margin:40px 0 12px;line-height:1.4}
+h2 .n{display:inline-grid;place-items:center;width:1.6em;height:1.6em;border-radius:50%;background:var(--night);color:var(--night-ink);font-size:.7em;margin-right:8px;vertical-align:.15em;font-family:var(--f)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:640px){.grid2{grid-template-columns:1fr}}
+label.f{display:block;font-weight:700;font-size:14px;margin-bottom:4px}
+input[type=datetime-local],input[type=time],input[type=number],select{font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);width:100%;max-width:280px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:99px;padding:6px 12px;cursor:pointer;font-size:14.5px;background:var(--card)}
+.chips input{accent-color:var(--ice)}
+.chips label:has(input:checked){border-color:var(--ice);background:var(--ice-soft)}
+.hint{font-size:13px;color:var(--sub);margin:6px 0 0}
+.tl{position:relative;margin:0;padding:0;list-style:none}
+.ph{position:relative;padding:0 0 22px 30px}
+.ph:before{content:"";position:absolute;left:9px;top:8px;bottom:0;width:2px;background:var(--line)}
+.ph:last-child:before{display:none}
+.ph .dot{position:absolute;left:0;top:4px;width:20px;height:20px;border-radius:50%;background:var(--card);border:3px solid var(--ice)}
+.ph.p2 .dot{background:var(--ice)}
+.ph.p4 .dot{border-color:var(--warn)}
+.ph h3{margin:0;font-size:17px}
+.ph .when{font-size:13.5px;color:var(--sub);margin:0 0 6px}
+.task{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);margin-top:8px}
+.task input{width:20px;height:20px;margin-top:4px;accent-color:var(--ok)}
+.task b{font-weight:700}
+.task small{grid-column:2;color:var(--sub);font-size:13px;line-height:1.6}
+.task.done{background:var(--ok-soft);border-color:var(--ok)}
+.task.done b{text-decoration:line-through;text-decoration-color:var(--ok)}
+.task.stop{border-color:var(--warn);background:var(--warn-soft)}
+.tag{display:inline-block;font-size:11.5px;border:1px solid var(--line);border-radius:4px;padding:0 6px;margin-left:6px;color:var(--sub);vertical-align:.1em}
+.prog{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:8px 0 2px}.prog i{display:block;height:100%;background:var(--ok);width:0}
+.dep{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media (max-width:640px){.dep{grid-template-columns:1fr 1fr}}
+.big{font-size:clamp(30px,7vw,44px);font-weight:700;font-variant-numeric:tabular-nums;line-height:1.2;color:var(--ice)}
+.out{background:var(--ice-soft);border-radius:8px;padding:12px 14px;margin-top:12px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+button,.btn{font:inherit;font-size:14.5px;padding:8px 14px;border-radius:6px;border:1px solid var(--ice);background:var(--card);color:var(--ice);cursor:pointer;text-decoration:none;display:inline-block}
+button.main{background:var(--ice);color:#fff;border-color:var(--ice)}
+textarea{width:100%;font:inherit;font-size:14px;padding:10px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);min-height:110px}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--sub);font-weight:700}
+.tbl{overflow-x:auto}
+details{border-bottom:1px solid var(--line);padding:10px 0}
+summary{font-weight:700;cursor:pointer}
+.pr{margin-top:28px;padding:12px 14px;border:1px dashed var(--line);border-radius:8px;font-size:14px;color:var(--sub)}
+.pr b{display:inline-block;border:1px solid var(--sub);border-radius:3px;font-size:11px;padding:0 5px;margin-right:6px}
+ol.src{font-size:13px;color:var(--sub);padding-left:1.4em;word-break:break-all}
+ul.more{padding-left:1.2em}
+footer{text-align:center;color:var(--sub);font-size:13px;margin-top:40px}
+@media print{.hero{background:none;color:#000}.flakes,.noprint,.pr{display:none}.task{break-inside:avoid}}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebApplication","name":"都心に雪が降る日の段取り帳","url":"https://alternativestudio2021-collab.github.io/daily-launch-sites/day061-yuki-dandori/","applicationCategory":"LifestyleApplication","operatingSystem":"Web","inLanguage":"ja","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"description":"関東の平地に雪が降る予報のとき、前日から凍結する数日までのやることを、暮らし方に合わせて時刻つきで並べる無料の道具。"},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"ノーマルタイヤで雪の日に運転すると違反になりますか?","acceptedAnswer":{"@type":"Answer","text":"沖縄県以外の都道府県は、積雪や凍結で明らかに滑る道路で滑り止めをせずに運転することを禁じています。日本自動車タイヤ協会の資料では、違反の反則金は普通車6,000円です。事故を起こしていなくても対象になります。"}},
+{"@type":"Question","name":"雪が止んだ翌日も気をつける必要はありますか?","acceptedAnswer":{"@type":"Answer","text":"東京消防庁は、降雪後の数日間は転倒事故が多いので特に注意するよう呼びかけています。雪の日の救急搬送は午前7時台と8時台に多く、50代から増えるのが特徴です。"}},
+{"@type":"Question","name":"雪の日に救急車を呼ぶか迷ったら?","acceptedAnswer":{"@type":"Answer","text":"東京都では救急相談センター(#7119)や東京版救急受診ガイドで相談できます。転倒が増えると救急車の到着が遅れるおそれがあるため、東京消防庁は不要不急の外出を控えるよう呼びかけています。"}},
+{"@type":"Question","name":"気象庁の『今後の雪』はどう使えばいいですか?","acceptedAnswer":{"@type":"Answer","text":"過去24時間から6時間先までの積雪の深さと降雪量を約5km四方で1時間ごとに示します。広がりはつかめますが、量は少なめに出る傾向があると気象庁は説明しているので、警報・注意報や気象情報とあわせて見ます。"}}
+]}]}
+</script>
+</head>
+<body>
+<header class="hero">
+  <div class="flakes" aria-hidden="true" id="flakes"></div>
+  <div class="in">
+    <p class="crumb"><a href="../">毎日ひとつの小さな道具箱</a> / Day 061</p>
+    <h1>都心に雪が降る日の段取り帳</h1>
+    <p>関東の平地に雪の予報が出たら、前日・降り始め前・降る夜・翌朝・凍る3日間にやることを、暮らし方に合わせて時刻つきで並べます。チェックはこの端末にだけ残ります。</p>
+  </div>
+</header>
+<main class="wrap">
+  <p class="band" role="note"><b>12月18日朝の時点で</b>:日本気象協会は12月17日、20日(日)夜〜21日(月)朝に東京都心でも初雪の可能性があり、都心の最高気温は20日5℃・21日4℃の予想と発表しました。ウェザーニュースは、南岸低気圧の進路や発達しだいで予想が大きく変わると伝えています。21日の朝は週明けの通勤・通学と重なるおそれがあります。降り始めの見込みは下の欄で変えられます。</p>
+
+  <h2><span class="n">1</span>降り始めと、わが家の暮らし方</h2>
+  <div class="card">
+    <div class="grid2">
+      <div>
+        <label class="f" for="start">雪の降り始めの見込み</label>
+        <input type="datetime-local" id="start" value="2026-12-20T21:00">
+        <p class="hint">初期値は12月17日の予報(20日夜)に合わせた目安です。最新の予報で直してください。</p>
+      </div>
+      <div>
+        <label class="f" for="tmin">住まいの地域の最低気温の予報</label>
+        <select id="tmin"><option value="0">0℃より上</option><option value="-1" selected>0〜−3℃</option><option value="-4">−4℃以下</option></select>
+        <p class="hint">−4℃以下なら水道管の凍結の手当てを足します(厚生労働省の資料の目安)。</p>
+      </div>
+    </div>
+    <p class="f" style="margin:14px 0 6px;font-weight:700;font-size:14px">あてはまるものを選ぶ</p>
+    <div class="chips" id="who">
+      <label><input type="checkbox" value="train" checked>電車で通勤・通学</label>
+      <label><input type="checkbox" value="car">車を使う</label>
+      <label><input type="checkbox" value="normal">車のタイヤはノーマル</label>
+      <label><input type="checkbox" value="bike">自転車を使う</label>
+      <label><input type="checkbox" value="kids">子どもの登校・送迎がある</label>
+      <label><input type="checkbox" value="elder">近くに高齢の家族がいる</label>
+      <label><input type="checkbox" value="home">在宅で働ける</label>
+      <label><input type="checkbox" value="steps">玄関前・階段・駐車場の雪かきが要る</label>
+    </div>
+  </div>
+
+  <h2><span class="n">2</span>家を出る時刻を逆算する(21日の朝)</h2>
+  <div class="card">
+    <div class="dep">
+      <div><label class="f" for="begin">始業・始業前に着きたい時刻</label><input type="time" id="begin" value="09:00"></div>
+      <div><label class="f" for="usual">いつもの所要(分)</label><input type="number" id="usual" value="50" min="5" max="240" step="5" inputmode="numeric"></div>
+      <div><label class="f" for="buf">雪の日の余裕(分)</label><select id="buf"><option>15</option><option selected>30</option><option>45</option><option>60</option><option>90</option></select></div>
+      <div><label class="f" for="prep">起きてから出るまで(分)</label><input type="number" id="prep" value="45" min="5" max="180" step="5" inputmode="numeric"></div>
+    </div>
+    <div class="out" aria-live="polite">
+      <div class="grid2">
+        <div><span class="hint" style="margin:0">家を出る</span><div class="big" id="leave">--:--</div></div>
+        <div><span class="hint" style="margin:0">起きる</span><div class="big" id="wake">--:--</div></div>
+      </div>
+      <p class="hint" id="depnote"></p>
+    </div>
+    <p class="hint">余裕の分数は自分で決める目安です。東京消防庁によると、雪の日の救急搬送は午前7時台と8時台に多く、急ぎがちな通勤・通学の時間に余裕を持つよう呼びかけています。在宅や時差出勤にできるなら、前日のうちに職場と決めておくほうが確実です。</p>
+  </div>
+
+  <h2><span class="n">3</span>時刻つきの段取り</h2>
+  <div class="card noprint" style="padding:12px 16px">
+    <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:14px"><span id="progtxt">0 / 0 済み</span><button type="button" id="reset" style="padding:2px 10px;font-size:13px">チェックを外す</button></div>
+    <div class="prog"><i id="progbar"></i></div>
+  </div>
+  <ol class="tl" id="tl" style="margin-top:16px"></ol>
+
+  <h2><span class="n">4</span>家族に送る・カレンダーに入れる</h2>
+  <div class="card">
+    <textarea id="share" readonly aria-label="家族に送る文面"></textarea>
+    <div class="btns">
+      <button type="button" class="main" id="copyShare">文面をコピー</button>
+      <a class="btn" id="lineShare" target="_blank" rel="noopener">LINEで送る</a>
+      <button type="button" id="ics">カレンダーに入れる(.ics)</button>
+      <button type="button" onclick="window.print()">印刷する</button>
+    </div>
+    <p class="hint">.ics には「前日の夕方に段取りの確認」「翌朝の起床」「降った翌々日の朝まで足元注意」の3件が入ります。</p>
+  </div>
+
+  <h2><span class="n">5</span>確かめる場所</h2>
+  <div class="card tbl">
+    <table>
+      <thead><tr><th>何を</th><th>どこで</th><th>見るときのこつ</th></tr></thead>
+      <tbody>
+        <tr><td>雪の降り方・積もり方</td><td><a href="https://www.jma.go.jp/bosai/snow/" target="_blank" rel="noopener">気象庁「今後の雪」</a></td><td>6時間先まで、1時間ごとに更新。量は少なめに出る傾向があるので、警報・注意報と一緒に見る</td></tr>
+        <tr><td>警報・注意報</td><td><a href="https://www.jma.go.jp/bosai/warning/" target="_blank" rel="noopener">気象庁 警報・注意報</a></td><td>大雪・着雪・低温の注意報が出ているかを市区町村ごとに見る</td></tr>
+        <tr><td>JR東日本の運行</td><td><a href="https://traininfo.jreast.co.jp/train_info/kanto.aspx" target="_blank" rel="noopener">JR東日本 運行情報(関東)</a></td><td>私鉄・地下鉄は各社の運行情報ページを前日にブックマークしておく</td></tr>
+        <tr><td>道路の通行止め・規制</td><td><a href="https://www.jartic.or.jp/" target="_blank" rel="noopener">日本道路交通情報センター</a></td><td>高速道路は各NEXCOの情報もあわせて</td></tr>
+        <tr><td>救急車を呼ぶか迷ったら</td><td>#7119(救急相談センター)</td><td>東京都など、実施している地域で使える</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2><span class="n">6</span>よくある質問</h2>
+  <details><summary>ノーマルタイヤで雪の日に運転すると違反になりますか?</summary><p>沖縄県以外の都道府県は、積雪や凍結で明らかに滑る道路で滑り止めをせずに運転することを禁じています。日本自動車タイヤ協会の資料では、違反の反則金は大型車7,000円、普通車6,000円、二輪車6,000円、原付5,000円です。事故を起こしていなくても対象になります。ノーマルタイヤなら、雪や凍結の残る日は運転しない段取りを先に決めておきます。</p></details>
+  <details><summary>雪が止んだ翌日も気をつける必要はありますか?</summary><p>東京消防庁は、降雪後の数日間は転倒事故が多いので特に注意するよう呼びかけています。日中に溶けた雪が夜から朝にかけて凍るためです。雪の日の救急搬送は午前7時台・8時台に多く、ふだんの転倒と違って50代から増えるのが特徴とされています。</p></details>
+  <details><summary>転ばないためにできることは?</summary><p>東京消防庁は、滑りにくい靴を選ぶこと、歩幅を小さくゆっくり歩くこと、ポケットに手を入れたり荷物で両手をふさいだりしないこと、手袋や帽子を身につけることを勧めています。両手が空くリュックにしておくと、転んだときに手をつけます。</p></details>
+  <details><summary>気象庁の「今後の雪」はどう使えばいいですか?</summary><p>過去24時間から6時間先までの積雪の深さと降雪量を約5km四方で1時間ごとに示します。気象庁は、広がりはつかめるが量は少なめに出る傾向があり、気温が1〜3℃くらいのときは精度が下がることがあると説明しています。警報・注意報や気象情報とあわせて見ます。</p></details>
+  <details><summary>水道管の凍結はどのくらいの寒さで心配すればいいですか?</summary><p>厚生労働省の資料では、最低気温が−4℃以下になるときや、長い時間水を使わないときに注意するよう書かれています。屋外の水道管に保温材やタオルを巻いておきます。凍ってしまったら蛇口を閉めて自然に溶けるのを待つか、タオルをかけて40℃くらいのぬるま湯をゆっくりかけます(熱湯は管や蛇口が破裂するおそれ)。</p></details>
+
+  <div class="pr"><b>PR</b>靴の滑り止め・雪道用の靴を探す導線を準備中です(提携先のリンクが届きしだい、ここに掲載します)。</div>
+
+  <h2><span class="n">+</span>ほかの道具</h2>
+  <ul class="more">
+    <li><a href="../day037-yuki-tachiojo/">雪道の立ち往生 車の積み込み帳 2026-27</a>(車で出るしかない人に)</li>
+    <li><a href="../day021-bichiku-sandan/">備蓄の算段帳 3日・1週間ぶん</a>(外に出ない日の食べ物と水)</li>
+    <li><a href="../day053-kekko-dandori/">欠航・遅延したら その場の段取り帳 国内線</a></li>
+    <li><a href="../day057-inful-ie/">家族がインフルになったら 家の中の分け方 段取り帳</a></li>
+  </ul>
+
+  <h2 style="font-size:18px">出典(2026年12月18日朝に確認)</h2>
+  <ol class="src">
+    <li><a href="https://tenki.jp/forecaster/gureweather/2026/12/17/41676.html">日本気象協会 tenki.jp「20日夜～21日朝は東京都心で初雪か 関東で広く雪や雨 週明けの積雪に注意」(2026年12月17日)</a> / <a href="https://news.yahoo.co.jp/articles/e8a19afd4ad9d36bf8956d17a6adbc2e1619e4c6">Yahoo!ニュース転載</a></li>
+    <li><a href="https://tenki.jp/forecaster/deskpart/2026/12/17/41664.html">日本気象協会 tenki.jp「20日～21日は関東の平地でも雪の可能性」2週間天気(2026年12月17日)</a></li>
+    <li><a href="https://weathernews.jp/news/202612/160211/">ウェザーニュース「20日(日)は関東平野部で雪の可能性 南岸低気圧の進路など不確実性大きい」</a></li>
+    <li><a href="https://weathernews.jp/news/202612/170201">ウェザーニュース「20日(日)は関東平野でも雪の可能性 早めに車の冬装備を」</a></li>
+    <li><a href="https://www.ktr.mlit.go.jp/kisha/kisha_03979.pdf">国土交通省関東地方整備局ほか 記者発表(令和8年12月17日)</a></li>
+    <li><a href="https://news.yahoo.co.jp/articles/571279e32b626149cda0298ca164b50f05c2b086">NBS長野放送「関東の平地でも雪が降る可能性…NEXCO中日本は冬用タイヤの装着など呼びかけ」</a></li>
+    <li><a href="https://www.tfd.metro.tokyo.lg.jp/lfe/topics/snow/index.html">東京消防庁「積雪や凍結路面に係る救急事故に注意しよう」</a></li>
+    <li><a href="https://www.tfd.metro.tokyo.lg.jp/content/000003111.pdf">東京消防庁 雪による救急搬送の資料(PDF)</a></li>
+    <li><a href="https://renrakuda.mlit.go.jp/renrakuda/common/data/2025jatma_For_non-snowy_areas.pdf">日本自動車タイヤ協会 非降雪地域向け資料(滑り止め措置と反則金)</a></li>
+    <li><a href="https://www.jma.go.jp/jma/kishou/know/kurashi/snow.html">気象庁「解析積雪深・解析降雪量、降雪短時間予報」</a></li>
+    <li><a href="https://www.mhlw.go.jp/file/06-Seisakujouhou-10900000-Kenkoukyoku/0000193131.pdf">厚生労働省 水道管の凍結対策(PDF)</a></li>
+  </ol>
+  <p class="hint">このページは予報や運行の情報を出すものではありません。予報は変わるので、動く前に上の「確かめる場所」で最新を見てください。けがや体調の判断は医療機関や#7119へ。</p>
+
+  <footer>毎日ひとつの小さな道具箱 · Day 061</footer>
+</main>
+<script>
+(function(){
+var $=function(id){return document.getElementById(id)};
+var fl=$("flakes");for(var k=0;k<26;k++){var e=document.createElement("i");e.style.left=(Math.random()*100)+"%";e.style.top=(Math.random()*-60)+"px";var s=2+Math.random()*4;e.style.width=e.style.height=s+"px";e.style.animationDuration=(6+Math.random()*8)+"s";e.style.animationDelay=(-Math.random()*10)+"s";fl.appendChild(e)}
+var KEY="day061-yuki-v1";
+var store={get:function(){try{return JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){return {}}},set:function(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}};
+var saved=store.get(); saved.done=saved.done||{};
+// phase: 0 前日 1 降り始め前 2 降る夜 3 翌朝 4 凍る3日間
+var T=[
+ {id:"fc",p:0,b:"予報を朝と夕方に見直す",s:"南岸低気圧の雪は進路で予想が大きく変わる。気象庁『今後の雪』は6時間先まで、量は少なめに出る傾向。"},
+ {id:"shoes",p:0,b:"滑りにくい靴を決めて玄関に出す",s:"東京消防庁は滑りにくい靴を勧めている。底の溝が浅い靴・革底は避ける。"},
+ {id:"hands",p:0,b:"手袋・帽子と、両手が空くリュックを用意",s:"両手がふさがると転んだときに身を守れない(東京消防庁)。"},
+ {id:"food",p:0,b:"1〜2日家にいられるだけの食べ物・飲み物・常備薬",s:"不要不急の外出を控えられるように。量の目安は Day 021 の備蓄の算段帳で。"},
+ {id:"wfh",p:0,c:"home",b:"在宅・時差出勤にするかを職場と前日のうちに決める",s:"翌朝の通勤の時間帯と重なるおそれがあるため。決めたら連絡先も控える。"},
+ {id:"wfh2",p:0,c:"train",n:"home",b:"始業を遅らせてよいか・遅れたときの連絡先を職場に確認",s:"朝に電話がつながりにくくなる前に。"},
+ {id:"rail",p:0,c:"train",b:"使う路線の運行情報ページをブックマーク",s:"JR東日本は『運行情報(関東)』。私鉄・地下鉄も各社のページを。"},
+ {id:"school",p:0,c:"kids",b:"休校・始業繰り下げの連絡がどこに来るか確認",s:"学校・園の連絡アプリやメールの通知が届く設定になっているか。"},
+ {id:"elder",p:0,c:"elder",b:"高齢の家族に電話:翌朝は出かけない、要るものは届ける",s:"雪の日の搬送は50代から増える(東京消防庁)。ごみ出し・通院の予定も聞いておく。"},
+ {id:"normal",p:0,c:"normal",x:1,b:"ノーマルタイヤの車は、雪と凍結が残るあいだ運転しない",s:"積雪・凍結した道で滑り止めなしの運転は反則金(普通車6,000円)の対象。事故がなくても(日本自動車タイヤ協会の資料)。"},
+ {id:"carkit",p:0,c:"car",n:"normal",b:"燃料を多めに、スコップ・毛布・携帯トイレを車に",s:"立ち往生に備える(Day 037)。チェーンは装着の練習を明るいうちに。"},
+ {id:"bike",p:0,c:"bike",b:"雪と凍結の日は自転車を使わない段取りに切り替える",s:"バス・徒歩の経路と所要を前日に調べておく。"},
+ {id:"shovel",p:0,c:"steps",b:"雪かき用のスコップ(なければちりとり・板)を用意",s:"マンションの共用部は管理会社の対応も確認。"},
+ {id:"charge",p:1,b:"スマホとモバイルバッテリーを満充電",s:"運行情報の確認や連絡で電池が減りやすい。"},
+ {id:"pipe",p:1,t:-4,b:"屋外の水道管に保温材かタオルを巻く",s:"最低気温−4℃以下で凍結しやすい(厚生労働省の資料)。"},
+ {id:"alarm",p:1,b:"翌朝の目覚ましを逆算した時刻に合わせる",s:"上の『家を出る時刻を逆算する』で出た時刻。"},
+ {id:"stay",p:2,b:"不要不急の外出を控える",s:"転倒が増えると救急車の到着が遅れるおそれ(東京消防庁)。"},
+ {id:"cars2",p:2,c:"car",n:"normal",b:"夜のうちに車の出発を見送るか決める",s:"道路の規制・通行止めは日本道路交通情報センターで。"},
+ {id:"check",p:3,b:"出る前に運行情報と道路の様子を見る",s:"止まっている・大幅に遅れているなら、在宅や遅れての出勤に切り替える。"},
+ {id:"walk",p:3,b:"歩幅を小さく、足の裏全体でゆっくり",s:"東京消防庁の呼びかけ。ポケットに手を入れない。"},
+ {id:"spots",p:3,b:"横断歩道の白線・マンホール・駅の出入口・坂道は特に注意",s:"雪が踏み固められた所や金属・塗装の上は滑りやすい。"},
+ {id:"kids3",p:3,c:"kids",b:"子どもと一緒に通学路の坂・階段を確かめる",s:"いつもより早く出る。走らない約束を。"},
+ {id:"steps3",p:3,c:"steps",b:"玄関前・階段の雪かきは明るくなってから",s:"暗いうちの作業は転倒しやすい。屋根の下の落雪にも注意。"},
+ {id:"call",p:3,b:"転んで迷ったら #7119(東京都など)",s:"救急車を呼ぶか迷うときの相談先。"},
+ {id:"days",p:4,b:"降った翌日から数日は、朝の路面凍結に注意",s:"降雪後の数日間は事故が多い(東京消防庁)。救急搬送は午前7時台・8時台に多い。"},
+ {id:"melt",p:4,c:"steps",b:"日中に溶けた水を流し、夜に凍らない所まで雪を寄せる",s:"日陰・北側・階段は凍りが残りやすい。"},
+ {id:"car4",p:4,c:"car",n:"normal",b:"橋の上・トンネルの出入口・日陰は朝の凍結に注意",s:"冬用タイヤでも急発進・急ブレーキ・急ハンドルを避ける。"},
+ {id:"elder4",p:4,c:"elder",b:"高齢の家族に、凍っている朝は出かけないよう再度伝える",s:"ごみ出しや買い物を代わる日を決める。"},
+ {id:"bike4",p:4,c:"bike",b:"自転車は路面の凍結がなくなってから",s:"朝晩は特に。"}
+];
+var PH=[{n:"前日まで",k:"p0"},{n:"降り始めの前",k:"p1"},{n:"降っている夜",k:"p2"},{n:"翌朝(通勤・通学)",k:"p3"},{n:"凍る3日間",k:"p4"}];
+var W=["日","月","火","水","木","金","土"];
+function fmt(d,t){return (d.getMonth()+1)+"/"+d.getDate()+"("+W[d.getDay()]+")"+(t?" "+pad(d.getHours())+":"+pad(d.getMinutes()):"")}
+function pad(n){return (n<10?"0":"")+n}
+function sel(){var o={};document.querySelectorAll("#who input").forEach(function(i){o[i.value]=i.checked});return o}
+function startDate(){var v=$("start").value;var d=v?new Date(v):new Date(2026,11,20,21,0);if(isNaN(d))d=new Date(2026,11,20,21,0);return d}
+function morning(st){var m=new Date(st);if(st.getHours()>=6)m.setDate(m.getDate()+1);m.setHours(6,0,0,0);return m}
+function whenText(i,st){
+  var m=morning(st);
+  if(i===0){var e=new Date(st);e.setDate(e.getDate()-1);e.setHours(18,0,0,0);return fmt(e,true)+" ごろまで(降り始めの前日の夕方)"}
+  if(i===1){var a=new Date(st.getTime()-3*3600e3);return fmt(a,true)+" 〜 "+fmt(st,true)}
+  if(i===2)return fmt(st,true)+" 〜 "+fmt(m,false)+" 未明";
+  if(i===3)return fmt(m,false)+" の朝";
+  var f=new Date(m);f.setDate(f.getDate()+3);return fmt(m,false)+" 〜 "+fmt(f,false)+" の朝晩";
+}
+function visible(t,o,tmin){
+  if(t.c&&!o[t.c])return false;
+  if(t.n&&o[t.n])return false;
+  if(t.t!==undefined&&tmin>t.t)return false;
+  return true;
+}
+function render(){
+  var o=sel(),st=startDate(),tmin=+$("tmin").value,h="",tot=0,dn=0;
+  PH.forEach(function(p,i){
+    var items=T.filter(function(t){return t.p===i&&visible(t,o,tmin)});
+    h+='<li class="ph '+p.k+'"><span class="dot"></span><h3>'+p.n+'</h3><p class="when">'+whenText(i,st)+'</p>';
+    items.forEach(function(t){tot++;var d=!!saved.done[t.id];if(d)dn++;
+      h+='<label class="task'+(d?' done':'')+(t.x?' stop':'')+'"><input type="checkbox" data-id="'+t.id+'"'+(d?' checked':'')+'><b>'+t.b+'</b><small>'+t.s+'</small></label>'});
+    h+='</li>'});
+  $("tl").innerHTML=h;
+  $("progtxt").textContent=dn+" / "+tot+" 済み";$("progbar").style.width=(tot?dn/tot*100:0)+"%";
+  dep();share();
+  saved.start=$("start").value;saved.tmin=$("tmin").value;saved.who=o;store.set(saved);
+}
+function hm(v){var a=(v||"09:00").split(":");return (+a[0])*60+(+a[1]||0)}
+function mt(m){m=((m%1440)+1440)%1440;return pad(Math.floor(m/60))+":"+pad(m%60)}
+var depState={};
+function dep(){
+  var b=hm($("begin").value),u=Math.max(0,+$("usual").value||0),f=+$("buf").value,p=Math.max(0,+$("prep").value||0);
+  var lv=b-u-f,wk=lv-p;$("leave").textContent=mt(lv);$("wake").textContent=mt(wk);
+  $("depnote").textContent="いつもより"+f+"分早く出ます(いつもは "+mt(b-u)+" に出発)。"+(lv<7*60||lv>=9*60?"":"7時台・8時台は雪の日の救急搬送が多い時間帯です。足元に気をつけて。");
+  depState={leave:lv,wake:wk};
+}
+function share(){
+  var st=startDate(),m=morning(st),o=sel();
+  var t="【雪の段取り】"+fmt(st,true)+"ごろから雪の予報。\n・"+fmt(m,false)+"の朝は "+mt(depState.wake)+" に起きて "+mt(depState.leave)+" に出ます\n・滑りにくい靴、両手が空くリュック、手袋\n・降った後の数日は朝の凍結に注意";
+  if(o.elder)t+="\n・凍っている朝は出かけないで。要るものは届けます";
+  if(o.normal)t+="\n・ノーマルタイヤの車は雪と凍結が残るあいだ使いません";
+  t+="\n"+location.origin+location.pathname;
+  $("share").value=t;
+  $("lineShare").href="https://line.me/R/share?text="+encodeURIComponent(t);
+}
+function icsDate(d){return d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+"T"+pad(d.getHours())+pad(d.getMinutes())+"00"}
+function ev(uid,s,e,sum,desc){return ["BEGIN:VEVENT","UID:"+uid+"@day061-yuki","DTSTAMP:"+icsDate(new Date()),"DTSTART;TZID=Asia/Tokyo:"+icsDate(s),"DTEND;TZID=Asia/Tokyo:"+icsDate(e),"SUMMARY:"+sum,"DESCRIPTION:"+desc,"BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:"+sum,"TRIGGER:PT0M","END:VALARM","END:VEVENT"].join("\r\n")}
+$("ics").addEventListener("click",function(){
+  var st=startDate(),m=morning(st);
+  var a=new Date(st);a.setDate(a.getDate()-1);a.setHours(18,0,0,0);
+  var w=new Date(m);w.setHours(0,0,0,0);w=new Date(w.getTime()+depState.wake*60e3);
+  var f=new Date(m);f.setDate(f.getDate()+2);f.setHours(7,0,0,0);
+  var body=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//daily-launch-sites//day061//JA","CALSCALE:GREGORIAN",
+    ev("prep-"+icsDate(a),a,new Date(a.getTime()+30*60e3),"雪の段取りを確認(靴・手袋・食べ物・運行情報)","予報を見直し、翌朝の出方を決める"),
+    ev("wake-"+icsDate(w),w,new Date(w.getTime()+15*60e3),"雪の朝 起床("+mt(depState.leave)+"に出発)","出る前に運行情報と道路の様子を見る"),
+    ev("ice-"+icsDate(f),f,new Date(f.getTime()+30*60e3),"まだ凍っているかも 足元注意","降雪後の数日は転倒事故が多い(東京消防庁)"),
+    "END:VCALENDAR"].join("\r\n");
+  var blob=new Blob([body],{type:"text/calendar;charset=utf-8"}),u=URL.createObjectURL(blob),l=document.createElement("a");
+  l.href=u;l.download="yuki-dandori.ics";document.body.appendChild(l);l.click();setTimeout(function(){URL.revokeObjectURL(u);l.remove()},500);
+});
+$("tl").addEventListener("change",function(e){var id=e.target.dataset.id;if(!id)return;if(e.target.checked)saved.done[id]=1;else delete saved.done[id];render()});
+$("reset").addEventListener("click",function(){saved.done={};render()});
+$("copyShare").addEventListener("click",function(){var b=this;(navigator.clipboard?navigator.clipboard.writeText($("share").value):Promise.reject()).then(function(){b.textContent="コピーしました"},function(){$("share").select();b.textContent="選択しました"});setTimeout(function(){b.textContent="文面をコピー"},1800)});
+// restore
+if(saved.start)$("start").value=saved.start;
+if(saved.tmin)$("tmin").value=saved.tmin;
+if(saved.who)document.querySelectorAll("#who input").forEach(function(i){if(i.value in saved.who)i.checked=!!saved.who[i.value]});
+["start","tmin"].forEach(function(id){$(id).addEventListener("change",render)});
+document.querySelectorAll("#who input").forEach(function(i){i.addEventListener("change",render)});
+["begin","usual","buf","prep"].forEach(function(id){$(id).addEventListener("input",function(){dep();share()});$(id).addEventListener("change",function(){dep();share()})});
+render();
+})();
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "59431ea6e48b47b49215d824ddbbe573"}'></script><!-- End Cloudflare Web Analytics -->
+</body></html>
