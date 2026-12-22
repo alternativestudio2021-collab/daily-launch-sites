@@ -319,7 +319,7 @@ TAGS.forEach(function(t){var box=document.getElementById(t[0]);var l=document.cr
 document.getElementById("all").onclick=function(){st.all=true;render();};
 document.getElementById("clear").onclick=function(){st.sel=[];st.all=false;document.querySelectorAll(".chip input").forEach(function(c){c.checked=false;});save();render();};
 function tagNames(it){if(it.tags==="all")return"すべての人";return it.tags.map(function(k){for(var i=0;i<TAGS.length;i++)if(TAGS[i][1]===k)return TAGS[i][2];return k;}).join("、");}
-function shown(){return I.filter(hit);}
+function shown(){return I.filter(hit).sort(function(x,y){var k=function(v){return v.d?(v.lbl.indexOf("年分")>=0?v.d.slice(0,8)+"99":v.d):"9999";},a=k(x),c=k(y);return a<c?-1:a>c?1:0;});}
 function render(){
  var list=shown();
  // strip
@@ -342,7 +342,7 @@ function render(){
    h+='<article class="it'+(dn?" done":"")+'"><h3><i class="seal '+it.st+'" title="'+SEAL[it.st]+'">'+SEAL[it.st]+'</i><span class="d">'+esc(it.lbl)+'</span><span>'+esc(it.t)+'</span></h3>'+
     '<p>'+esc(it.p)+'</p><div class="todo"><b>やること</b> '+esc(it.todo)+(it.link?' <a href="'+it.link[0]+'">'+esc(it.link[1])+'を開く</a>':'')+'</div>'+
     '<div class="meta"><label class="ck"><input type="checkbox" data-id="'+it.id+'"'+(dn?" checked":"")+'>やった・確かめた</label><span>関係: '+esc(tagNames(it))+'</span>'+
-    it.src.map(function(s){return '<a href="'+S[s][1]+'" rel="noopener" target="_blank">出典</a>';}).join("")+'</div></article>';});
+    it.src.map(function(s){return '<a href="'+S[s][1]+'" rel="noopener" target="_blank" title="'+esc(S[s][0])+'">出典: '+esc(S[s][0].split(" ")[0])+'</a>';}).join("")+'</div></article>';});
   h+='</div>';w.innerHTML=h;box.appendChild(w);});
  if(!list.length)box.innerHTML='<p class="empty">選んだ暮らし方に当てはまる項目はありません。</p>';
  box.querySelectorAll("input[data-id]").forEach(function(c){c.addEventListener("change",function(e){var id=e.target.getAttribute("data-id");if(e.target.checked)st.done[id]=1;else delete st.done[id];save();render();});});
