@@ -156,7 +156,7 @@ footer{margin-top:44px;font-size:13px;color:var(--sub);border-top:1px solid var(
     </div>
   </div>
   <div class="result" id="res" aria-live="polite"></div>
-  <div class="btns"><button type="button" id="cp-res">判定をコピー</button><button type="button" id="go-letter">合う文例を見る</button></div>
+  <div class="btns"><button type="button" id="cp-res">判定をコピー</button><button type="button" id="go-letter">合う文例を見る</button><button type="button" id="sh-line">LINEで送る</button><button type="button" id="sh-x">Xに投稿</button></div>
   <div class="toast" id="t1"></div>
   <p class="hint">届く日は、郵便の配達日(土日・祝日は普通郵便の配達なし、年末年始は特別の日程)に、ふつう2〜4日かかるとして数えた目安です。天候や道路の混み具合で遅れることがあり、日本郵便も年末年始は遅れる可能性があると案内しています。確実に届けたい日があるときは速達を使ってください。</p>
 </div>
@@ -184,6 +184,7 @@ footer{margin-top:44px;font-size:13px;color:var(--sub);border-top:1px solid var(
 <div class="letter" id="letter" role="tabpanel" tabindex="0"></div>
 <div class="btns"><button type="button" id="cp-letter">この文例をコピー</button></div>
 <div class="toast" id="t2"></div>
+<p class="note">「元旦」は1月1日の朝のことなので、元日より後に届く年賀状は日付を「令和九年 正月」か「一月」と書きます。</p>
 <p class="note">寒中見舞いには年賀はがきを使わず、通常のはがき(1枚85円)か、私製はがきに切手を貼って出します。私製はがきで年賀状を出すときは、表の切手の下あたりに朱色で「年賀」と書くと年賀として扱われます。</p>
 </section>
 
@@ -282,6 +283,7 @@ footer{margin-top:44px;font-size:13px;color:var(--sub);border-top:1px solid var(
         early=nextDeliv(a);
         var b=new Date(d.getTime()+(tr+1+busy)*DAY); if(!moch&&b<NEW)b=NEW;
         late=nextDeliv(b); if(late<early)late=early;
+        if(!moch&&k>='2026-12-28'&&k<='2026-12-31'&&key(late)==='2027-01-01')late=D(2027,1,3);
       }
       arr=(key(early)===key(late))?'届く目安: <b>'+fmt(early)+'</b>':'届く目安: <b>'+fmt(early)+'〜'+fmt(late)+'</b>ごろ';
       if(mine||their){
@@ -334,7 +336,7 @@ footer{margin-top:44px;font-size:13px;color:var(--sub);border-top:1px solid var(
   calc();
 
   var L={
-    'nenga-late':['年賀状(元日に間に合わないとき)','nenga','謹んで新春のお慶びを申し上げます\n旧年中はひとかたならぬお世話になり、ありがとうございました。\n[近況をひとこと。例: 春から新しい仕事を始めました]\n寒さの厳しい折、どうぞお体を大切にお過ごしください。\n本年もよろしくお願い申し上げます。\n\n令和九年 元旦'],
+    'nenga-late':['年賀状(元日に間に合わないとき)','nenga','謹んで新春のお慶びを申し上げます\n旧年中はひとかたならぬお世話になり、ありがとうございました。\n[近況をひとこと。例: 春から新しい仕事を始めました]\n寒さの厳しい折、どうぞお体を大切にお過ごしください。\n本年もよろしくお願い申し上げます。\n\n令和九年 正月'],
     'nenga-reply':['年賀状の返事(松の内に届く)','nenga','謹んで新春のお慶びを申し上げます\nご丁寧な年賀状をいただき、ありがとうございました。\n[相手の便りへのひとこと。例: ご家族の皆さまもお元気そうで何よりです]\n旧年中は大変お世話になりました。\n本年もどうぞよろしくお願い申し上げます。\n\n令和九年 一月'],
     'kanchu-reply':['寒中見舞い(年賀状の返事が遅れた)','kanchu','寒中お見舞い申し上げます\nご丁寧な年賀状をいただき、ありがとうございました。\nご挨拶が遅れましたこと、どうぞお許しください。\n[近況をひとこと]\n厳しい寒さが続きますが、どうぞご自愛ください。\n本年もよろしくお願い申し上げます。\n\n令和九年 一月'],
     'kanchu-mine':['寒中見舞い(自分が喪中で年賀状をもらった)','kanchu','寒中お見舞い申し上げます\nご丁寧な年賀状をいただき、ありがとうございました。\n昨年[月]に[続柄]が他界し、服喪中のため年始のご挨拶を控えさせていただきました。\nご通知が行き届かず、大変失礼いたしました。\n寒さ厳しき折、皆さまどうぞお健やかにお過ごしください。\n本年も変わらぬお付き合いをよろしくお願い申し上げます。\n\n令和九年 一月'],
@@ -352,6 +354,8 @@ footer{margin-top:44px;font-size:13px;color:var(--sub);border-top:1px solid var(
     try{navigator.clipboard.writeText(text).then(ok,function(){fb()});}catch(e){fb();}
     function fb(){var a=document.createElement('textarea');a.value=text;document.body.appendChild(a);a.select();try{document.execCommand('copy');ok();}catch(e){$(t).textContent='コピーできませんでした。長押しで選んでください';}a.remove();}}
   $('cp-res').addEventListener('click',function(){copy(lastText,'t1')});
+  $('sh-line').addEventListener('click',function(){window.open('https://line.me/R/share?text='+encodeURIComponent(lastText),'_blank','noopener');});
+  $('sh-x').addEventListener('click',function(){window.open('https://x.com/intent/post?text='+encodeURIComponent('年賀状、いま出すといつ届く? 寒中見舞いに切りかえる日も出ます')+'&url='+encodeURIComponent('https://alternativestudio2021-collab.github.io/daily-launch-sites/day066-nenga-kanchu/'),'_blank','noopener');});
   $('cp-letter').addEventListener('click',function(){copy(L[cur][2],'t2')});
   $('go-letter').addEventListener('click',function(){show(want);document.getElementById('letters').scrollIntoView({behavior:'smooth'});});
 })();
