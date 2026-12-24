@@ -76,7 +76,7 @@ table{width:100%;border-collapse:collapse;font-size:14.5px;background:var(--card
 th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
 th{background:var(--teal-soft);font-weight:700}
 .tw{overflow-x:auto}
-.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:10px;max-width:520px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:10px;max-width:520px}
 .cal div{text-align:center;padding:6px 2px;border-radius:4px;font-size:13px;background:var(--card);border:1px solid var(--line)}
 .cal .h{background:none;border:none;color:var(--sub);font-size:12px}
 .cal .open{background:var(--teal-soft);border-color:var(--teal);font-weight:700}
@@ -95,7 +95,7 @@ footer{margin-top:40px;font-size:13px;color:var(--sub);border-top:1px solid var(
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"マイナポータルで止まっているのはどの手続きですか?","acceptedAnswer":{"@type":"Answer","text":"デジタル庁は、マイナポータルから使う『自治体への電子申請システム』と『法人設立等ワンストップサービス』で12月19日に不正アクセスを検知し、両システムを止めたと12月22日に発表しました。報道では、引越し(転出届など)、児童手当などの自治体への電子申請、公金受取口座、運転免許の本籍変更、パスポート、戸籍電子証明書、医療等分野の電子署名、年金などの16機能が使えないとされています。"}},
-{"@type":"Question","name":"いつ再開しますか?","acceptedAnswer":{"@type":"Answer","text":"12月23日時点の報道では再開時期は未定で、デジタル庁は見通しが分かり次第公表するとしています。多くの市区町村は12月29日から1月3日まで閉庁するため、期限のある手続きは窓口や郵送への切りかえが勧められています。"}},
+{"@type":"Question","name":"いつ再開しますか?","acceptedAnswer":{"@type":"Answer","text":"12月24日時点の報道でも再開時期は未定で、デジタル庁は見通しが分かり次第公表するとしています。多くの市区町村は12月29日から1月3日まで閉庁するため、期限のある手続きは窓口や郵送への切りかえが勧められています。"}},
 {"@type":"Question","name":"停止の前にオンラインで送った申請は届いていますか?","acceptedAnswer":{"@type":"Answer","text":"岐阜県垂井町は、12月18日夕方から19日午後11時30分頃までに送られた申請の内容を町が確認できないと案内しています。送信済みでも受付済みとは決めつけず、送信日時の画面を控えて手続き先に電話で確かめてから出し直すのが安全です。"}},
 {"@type":"Question","name":"児童手当の申請は年末年始をまたいでも大丈夫ですか?","acceptedAnswer":{"@type":"Answer","text":"児童手当は原則として申請した月の翌月分から支給されます。月末近くに生まれた、または転入した場合は、その翌日から数えて15日以内に申請すれば、申請が翌月になっても本来の月から支給されるという特例があります。15日目が閉庁期間に入る場合の扱いは自治体に確かめてください。"}},
 {"@type":"Question","name":"マイナポータルを名乗るメールが来ました。","acceptedAnswer":{"@type":"Answer","text":"自治体は、デジタル庁がメールで電子証明書の更新などを知らせることはないと注意を呼びかけています。メールやSMSのリンクは開かず、ブックマークした公式サイト(myna.go.jp)から確かめてください。"}}
@@ -106,7 +106,7 @@ footer{margin-top:40px;font-size:13px;color:var(--sub);border-top:1px solid var(
 <div class="wrap">
 <div class="crumb"><a href="../">毎日ひとつの小さな道具箱</a> › Day 067</div>
 <header class="top">
-  <div class="board" role="status"><span class="lamp" aria-hidden="true"></span><b>電子申請 停止中</b><span class="st">12月19日 23:30頃から/再開は未定(12月23日時点の報道)/この帳面は12月24日朝の情報で作っています</span></div>
+  <div class="board" role="status"><span class="lamp" aria-hidden="true"></span><b>電子申請 停止中</b><span class="st">12月19日 23:30頃から/再開は未定(12月24日時点の報道)/この帳面は12月24日夕方の情報で更新しています</span></div>
   <h1>マイナポータルが止まっている間の 手続き乗りかえ帳<small>転出届・児童手当・パスポート… 年内の開庁日から逆算して、窓口か郵送か待つかを決める</small></h1>
   <p class="lead">12月19日にマイナポータル関連のシステムで不正アクセスが見つかり、デジタル庁は自治体への電子申請と法人設立ワンストップを止めました。転出届・児童手当・パスポートなど16の機能が使えず、再開の時期は出ていません。多くの役所は12月29日から1月3日まで閉まります。あなたの手続きが「今日のうちに窓口」なのか「1月4日以降でよい」のか「再開を待ってよい」のかを、下で仕分けます。</p>
   <div class="counter" aria-live="polite">
@@ -203,11 +203,11 @@ footer{margin-top:40px;font-size:13px;color:var(--sub);border-top:1px solid var(
 
 <section id="faq">
   <h2><span class="n">06</span>よくある質問</h2>
-  <details><summary>マイナンバーカードそのものは使えますか?</summary><p>停止しているのは自治体への電子申請と法人設立ワンストップの仕組みで、ログインそのものは停止の対象に入っていないと報じられています。医療機関でのマイナ保険証の利用が止まったという発表も見当たりません(12月23日時点)。</p></details>
+  <details><summary>マイナンバーカードそのものは使えますか?</summary><p>停止しているのは自治体への電子申請と法人設立ワンストップの仕組みで、ログインそのものは停止の対象に入っていないと報じられています。医療機関でのマイナ保険証の利用が止まったという発表も見当たりません(12月24日時点)。</p></details>
   <details><summary>ふるさと納税のワンストップ特例は?</summary><p>今回の停止の一覧には入っていないと読める報道が多いものの、確かめられていません。自治体のマイページや専用アプリで申請できないときは、紙の申請書を郵送する方法があります。2026年分の期限は原則2027年1月10日必着で、自治体によって違います。</p></details>
   <details><summary>転出届を出さないまま引越してしまいました。</summary><p>引越しの後でも、転出元の市区町村に郵送で転出届を出せる自治体が多くあります。転入届は、住み始めてから14日以内に転入先の市区町村へ出すことになっています(住民基本台帳法)。閉庁期間に重なるときの扱いは、転入先に確かめてください。</p></details>
   <details><summary>児童手当は年明けに申請しても損をしませんか?</summary><p>原則は申請した月の翌月分からの支給です。月末近くに生まれた、または転入した場合は、その翌日から数えて15日以内なら、申請が翌月になっても本来の月から支給されます。12月下旬の出生・転入は、15日目が1月上旬になります。上の道具で日付を入れると、15日目と年内の開庁日が並んで出ます。</p></details>
-  <details><summary>漏えいしたかどうかは分かりますか?</summary><p>12月23日時点では、個人情報が外に出たかどうかは調査中と報じられています。発表があればこのページの上の帯に書き足します。</p></details>
+  <details><summary>漏えいしたかどうかは分かりますか?</summary><p>12月24日時点でも、個人情報が外に出たかどうかは調査中と報じられています。発表があればこのページの上の帯に書き足します。</p></details>
 </section>
 
 <section>
@@ -254,6 +254,9 @@ footer{margin-top:40px;font-size:13px;color:var(--sub);border-top:1px solid var(
   function D(y,m,d){return new Date(y,m-1,d)}
   function jst(){var n=new Date();var u=n.getTime()+n.getTimezoneOffset()*6e4;var j=new Date(u+9*36e5);return D(j.getFullYear(),j.getMonth()+1,j.getDate())}
   var today=jst();
+  function jstMin(){var n=new Date();var u=n.getTime()+n.getTimezoneOffset()*6e4;var j=new Date(u+9*36e5);return j.getHours()*60+j.getMinutes()}
+  var LATE=isOpenEarly(today)&&jstMin()>=17*60+15;
+  function isOpenEarly(d){var w=d.getDay();var k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');return w!==0&&w!==6&&['2026-12-29','2026-12-30','2026-12-31','2027-01-01','2027-01-02','2027-01-03','2027-01-11','2027-02-11','2027-02-23','2027-03-22'].indexOf(k)<0}
   var WK='日月火水木金土';
   function f(d){return (d.getMonth()+1)+'月'+d.getDate()+'日('+WK[d.getDay()]+')'}
   function iso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
@@ -264,9 +267,11 @@ footer{margin-top:40px;font-size:13px;color:var(--sub);border-top:1px solid var(
   function lastOpenOnOrBefore(d){var x=d;for(var i=0;i<30;i++){if(isOpen(x))return x;x=addDays(x,-1)}return x}
   function openDaysBetween(a,b){var c=0,x=a;while(x<=b){if(isOpen(x))c++;x=addDays(x,1)}return c}
   var END=D(2026,12,28), REOPEN=D(2027,1,4);
-  var left=today<=END?openDaysBetween(today,END):0;
+  var FROM=LATE?addDays(today,1):today;
+  var left=FROM<=END?openDaysBetween(FROM,END):0;
+  function spanTxt(){var a=nextOpen(FROM);return a.getTime()===END.getTime()?'12月28日(月)の1日だけ':(f(a)+'から12月28日(月)までの'+left+'日')}
   $('c-open').textContent=left>0?('あと'+left+'日'):'年内は終了';
-  $('c-open-s').textContent=left>0?('今日から12月28日(月)まで'):'1月4日(月)から再開';
+  $('c-open-s').textContent=left>0?((LATE?'今日の窓口は終了。':'')+(nextOpen(FROM).getTime()===END.getTime()?'12月28日(月)だけ':(LATE?f(nextOpen(FROM)):'今日')+'から12月28日(月)まで')):'1月4日(月)から再開';
   var stopDays=Math.round((today-D(2026,12,19))/DAY)+1;
   $('c-stop').textContent=stopDays>0?(stopDays+'日目'):'-';
 
@@ -302,20 +307,20 @@ footer{margin-top:40px;font-size:13px;color:var(--sub);border-top:1px solid var(
     $('f-date').style.display=noDate?'none':'';
     var d=parse($('d').value);
     var cls='wait',tag='',body='',steps=[],extra=[];
-    var lastYear=left>0?('年内に開いているのは'+f(today)+'から12月28日(月)までの'+left+'日です。'):'年内の開庁日は終わりました。次は1月4日(月)です。';
+    var lastYear=left>0?((LATE?'今日の窓口はおおむね17時15分ごろで閉まりました。':'')+'年内に開いているのは'+spanTxt()+'です。'):'年内の開庁日は終わりました。次は1月4日(月)です。';
     function deadlineCase(dl,label){
       // dl: deadline date
       var lo=lastOpenOnOrBefore(dl);
       if(dl<today){cls='now';tag='期限を過ぎています。すぐ手続き先へ';body=label+'は'+f(dl)+'でした。遅れた理由(マイナポータルの停止)を伝えて、出し方を相談してください。';return}
-      if(lo<today){ // deadline falls in closure and no open day before it from today
+      if(lo<FROM){ // deadline falls in closure and no open day before it from today
         cls='now';tag='期限の日に役所が閉まっています';body=label+'は'+f(dl)+'ですが、その日までに開いている日がもうありません。扱い(次の開庁日の'+f(nextOpen(dl))+'でよいか)を電話で確かめてください。';return}
-      if(lo<=END && today<=END){
-        var n=openDaysBetween(today,lo);
-        cls=n<=2?'now':'soon';tag=n<=1?'今日、窓口へ':'年内('+f(lo)+'まで)に窓口か郵送で';
+      if(lo<=END && FROM<=END){
+        var n=openDaysBetween(FROM,lo);
+        cls=n<=2?'now':'soon';tag=n<=1?(LATE||!isOpen(today)?(f(nextOpen(FROM))+'に窓口へ'):'今日、窓口へ'):'年内('+f(lo)+'まで)に窓口か郵送で';
         body=label+'は'+f(dl)+'。それまでに開いている日はあと'+n+'日です。'+(isOpen(dl)?'':'期限の日は閉庁日なので、その前の開庁日 '+f(lo)+' を締切と考えておくと安全です。');return}
-      var n2=openDaysBetween(today,lo);
-      var nJan=openDaysBetween(REOPEN>today?REOPEN:today,lo);
-      if(n2<=5||nJan<=3){cls='soon';tag=(today<=END?'年内か、1月4日(月)の朝いちばんに':'1月4日以降すぐに');body=label+'は'+f(dl)+'。年明けに開いている日は少なく、窓口も混みます。年内に出せるなら年内に、無理なら1月4日(月)の朝いちばんを予定に入れてください。再開を待たずに切りかえるのがおすすめです。';return}
+      var n2=openDaysBetween(FROM,lo);
+      var nJan=openDaysBetween(REOPEN>FROM?REOPEN:FROM,lo);
+      if(n2<=5||nJan<=3){cls='soon';tag=(FROM<=END?'年内か、1月4日(月)の朝いちばんに':'1月4日以降すぐに');body=label+'は'+f(dl)+'。年明けに開いている日は少なく、窓口も混みます。年内に出せるなら年内に、無理なら1月4日(月)の朝いちばんを予定に入れてください。再開を待たずに切りかえるのがおすすめです。';return}
       var sw=lo,c=0;while(c<4){sw=addDays(sw,-1);if(isOpen(sw))c++}
       cls='wait';tag='再開を待ってもよい(期限まで余裕あり)';body=label+'は'+f(dl)+'で、開いている日はあと'+n2+'日あります。'+f(sw)+'になっても再開していなければ、窓口か郵送に切りかえてください。';
     }
@@ -346,7 +351,7 @@ footer{margin-top:40px;font-size:13px;color:var(--sub);border-top:1px solid var(
       if(!d){cls='soon';tag='出発する日を入れてください';body='パスポートは都道府県の旅券窓口で書面で申請できます。'}
       else{var days=Math.round((d-today)/DAY);
         if(days<0){cls='wait';tag='出発日が過ぎています';body='日付を見直してください。'}
-        else if(days<=21){cls='now';tag='今日、旅券窓口へ(日数が足りないかもしれません)';body='出発まで'+days+'日。書面申請は受け取りまで日数がかかり、年末年始の休みもはさみます。窓口で出発日を伝え、間に合うかを聞いてください。'}
+        else if(days<=21){cls='now';tag=(LATE||!isOpen(today)?f(nextOpen(FROM))+'の朝、旅券窓口へ':'今日、旅券窓口へ')+'(日数が足りないかもしれません)';body='出発まで'+days+'日。書面申請は受け取りまで日数がかかり、年末年始の休みもはさみます。窓口で出発日を伝え、間に合うかを聞いてください。'}
         else if(days<=45){cls='soon';tag='年内か1月4日すぎに書面で申請';body='出発まで'+days+'日。オンラインの再開を待つより、書面で出したほうが確実です。'}
         else{cls='wait';tag='再開を待ってもよい';body='出発まで'+days+'日あります。1月中旬に再開していなければ書面に切りかえてください。'}}
       steps=['住んでいる都道府県の旅券窓口の受付時間と年末年始の休みを見る','申請書は窓口でもらえます。写真(規格に合うもの)を用意(オンラインの顔写真作成も止まっています)','戸籍謄本が要る場合(新規・記載事項の変更など)は本籍地で取る。戸籍電子証明書の添付も止まっています'];
