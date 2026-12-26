@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>マイナポータル電子申請の漏えい 自分は入りうる? 年末年始の守り帳 2026-27</title>
+<meta name="description" content="12月25日にデジタル庁が公表した、マイナポータルの電子申請システムと法人設立ワンストップへの不正アクセス(約30万人分の漏えいの可能性)。使った手続きと途中でやめたかどうかから、入りうるかを3段階で仕分け、漏れたかもしれない項目とやる順番、12/29〜1/4朝の全体停止と電話の受付日、届いたメール・SMSの見分けを並べます。">
+<link rel="canonical" href="https://alternativestudio2021-collab.github.io/daily-launch-sites/day070-myna-roei/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="マイナポータル電子申請の漏えい 自分は入りうる? 年末年始の守り帳">
+<meta property="og:description" content="使った手続きと「途中でやめたか」から入りうるかを仕分け。12/29〜1/4朝の全体停止、電話がつながる日、届いたメール・SMSの見分けつき。">
+<meta property="og:url" content="https://alternativestudio2021-collab.github.io/daily-launch-sites/day070-myna-roei/">
+<meta property="og:site_name" content="毎日ひとつの小さな道具箱">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&family=M+PLUS+1+Code:wght@500;700&display=swap">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"自分が対象かどうか、どこで確かめられますか","acceptedAnswer":{"@type":"Answer","text":"2026年12月27日朝の時点で、自分で照会できるページはありません。デジタル庁は、漏えいの可能性がある人を特定でき次第、順次知らせるとしています。時期と方法はまだ示されていません。問い合わせはマイナンバー総合フリーダイヤル(0120-95-0178)で受け付けています。"}},
+{"@type":"Question","name":"最後まで送信した申請も入っていますか","acceptedAnswer":{"@type":"Answer","text":"公表では、漏えいの可能性があるのは主に申請を完了せずに中断したときのデータ等の一部とされています。送信まで終えた申請が含まれないとは書かれていないため、このページでは『はっきりしない』として扱っています。"}},
+{"@type":"Question","name":"マイナ保険証やマイナポータル本体は大丈夫ですか","acceptedAnswer":{"@type":"Answer","text":"デジタル庁のFAQでは、マイナポータル本体とマイナンバーカードの健康保険証利用の仕組みへの不正アクセスはないと説明されています。ただし12月29日0時から1月4日8時30分(予定)は、年末年始の計画停止でマイナポータル全体が使えません。"}},
+{"@type":"Question","name":"デジタル庁を名乗るメールが来たらどうすればいいですか","acceptedAnswer":{"@type":"Answer","text":"本文のリンクや添付は開かず、マイナポータルは https://myna.go.jp/ をブラウザに直接入力して開きます。デジタル庁は、メールや電話でパスワードやクレジットカード情報を求めることはないとしています。"}}
+]}
+</script>
+<style>
+:root{
+  --paper:#f3efe6; --card:#fffdf8; --ink:#1d222b; --sub:#5d6470; --line:#d9d1c1;
+  --teal:#0e5a52; --teal-soft:#d9ebe6; --red:#a8362b; --red-soft:#f6e0db; --amber:#8a5a00; --amber-soft:#f5e8cc; --mute:#ebe5d8;
+  --f:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif; --m:"M PLUS 1 Code",ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){:root{
+  --paper:#15171b; --card:#1d2026; --ink:#e9e6df; --sub:#a7abb3; --line:#363a42;
+  --teal:#7fd0c2; --teal-soft:#17302c; --red:#f0937f; --red-soft:#3a1d18; --amber:#e8bd66; --amber-soft:#342810; --mute:#262a31;
+}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f);line-height:1.8;font-size:16px}
+.wrap{max-width:820px;margin:0 auto;padding:18px 16px 48px}
+a{color:var(--teal)}
+.ticket{position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 20px 18px 92px;margin:6px 0 18px;overflow:hidden}
+.ticket:before{content:"";position:absolute;left:72px;top:10px;bottom:10px;border-left:2px dashed var(--line)}
+.ticket .no{position:absolute;left:0;top:0;bottom:0;width:72px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--teal);color:#fff;font-family:var(--m);font-weight:700}
+@media (prefers-color-scheme:dark){.ticket .no{color:#10221f}}
+.ticket .no span{font-size:11px;letter-spacing:.15em}
+.ticket .no b{font-size:28px;line-height:1}
+.kicker{font-size:12px;letter-spacing:.14em;color:var(--sub)}
+h1{font-weight:900;font-size:clamp(23px,5.4vw,34px);line-height:1.35;margin:6px 0 8px}
+h1 small{display:block;font-size:15px;font-weight:700;color:var(--teal);margin-top:4px}
+.lead{margin:0;color:var(--sub);font-size:15px}
+@media (max-width:520px){.ticket{padding:16px 14px 14px 64px}.ticket:before{left:52px}.ticket .no{width:52px}.ticket .no b{font-size:20px}}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:0 0 18px}
+.fact{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.fact b{display:block;font-family:var(--m);font-size:22px;color:var(--teal);line-height:1.2}
+.fact span{font-size:13px;color:var(--sub)}
+.note{background:var(--amber-soft);border-left:5px solid var(--amber);padding:10px 14px;border-radius:6px;font-size:15px;margin:0 0 18px}
+.note p{margin:3px 0}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:0 0 18px}
+h2{font-size:20px;font-weight:900;margin:0 0 10px;display:flex;gap:10px;align-items:baseline}
+h2 .n{font-family:var(--m);font-size:13px;color:#fff;background:var(--ink);border-radius:4px;padding:1px 7px}
+@media (prefers-color-scheme:dark){h2 .n{color:var(--paper)}}
+h3{font-size:16px;margin:16px 0 6px}
+.q{border-top:1px dashed var(--line);padding:12px 0 4px}
+.q:first-of-type{border-top:0;padding-top:0}
+.q>p{margin:0 0 6px;font-weight:700}
+.q .hint{font-weight:400;font-size:13px;color:var(--sub);display:block}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opts label{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:8px;padding:6px 10px;cursor:pointer;background:var(--paper);font-size:15px}
+.opts input{accent-color:var(--teal)}
+.opts label:has(input:checked){border-color:var(--teal);background:var(--teal-soft)}
+.verdict{border-radius:12px;padding:14px 16px;margin:14px 0 0;border:2px solid}
+.verdict .stamp{display:inline-block;font-weight:900;font-size:18px;border:3px solid;border-radius:6px;padding:0 10px;transform:rotate(-2deg);margin-bottom:6px}
+.v-a{border-color:var(--red);background:var(--red-soft)}.v-a .stamp{color:var(--red)}
+.v-b{border-color:var(--amber);background:var(--amber-soft)}.v-b .stamp{color:var(--amber)}
+.v-c{border-color:var(--teal);background:var(--teal-soft)}.v-c .stamp{color:var(--teal)}
+.v-n{border-color:var(--line);background:var(--mute)}
+.verdict p{margin:4px 0}
+.items{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.items span{font-size:13px;border-radius:999px;padding:2px 10px;background:var(--card);border:1px solid var(--line)}
+.items span.hot{border-color:var(--red);color:var(--red);font-weight:700}
+ol.todo{padding-left:0;list-style:none;margin:8px 0 0;counter-reset:t}
+ol.todo li{counter-increment:t;display:grid;grid-template-columns:28px 1fr;gap:8px;padding:8px 0;border-top:1px dashed var(--line)}
+ol.todo li:before{content:counter(t);font-family:var(--m);font-weight:700;background:var(--ink);color:var(--card);width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;margin-top:3px}
+ol.todo li label{cursor:pointer}
+ol.todo li.done{opacity:.55}
+ol.todo li.done b{text-decoration:line-through}
+.cal{display:grid;grid-template-columns:repeat(auto-fill,minmax(108px,1fr));gap:6px}
+.day{border:1px solid var(--line);border-radius:8px;padding:8px;font-size:12.5px;line-height:1.5;background:var(--paper)}
+.day .d{font-family:var(--m);font-weight:700;font-size:15px;display:block}
+.day .w{font-size:12px;color:var(--sub)}
+.day.stop{background:var(--mute)}
+.day.today{outline:3px solid var(--teal);outline-offset:-1px}
+.tag{display:block;margin-top:3px}
+.tag.ok{color:var(--teal)}.tag.ng{color:var(--red)}
+textarea{width:100%;min-height:120px;font:inherit;font-size:15px;border:1px solid var(--line);border-radius:8px;padding:10px;background:var(--paper);color:var(--ink)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+button{font:inherit;font-size:15px;border:0;border-radius:8px;padding:8px 14px;background:var(--teal);color:#fff;cursor:pointer}
+@media (prefers-color-scheme:dark){button{color:#10221f}}
+button.ghost{background:transparent;color:var(--teal);border:1px solid var(--teal)}
+.flags{list-style:none;padding:0;margin:8px 0 0}
+.flags li{padding:8px 10px;border-radius:8px;margin:0 0 6px;font-size:15px}
+.flags li.r{background:var(--red-soft);border-left:4px solid var(--red)}
+.flags li.y{background:var(--amber-soft);border-left:4px solid var(--amber)}
+.flags li.g{background:var(--teal-soft);border-left:4px solid var(--teal)}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+th{font-size:13px;color:var(--sub);font-weight:700}
+.tbl{overflow-x:auto}
+details{border-top:1px dashed var(--line);padding:8px 0}
+details summary{cursor:pointer;font-weight:700}
+.src{font-size:13.5px;padding-left:18px}
+.src li{margin:2px 0;word-break:break-all}
+.others a{display:block;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:0 0 8px;text-decoration:none;color:var(--ink);background:var(--paper)}
+.others .hint{font-size:13px;color:var(--sub)}
+footer{font-size:13px;color:var(--sub);margin-top:20px}
+.small{font-size:13px;color:var(--sub)}
+@media print{body{background:#fff}.btns,textarea,#checker,.others{display:none}section,.ticket{break-inside:avoid;border-color:#999}}
+</style>
+</head><body>
+<div class="wrap">
+<div class="kicker"><a href="../">毎日ひとつの小さな道具箱</a> / Day 70</div>
+<div class="ticket">
+  <div class="no"><span>DAY</span><b>070</b></div>
+  <div class="kicker">2026年12月27日 朝の公表内容で作成</div>
+  <h1>マイナポータル電子申請の漏えい<br>自分は入りうる? 年末年始の守り帳<small>途中でやめた申請が中心・通知はこれから・12/29〜1/4朝は全体停止</small></h1>
+  <p class="lead">12月25日、デジタル庁は、マイナポータルから使う「電子申請システム」と「法人設立等ワンストップサービス」への不正アクセスで、約30万人分の個人情報が漏れた可能性があると公表しました。自分で照会できる仕組みはまだありません。使った手続きと「途中でやめたかどうか」から入りうるかを仕分け、通知が来るまでにできることを並べます。</p>
+</div>
+
+<div class="facts">
+  <div class="fact"><b>約30万人</b><span>氏名・住所など</span></div>
+  <div class="fact"><b>約0.9万人</b><span>うちマイナンバー</span></div>
+  <div class="fact"><b>約1.1万人</b><span>うち口座番号(申請書に書いたもの。預金額は流出なしと公表)</span></div>
+  <div class="fact"><b>集計中</b><span>電話番号・メールアドレスの人数</span></div>
+</div>
+
+<div class="note">
+  <p><b>12月19日</b>に検知、その日のうちに2つのサービスを停止。<b>12月25日</b>に漏えいの可能性を公表。対象者は特定でき次第、順次知らせる予定で、時期と方法は未定です。</p>
+  <p>電子申請の再開は「2027年1月のできるだけ早い時期」を目指すとされています。これとは別に、<b>12月29日0時〜1月4日8時30分(予定)はマイナポータル全体が止まります</b>。</p>
+  <p class="small">現時点で二次被害は確認されていないと公表されています。数字は今後の調査で変わる可能性があります。</p>
+</div>
+
+<section id="sort">
+  <h2><span class="n">1</span>自分は入りうる? 仕分け</h2>
+  <p class="small">答えはこの端末の中だけに保存されます。送信はしません。</p>
+  <div class="q"><p>Q1. 12月19日より前に、マイナポータルから役所への電子申請をしたことがありますか<span class="hint">例: 引越しの転出届・転入予約、パスポートの申請、児童手当・保育・介護などの申請。会社の設立手続き(法人設立ワンストップ)も含みます。マイナ保険証・医療費の閲覧・e-Taxの連携だけなら「ない」です。</span></p>
+    <div class="opts">
+      <label><input type="radio" name="used" value="yes">ある</label>
+      <label><input type="radio" name="used" value="unsure">覚えていない</label>
+      <label><input type="radio" name="used" value="no">ない</label>
+    </div></div>
+  <div class="q"><p>Q2. 途中でやめた(入力の途中で閉じた・送信しないままにした)ことはありますか<span class="hint">公表では、漏えいの可能性があるのは「主に申請を完了せずに中断したときのデータ等の一部」です。</span></p>
+    <div class="opts">
+      <label><input type="radio" name="stop" value="yes">ある</label>
+      <label><input type="radio" name="stop" value="unsure">覚えていない</label>
+      <label><input type="radio" name="stop" value="no">最後まで送信した</label>
+    </div></div>
+  <div class="q"><p>Q3. そのとき入力したものに印を(わかる範囲で)<span class="hint">氏名・住所は多くの申請で入力するため、最初から含めて表示します。</span></p>
+    <div class="opts">
+      <label><input type="checkbox" id="i-num">マイナンバー</label>
+      <label><input type="checkbox" id="i-bank">振込先の口座番号</label>
+      <label><input type="checkbox" id="i-tel">電話番号</label>
+      <label><input type="checkbox" id="i-mail">メールアドレス</label>
+      <label><input type="checkbox" id="i-fam">家族(子ども・親)の情報</label>
+      <label><input type="checkbox" id="i-corp">会社の設立情報</label>
+    </div></div>
+  <div id="verdict" class="verdict v-n"><p>Q1・Q2に答えると、ここに結果が出ます。</p></div>
+</section>
+
+<section id="todo">
+  <h2><span class="n">2</span>やる順番</h2>
+  <p class="small">仕分けの結果と入力した項目で並びが変わります。済んだら印を(端末内に保存)。</p>
+  <ol class="todo" id="todolist"></ol>
+</section>
+
+<section id="calendar">
+  <h2><span class="n">3</span>年末年始、どこが開いている?</h2>
+  <p class="small">マイナンバー総合フリーダイヤル 0120-95-0178(通常は平日9:30〜20:00、土日祝9:30〜17:30)。マイナポータルなどの案内は12月29日〜1月3日は休みで、カードの紛失・盗難による一時停止だけは24時間受け付けています。役所の窓口は多くの市区町村で12月29日〜1月3日が休みです(お住まいの市区町村の案内で確かめてください)。</p>
+  <div class="cal" id="cal"></div>
+  <p class="small" id="calnote"></p>
+</section>
+
+<section id="checker">
+  <h2><span class="n">4</span>届いたメール・SMSの見分け</h2>
+  <p>デジタル庁やマイナポータルを名乗る連絡が来たら、本文を貼ってください。気になる言い回しに印をつけます(この端末の中だけで判定し、どこにも送りません)。</p>
+  <textarea id="msgin" placeholder="例:【デジタル庁】個人情報流出の補償手続きのお知らせ。本日中に下記URLから口座情報をご登録ください…"></textarea>
+  <div class="btns"><button id="b-check">見分ける</button><button class="ghost" id="b-clear">消す</button></div>
+  <ul class="flags" id="flags"></ul>
+  <p class="small">印がつかなくても本物とは限りません。どの連絡でも、リンクからではなく、自分で <b>https://myna.go.jp/</b> を入力するか、公式サイトで確かめた番号に電話してください。</p>
+</section>
+
+<section id="what">
+  <h2><span class="n">5</span>漏れたかもしれない項目ごとの見方</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>項目</th><th>考えられること</th><th>いまできること</th></tr></thead>
+    <tbody>
+      <tr><td><b>氏名・住所</b></td><td>名前と住所を書いた郵便物・宅配の不在票を装った連絡、訪問</td><td>覚えのない郵便・訪問の話は、書かれた連絡先ではなく公式の番号で確かめる</td></tr>
+      <tr><td><b>電話番号</b></td><td>デジタル庁・役所・警察を名乗る電話やSMS</td><td>電話で暗証番号・パスワード・カード番号は言わない。いったん切って公式の番号にかけ直す</td></tr>
+      <tr><td><b>メールアドレス</b></td><td>通知や補償を装ったフィッシングメール</td><td>リンク・添付を開かない。マイナポータルのパスワードを使い回している他のサービスがあれば変えておく</td></tr>
+      <tr><td><b>口座番号</b></td><td>口座番号を示して信用させる電話・メール(預金額は流出していないと公表)</td><td>通帳・銀行アプリで見覚えのない出入金がないかを月に一度見る。銀行を名乗る連絡は、カード裏面の番号にかけ直して確かめる</td></tr>
+      <tr><td><b>マイナンバー</b></td><td>番号を示して手続きを急がせる詐欺</td><td>マイナンバーを電話やメールで聞かれても答えない。通知が来て、不正に使われるおそれがあると心配なときは、番号の変更ができるかを市区町村に相談</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="share">
+  <h2><span class="n">6</span>家族に送る</h2>
+  <p class="small">親や家族がマイナポータルで手続きをしていたら、年内(28日まで)に一言送っておくと、偽の連絡に引っかかりにくくなります。</p>
+  <textarea id="famsg"></textarea>
+  <div class="btns"><button id="b-copy">コピー</button><button class="ghost" id="b-line">LINEで送る</button><button class="ghost" id="b-x">Xで共有</button><button class="ghost" id="b-print">印刷</button></div>
+  <p class="small" id="copied" aria-live="polite"></p>
+</section>
+
+<section id="faq">
+  <h2><span class="n">7</span>よくある疑問</h2>
+  <details open><summary>自分が対象かどうか、どこで確かめられますか</summary><p>12月27日朝の時点で、自分で照会できるページはありません。デジタル庁は、漏えいの可能性がある人を特定でき次第、順次知らせるとしています。時期と方法はまだ示されていません。問い合わせはマイナンバー総合フリーダイヤル(0120-95-0178)で受け付けており、通知とあわせて専用の窓口を用意する予定とされています。</p></details>
+  <details><summary>最後まで送信した申請も入っていますか</summary><p>公表では「主に申請を完了せずに中断したときのデータ等の一部」とされています。送信まで終えた申請が含まれないとは書かれていないため、このページでは「はっきりしない」として扱っています。</p></details>
+  <details><summary>マイナ保険証やマイナポータル本体は大丈夫ですか</summary><p>デジタル庁のFAQでは、マイナポータル本体とマイナンバーカードの健康保険証利用の仕組みへの不正アクセスはないと説明されています。ただし12月29日0時〜1月4日8時30分(予定)は年末年始の計画停止で、マイナポータル全体が使えません。</p></details>
+  <details><summary>止まっている申請はどうすればいいですか</summary><p>期限のある手続きは窓口や郵送で進めるよう案内されています。年内に役所が開いているのは多くの市区町村で12月28日(月)までです。手続きごとの乗りかえは <a href="../day067-myna-norikae/">Day 67 マイナポータルが止まっている間の 手続き乗りかえ帳</a> にまとめています。</p></details>
+  <details><summary>デジタル庁を名乗るメールが来たら</summary><p>本文のリンクや添付は開かず、マイナポータルは https://myna.go.jp/ を直接入力して開きます。デジタル庁は、メールや電話でパスワードやクレジットカード情報を求めることはないとしています。</p></details>
+</section>
+
+<section class="others">
+  <h2><span class="n">8</span>ほかの道具</h2>
+  <a href="../day067-myna-norikae/"><b>Day 67 マイナポータルが止まっている間の 手続き乗りかえ帳</b><br><span class="hint">転出届・児童手当・パスポートなど、止まっている手続きを窓口・郵送に乗りかえる。</span></a>
+  <a href="../day042-oya-denwa/"><b>Day 42 帰省のついでに 親の電話の守り 設定帳</b><br><span class="hint">年末年始に実家で、親のスマホと固定電話の迷惑電話・SMS対策をまとめて設定する。</span></a>
+  <a href="../day055-ksc-taisho/"><b>Day 55 全銀協の信用情報センター漏えい 自分は対象? 仕分け帳</b><br><span class="hint">12月のもう一つの漏えい。ネットで本人申告・開示をした人向け(12月26日で更新停止)。</span></a>
+  <a href="../day036-roei-kasane/"><b>Day 36 2026年の大型漏えい 重ね合わせ帳</b><br><span class="hint">今年ほかの漏えいでも名前が出ていないか、重ねて見る(11月時点の内容で更新停止)。</span></a>
+</section>
+
+<section id="sources">
+  <h2><span class="n">9</span>出典</h2>
+  <ol class="src">
+    <li><a href="https://www.digital.go.jp/press/20261225_01" rel="noopener">デジタル庁「マイナポータルを利用した電子申請システム及び法人設立等ワンストップサービスへの不正アクセスによる個人情報の漏えいの可能性について」(2026年12月25日)</a></li>
+    <li><a href="https://www.digital.go.jp/en/press/20261225_01/FAQ" rel="noopener">デジタル庁 同件のFAQ(英語版)</a></li>
+    <li><a href="https://digital.go.jp/speech/minister-261225-01" rel="noopener">デジタル庁 古川大臣記者会見(2026年12月25日)</a></li>
+    <li><a href="https://myna.go.jp/html/info/index.html" rel="noopener">マイナポータル 障害・メンテナンス(12月29日0:00〜1月4日8:30 全般停止)</a></li>
+    <li><a href="https://www.mhlw.go.jp/stf/newpage_78404.html" rel="noopener">厚生労働省「マイナポータルの一部機能の停止に伴う厚生労働省関係の手続等について」</a></li>
+    <li><a href="https://www.digital.go.jp/policies/mynumber_contact" rel="noopener">デジタル庁「マイナンバー制度に関するお問合せ」(フリーダイヤルの受付時間・年末年始)</a></li>
+    <li><a href="https://services.digital.go.jp/mynaportal/news/88492d419c2a902c4f27f" rel="noopener">デジタル庁「デジタル庁を騙った詐欺メールやマイナポータルを騙った偽サイトにご注意ください」</a></li>
+    <li><a href="https://www.nikkei.com/article/DGXZQOUA253Z60V21C26A2000000/" rel="noopener">日本経済新聞「マイナンバー含む30万人分情報漏洩か マイナポータル不正アクセス」</a></li>
+    <li><a href="https://news.web.nhk/newsweb/na/nd-20261225de97443" rel="noopener">NHK「マイナポータル 不正アクセス マイナンバー含む約30万人分の個人情報漏えいか」</a></li>
+    <li><a href="https://www.itmedia.co.jp/enterprise/articles/2612/25/news090.html" rel="noopener">ITmedia エンタープライズ「マイナポータル関連システムに不正アクセス、約30万人分漏えいか 中断した申請データなど」</a></li>
+    <li><a href="https://www.watch.impress.co.jp/docs/news/2168095.html" rel="noopener">Impress Watch「マイナポータルで個人情報漏えいの可能性、約30万人の住所など 一部マイナンバーも」</a></li>
+    <li><a href="https://k-tai.watch.impress.co.jp/docs/news/2167039.html" rel="noopener">ケータイ Watch「『マイナポータル』に不正アクセス、自治体への電子申請など停止 急ぎの手続きは窓口へ」</a></li>
+    <li><a href="https://www.techno-edge.net/article/2026/12/22/6103.html" rel="noopener">テクノエッジ「マイナポータルに不正アクセス、引越しやパスポートの申請を停止」</a></li>
+    <li><a href="https://www.sbbit.jp/article/cont1/189684" rel="noopener">ビジネス+IT「デジタル庁の電子申請に不正アクセス、約30万人分漏えいか」(問い合わせ先)</a></li>
+    <li><a href="https://piyolog.hatenadiary.jp/entry/2026/12/22/215554" rel="noopener">piyolog「マイナポータル関連システムへの不正アクセスについてまとめてみた」</a></li>
+  </ol>
+</section>
+
+<footer>
+  <p>このページはデジタル庁・マイナポータルとは関係のない個人の道具です。公表内容と報道をもとにした情報の整理で、法律や手続きの助言ではありません。対象かどうかの最終的な判断は、デジタル庁からの通知と公式の案内に従ってください。内容は2026年12月27日朝の時点のものです。</p>
+  <p><a href="../">毎日ひとつの小さな道具箱 の一覧へ</a></p>
+</footer>
+</div>
+<script>
+(function(){
+var $=function(id){return document.getElementById(id);};
+var KEY='day070-myna-roei';
+var st={};try{st=JSON.parse(localStorage.getItem(KEY)||'{}');}catch(e){st={};}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}}
+var CB=['i-num','i-bank','i-tel','i-mail','i-fam','i-corp'];
+function radio(n){var r=document.querySelector('input[name='+n+']:checked');return r?r.value:'';}
+function restore(){
+  ['used','stop'].forEach(function(n){if(st[n]){var r=document.querySelector('input[name='+n+'][value='+st[n]+']');if(r)r.checked=true;}});
+  CB.forEach(function(id){if(st[id])$(id).checked=true;});
+}
+function level(){
+  var u=radio('used'),s=radio('stop');
+  if(!u)return '';
+  if(u==='no')return 'c';
+  if(s==='yes'||s==='unsure')return 'a';
+  if(s==='no')return 'b';
+  return u==='unsure'?'b':'';
+}
+function render(){
+  st.used=radio('used');st.stop=radio('stop');CB.forEach(function(id){st[id]=$(id).checked;});save();
+  var lv=level(),v=$('verdict'),h='';
+  var it=['氏名','住所'];
+  if($('i-num').checked)it.push('マイナンバー');
+  if($('i-bank').checked)it.push('口座番号');
+  if($('i-tel').checked)it.push('電話番号');
+  if($('i-mail').checked)it.push('メールアドレス');
+  if($('i-fam').checked)it.push('家族の情報');
+  if($('i-corp').checked)it.push('会社の設立情報');
+  var chips='<div class="items">'+it.map(function(x){var hot=/マイナンバー|口座/.test(x);return '<span'+(hot?' class="hot"':'')+'>'+x+'</span>';}).join('')+'</div>';
+  if(lv==='a'){v.className='verdict v-a';h='<span class="stamp">入りうる</span><p>公表で中心とされている「途中でやめた申請」に当てはまります。漏れた可能性がある項目は、そのとき入力したものです。</p>'+chips+'<p>デジタル庁からの通知を待ちつつ、下の「やる順番」を年内に済ませてください。'+(radio('used')==='unsure'?'使ったかどうか覚えていない場合は、メールの受信箱を「マイナポータル」「申請」で検索すると手がかりが残っていることがあります。':'')+'</p>';}
+  else if(lv==='b'){v.className='verdict v-b';h='<span class="stamp">はっきりしない</span><p>'+(radio('used')==='unsure'?'使ったかどうかが分からない状態です。メールの受信箱を「マイナポータル」「申請」で検索すると、手がかりが残っていることがあります。':'最後まで送信した申請だけでも、公表では含まれないとは書かれていません。')+'</p>'+chips+'<p>通知が来るまでは「入りうる」と同じつもりで、偽の連絡への備えだけはしておくのが無難です。</p>';}
+  else if(lv==='c'){v.className='verdict v-c';h='<span class="stamp">今回の件では外れそう</span><p>マイナポータル本体と保険証の仕組みには不正アクセスはないと説明されています。電子申請を使っていなければ、今回のデータに入っている可能性は低いと考えられます。</p><p>ただし、この件を口実にした偽のメール・電話は誰にでも届きます。下の「見分け」と「家族に送る」は使ってください。</p>';}
+  else {v.className='verdict v-n';h='<p>Q2にも答えると、結果が出ます。</p>';}
+  v.innerHTML=h;
+  todo(lv);msg(lv);
+}
+var TODO=[
+  {id:'t-link',all:1,t:'<b>デジタル庁・マイナポータルを名乗る連絡のリンクは開かない</b>と決めておく。開くときは https://myna.go.jp/ を自分で入力する。'},
+  {id:'t-pw',need:'i-mail',t:'<b>マイナポータルで使ったメールアドレスのパスワード</b>を、ほかのサービスと使い回しているなら変える。'},
+  {id:'t-bank',need:'i-bank',t:'<b>振込先にした口座</b>を通帳か銀行アプリで見て、見覚えのない出入金がないか確かめる。銀行を名乗る電話は、カード裏面の番号にかけ直す。'},
+  {id:'t-num',need:'i-num',t:'<b>マイナンバーを電話・メールで聞かれても答えない</b>。通知が来て不正に使われる心配があるときは、番号を変えられるか市区町村に相談する。'},
+  {id:'t-tel',need:'i-tel',t:'<b>知らない番号からの「デジタル庁」「役所」の電話</b>は一度切って、公式サイトで調べた番号にかけ直す。'},
+  {id:'t-fam',need:'i-fam',t:'<b>申請に名前を書いた家族</b>(子ども・親)にも、偽の連絡に気をつけるよう伝える(6の文面)。'},
+  {id:'t-corp',need:'i-corp',t:'<b>会社の設立情報</b>を入れた人は、取引先を装った「振込先が変わりました」のメールに、年末の支払いの前に気をつける。'},
+  {id:'t-call',lv:'ab',t:'<b>聞きたいことがあれば28日(月)20時までに電話</b>(0120-95-0178)。29日〜1月3日はマイナポータルなどの案内が休み。'},
+  {id:'t-pending',lv:'ab',t:'<b>止まったままの申請</b>(転出届・児童手当など)に期限があるなら、役所が開いている28日までか、1月4日以降に窓口・郵送で(Day 67)。'},
+  {id:'t-wait',lv:'ab',t:'<b>通知を待つ</b>。届いたら、その文面にあるリンクではなく、デジタル庁の公式サイトで同じ案内が出ているかを確かめてから動く。'},
+  {id:'t-share',all:1,t:'<b>親・家族に一言送る</b>(6の文面)。年末年始の帰省のときに、親のスマホの迷惑SMSの設定もいっしょに(Day 42)。'}
+];
+function todo(lv){
+  var ol=$('todolist'),h='';
+  TODO.forEach(function(t){
+    var show=t.all||(t.need&&$(t.need).checked&&lv!=='c')||(t.lv&&lv&&t.lv.indexOf(lv)>=0);
+    if(!show)return;
+    var c=st[t.id]?' checked':'';
+    h+='<li class="'+(st[t.id]?'done':'')+'"><label><input type="checkbox" data-t="'+t.id+'"'+c+'> '+t.t+'</label></li>';
+  });
+  ol.innerHTML=h;
+  Array.prototype.forEach.call(ol.querySelectorAll('input[data-t]'),function(c){c.addEventListener('change',function(){st[c.getAttribute('data-t')]=c.checked;save();todo(level());});});
+}
+var DAYS=[
+  ['2026-12-26','土',1,'9:30〜17:30',0,'電子申請は停止中'],
+  ['2026-12-27','日',1,'9:30〜17:30',0,'電子申請は停止中'],
+  ['2026-12-28','月',1,'9:30〜20:00',1,'年内最後の開庁日(多くの市区町村)'],
+  ['2026-12-29','火',0,'休み',0,'0時から全体停止'],
+  ['2026-12-30','水',0,'休み',0,'全体停止'],
+  ['2026-12-31','木',0,'休み',0,'全体停止'],
+  ['2027-01-01','金',0,'休み',0,'全体停止'],
+  ['2027-01-02','土',0,'休み',0,'全体停止'],
+  ['2027-01-03','日',0,'休み',0,'全体停止'],
+  ['2027-01-04','月',1,'9:30〜20:00',1,'8時30分に再開予定(電子申請は1月中の復旧目標)'],
+  ['2027-01-05','火',1,'9:30〜20:00',1,'電子申請の再開は未定']
+];
+function cal(){
+  var now=new Date(),y=now.getFullYear(),m=('0'+(now.getMonth()+1)).slice(-2),d=('0'+now.getDate()).slice(-2),today=y+'-'+m+'-'+d,h='';
+  DAYS.forEach(function(x){
+    var stop=x[2]===0;
+    h+='<div class="day'+(stop?' stop':'')+(x[0]===today?' today':'')+'"><span class="d">'+Number(x[0].slice(5,7))+'/'+Number(x[0].slice(8))+' <span class="w">'+x[1]+'</span></span>'+
+      '<span class="tag '+(x[2]?'ok':'ng')+'">電話 '+x[3]+'</span>'+
+      '<span class="tag '+(x[4]?'ok':'ng')+'">役所 '+(x[4]?'開庁':'休み')+'</span>'+
+      '<span class="tag">ポータル: '+x[5]+'</span></div>';
+  });
+  $('cal').innerHTML=h;
+  var n='';
+  if(today<='2026-12-28')n='電話で聞けるのは、残り '+(today==='2026-12-28'?'今日(28日)だけ':(today==='2026-12-27'?'今日(27日)と28日':'27日・28日'))+'です(マイナポータルなどの案内)。';
+  else if(today<='2027-01-03')n='いまはマイナポータル全体の計画停止中で、電話の案内も休みです。「再開したのでログインして確認を」という連絡は、まず疑ってください。';
+  else n='マイナポータルは1月4日8時30分に再開予定でした。電子申請の再開は、デジタル庁とマイナポータルの公式のお知らせで確かめてください。';
+  $('calnote').textContent=n;
+}
+var RULES=[
+  {re:/https?:\/\/|www\.|\.(com|net|top|xyz|info|cn|shop|site|online)\b|bit\.ly|短縮/i,c:'r',t:'リンクがあります。本物の通知でも、リンクからは開かず https://myna.go.jp/ を自分で入力して確かめてください。'},
+  {re:/パスワード|暗証番号|カード番号|セキュリティコード|有効期限|PIN/i,c:'r',t:'パスワード・暗証番号・カード情報を求めています。デジタル庁はメールや電話でパスワードやクレジットカード情報を求めないとしています。'},
+  {re:/補償|見舞金|返金|返還|給付|還付|ポイント|謝罪金|お詫び金|受け取り/,c:'r',t:'お金を受け取れるという話です。通知の方法や内容はまだ公表されていません。お金の話から始まる連絡は詐欺の定番です。'},
+  {re:/至急|本日中|今日中|24時間以内|48時間|期限内|停止され|凍結|失効|無効にな|ただちに/,c:'y',t:'急がせる言い回しがあります。焦らせて考える時間を奪うのは、偽の連絡の典型です。'},
+  {re:/マイナンバー(を|の)?(入力|送信|教え|記入|登録|確認のため)|個人番号(を|の)?(入力|教え)/,c:'r',t:'マイナンバーの入力・回答を求めています。電話やメールで答えないでください。'},
+  {re:/口座|振込|振り込|ATM|キャッシュカード|ネットバンキング/,c:'y',t:'口座・振込の話が出ています。銀行を名乗るなら、カード裏面の番号にかけ直して確かめてください。'},
+  {re:/再開|復旧|ログインして|ログインし|再登録|再設定|本人確認(を|が)必要/,c:'y',t:'「再開」「ログインして確認」などの誘導があります。12月29日0時〜1月4日8時30分(予定)はマイナポータル全体が止まっています。公式のお知らせと日付を照らしてください。'},
+  {re:/添付|ファイル|\.zip|\.exe|ダウンロード|アプリ(を|の)?(入れ|インストール)/i,c:'r',t:'添付・ダウンロード・アプリの導入を求めています。開かないでください。'},
+  {re:/LINE(で|に)(友だち|追加|登録)|LINE ?ID|QRコード/,c:'r',t:'LINEの友だち追加やQRコードへの誘導があります。公的機関の通知で個人のLINEに誘うことはまず考えられません。'}
+];
+function check(){
+  var s=$('msgin').value,ul=$('flags'),h='',hit=0;
+  if(!s.trim()){ul.innerHTML='';return;}
+  RULES.forEach(function(r){if(r.re.test(s)){h+='<li class="'+r.c+'">'+r.t+'</li>';hit++;}});
+  var tels=s.match(/0\d{1,4}[-‐ー−\s]?\d{1,4}[-‐ー−\s]?\d{3,4}/g)||[];
+  var other=tels.filter(function(t){return t.replace(/\D/g,'')!=='0120950178';});
+  if(other.length){h+='<li class="y">電話番号('+other.slice(0,3).join('、').replace(/[<>&]/g,'')+')が書かれています。かけるなら、公式サイトで確かめた番号に。マイナンバー総合フリーダイヤルは 0120-95-0178 です。</li>';hit++;}
+  if(!hit)h='<li class="g">気になる言い回しは見つかりませんでした。それでも、リンクからではなく公式サイトから確かめてください。</li>';
+  ul.innerHTML=h;
+}
+function msg(lv){
+  var L=[];
+  L.push('マイナポータルの電子申請(役所へのオンライン申請)で、約30万人分の個人情報が漏れた可能性があると、12月25日にデジタル庁が発表したよ。');
+  L.push('主に「途中でやめた申請」のデータ。対象の人には、これから順番に知らせが来るらしい。');
+  L.push('');
+  L.push('・「補償」「見舞金」「本日中に登録」みたいなメール・SMSが来ても、リンクは開かないで');
+  L.push('・デジタル庁はメールや電話でパスワードやカード番号を聞かないって');
+  L.push('・マイナンバーや口座番号を電話で聞かれても答えない');
+  L.push('・12/29〜1/4の朝までマイナポータルは全部止まる。「再開したのでログインを」は疑って');
+  L.push('・困ったら一緒に調べるから、まず連絡して');
+  L.push('');
+  L.push('確かめ表: '+location.href.split('#')[0]);
+  $('famsg').value=L.join('\n');
+}
+document.querySelectorAll('input[name=used],input[name=stop]').forEach(function(r){r.addEventListener('change',render);});
+CB.forEach(function(id){$(id).addEventListener('change',render);});
+$('b-check').addEventListener('click',check);
+$('b-clear').addEventListener('click',function(){$('msgin').value='';$('flags').innerHTML='';});
+$('b-copy').addEventListener('click',function(){
+  var t=$('famsg').value;
+  (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){$('copied').textContent='コピーしました。';},function(){$('famsg').select();document.execCommand('copy');$('copied').textContent='コピーしました。';});
+});
+$('b-line').addEventListener('click',function(){window.open('https://line.me/R/share?text='+encodeURIComponent($('famsg').value),'_blank','noopener');});
+$('b-x').addEventListener('click',function(){window.open('https://x.com/intent/post?text='+encodeURIComponent('マイナポータル電子申請の漏えい(約30万人)、自分は入りうる?を3段階で仕分け。12/29〜1/4朝の全体停止と、届いたメールの見分けつき')+'&url='+encodeURIComponent(location.href.split('#')[0]),'_blank','noopener');});
+$('b-print').addEventListener('click',function(){window.print();});
+restore();cal();render();
+})();
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "59431ea6e48b47b49215d824ddbbe573"}'></script><!-- End Cloudflare Web Analytics -->
+</body></html>
