@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>お年玉をこどもNISAに 積み立てたら いくらになる? 身長計で見る試算帳 2027</title>
-<meta name="description" content="2027年1月に始まるこどもNISA(0〜17歳、年60万円・総額600万円、買い付けは積立のみ)。子どもの生年月日、毎月の積立額、お年玉から回す額を入れると、使える年数、12歳以降で払い出せるようになる年、大人のNISAに移る年、元本の合計、仮の利回り0%・3%・5%での試算を年ごとに並べます。">
+<meta name="description" content="2027年1月に始まるこどもNISA(0〜17歳、年60万円・総額600万円、買い付けは積立のみ)。子どもの生年月日、毎月の積立額(児童手当の額もボタンで入る)、お年玉から回す額を入れると、使える年数、12歳以降で払い出せるようになる年、大人のNISAに移る年、元本の合計、仮の利回り0%・3%・5%での試算を年ごとに並べます。">
 <link rel="canonical" href="https://alternativestudio2021-collab.github.io/daily-launch-sites/day071-kodomo-nisa-otoshidama/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="お年玉をこどもNISAに 積み立てたら いくらになる? 試算帳 2027">
@@ -91,6 +91,7 @@ footer{font-size:13px;color:var(--sub);margin-top:24px}
 {"@type":"Question","name":"こどもNISAはいつから、何歳まで使えますか?","acceptedAnswer":{"@type":"Answer","text":"2027年1月に始まります。その年の1月1日時点で18歳未満(0〜17歳)が対象で、1月1日時点で18歳になる年から大人のNISAに自動で移ります。"}},
 {"@type":"Question","name":"お年玉をまとめて一度に入れられますか?","acceptedAnswer":{"@type":"Answer","text":"買い付けは積立に限られ、年初の一括買い付けは認められないと解説されています。お年玉は12か月に分けて毎月の積立額に足す形で考えると上限の判断がしやすくなります。ボーナス月の設定などの扱いは金融機関ごとに確かめてください。"}},
 {"@type":"Question","name":"上限はいくらですか?","acceptedAnswer":{"@type":"Answer","text":"年間60万円(月にならすと5万円)、非課税で持てる額は買った額の合計で600万円です。成人後のNISAの総枠1,800万円に上乗せはされません。"}},
+{"@type":"Question","name":"児童手当をそのまま積み立てに回せますか?","acceptedAnswer":{"@type":"Answer","text":"児童手当は2024年10月分から、3歳未満が月1万5千円、3歳から高校生年代までが月1万円(第3子以降は月3万円)で、偶数月に前の2か月分が振り込まれます。こどもNISAは毎月の積立なので、2か月分を毎月に割って積み立てる形になります。"}},
 {"@type":"Question","name":"途中で引き出せますか?","acceptedAnswer":{"@type":"Answer","text":"その年の3月31日時点で12歳となる年(多くは中学入学の年)以降、子の教育費・生活費に充てる場合に、子の同意書面を添えて親権者等が申し出ると払い出せる仕組みです。それより前は災害など限られた理由のときだけで、その場合は全部の払い出しになると解説されています。"}}
 ]}
 </script>
@@ -131,7 +132,7 @@ footer{font-size:13px;color:var(--sub);margin-top:24px}
     <div>
       <label for="monthly">親などから毎月積み立てる額(円)</label>
       <input type="number" id="monthly" value="10000" min="0" max="50000" step="1000" inputmode="numeric">
-      <div class="chips noprint"><button type="button" data-m="5000">5,000</button><button type="button" data-m="10000">1万</button><button type="button" data-m="20000">2万</button><button type="button" data-m="33333">3.3万</button><button type="button" data-m="50000">5万(上限)</button></div>
+      <div class="chips noprint"><button type="button" data-m="10000" title="3歳〜高校生年代の児童手当(第1・2子)と同じ額">児童手当ぶん 1万</button><button type="button" data-m="15000" title="3歳未満の児童手当(第1・2子)と同じ額">児童手当ぶん 1.5万</button><button type="button" data-m="5000">5,000</button><button type="button" data-m="20000">2万</button><button type="button" data-m="33333">3.3万</button><button type="button" data-m="50000">5万(上限)</button></div>
     </div>
     <div>
       <label for="otoshi">毎年のお年玉のうち 積立に回す額(円/年)</label>
@@ -196,6 +197,7 @@ footer{font-size:13px;color:var(--sub);margin-top:24px}
   <details><summary>お年玉をまとめて一度に入れられますか?</summary><p>買い付けは積立に限られ、年初の一括買い付けは認められないと大和総研の解説にあります。このページではお年玉を12か月に分けて毎月の額に足して計算しています。ボーナス月の設定などの扱いは金融機関ごとに確かめてください。</p></details>
   <details><summary>上限はいくらですか?</summary><p>年間60万円(月にならすと5万円)、非課税で持てる額は買った額の合計で600万円です。毎月5万円なら10年で600万円に届きます。成人後の総枠1,800万円に上乗せはされません。</p></details>
   <details><summary>途中で引き出せますか?</summary><p>その年の3月31日時点で12歳となる年(多くは中学入学の年)以降、子の教育費・生活費に充てる場合に、子の同意書面を添えて親権者等が申し出ると払い出せる仕組みです。それより前は災害など限られた理由のときだけで、その場合は全部の払い出しになると解説されています。決まりに反する払い出しは課税の対象になります。</p></details>
+  <details><summary>児童手当をそのまま積み立てに回せますか?</summary><p>児童手当は2024年10月分から、3歳未満が月1万5千円、3歳から高校生年代までが月1万円(第3子以降は月3万円)で、偶数月に前の2か月分がまとめて振り込まれます。こどもNISAは毎月の積立なので、振り込まれた2か月分を毎月に割って積み立てる形になります。上の「児童手当ぶん」のボタンで月の額を入れられます。3歳の誕生月の翌月から額が下がるので、試算は1万円で見ておくと控えめです。</p></details>
   <details><summary>この試算で「増える」と言えますか?</summary><p>言えません。投資信託は値下がりもします。0%の列が「入れた額そのもの」で、ほかの列は置いた利回りが毎年続いた場合の計算です。商品選びや運用の判断は、金融機関の資料を読んでご自身で行ってください。</p></details>
 </section>
 
@@ -226,6 +228,7 @@ footer{font-size:13px;color:var(--sub);margin-top:24px}
     <li><a href="https://www.dir.co.jp/report/research/law-research/tax/20260526_025774.pdf">大和総研 税制のレポート(2026年5月)</a></li>
     <li><a href="https://info.monex.co.jp/nisa/kodomo-nisa/outline/index.html">マネックス証券 こどもNISAの概要(1月1日時点の年齢、18歳での移行)</a></li>
     <li><a href="https://go.sbisec.co.jp/media/report/nisa_dojo/nisa_dojo_260924.html">SBI証券 こどもNISAのQ&A</a></li>
+    <li><a href="https://www.cfa.go.jp/policies/kokoseido/jidouteate/">こども家庭庁 児童手当制度のご案内(支給額・支給月)</a></li>
     <li><a href="https://www.sbisec.co.jp/contents/lp/2026/otoushidama.html">SBI証券 お年玉の調査(2026年)</a></li>
     <li><a href="https://www.rakuten-sec.co.jp/web/info/info20260911-02.html">楽天証券 こどもNISA口座の受付開始(2026年10月1日)</a></li>
     <li><a href="https://www.watch.impress.co.jp/docs/news/2140602.html">Impress Watch こどもNISAの事前受付</a></li>
