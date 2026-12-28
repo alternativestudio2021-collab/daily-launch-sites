@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>年末年始 止まるネットの掲示板 2026-27 銀行アプリ・ATM・電気料金・マイナポータルの停止時間を重ねて見る</title>
+<meta name="description" content="2026年12月28日〜2027年1月4日に止まるネットのサービス(マイナポータル、e-Tax、ゆうちょ銀行のATM・振込、福岡銀行・荘内銀行などのアプリ、東北電力の料金確認、QUOカードのオンラインストアほか)を、使うものだけ選んで1枚の時刻表に重ねます。いま止まっているか、あと何時間で止まるか、止まる前に済ませることを表示。自分のサービスも追加できます。">
+<link rel="canonical" href="https://alternativestudio2021-collab.github.io/daily-launch-sites/day072-tomaru-keijiban/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="年末年始 止まるネットの掲示板 2026-27">
+<meta property="og:description" content="銀行アプリ・ATM・振込、電気料金の確認、マイナポータル、e-Tax…。使うものを選ぶと、年末年始に止まる時間を1枚の時刻表に重ね、いま止まっているかと、止まる前にやることを出します。">
+<meta property="og:url" content="https://alternativestudio2021-collab.github.io/daily-launch-sites/day072-tomaru-keijiban/">
+<meta property="og:site_name" content="毎日ひとつの小さな道具箱">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&family=M+PLUS+1p:wght@400;700&display=swap">
+<style>
+:root{
+  --bg:#e9e6df; --paper:#fbfaf6; --ink:#1d1f24; --sub:#5d6068; --line:#d3cfc4;
+  --board:#14181f; --board2:#1d232d; --led:#ffb53b; --ledg:#5fe08a; --ledr:#ff5b4a; --ledw:#e9eef5; --dim:#6e7888;
+  --accent:#1f5fa8; --warn:#a3361f; --warn-soft:#f6e0d8; --ok-soft:#e1efe3;
+  --f:"M PLUS 1p","Hiragino Sans","Noto Sans JP",sans-serif; --dot:"DotGothic16","Osaka-Mono",monospace;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0e1014; --paper:#171a20; --ink:#e7e9ee; --sub:#a1a7b3; --line:#2c313b;
+  --accent:#8ab8f0; --warn:#f2a083; --warn-soft:#3a1d14; --ok-soft:#15291b; color-scheme:dark}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f);line-height:1.8;font-size:16px}
+a{color:var(--accent)}
+.wrap{max-width:960px;margin:0 auto;padding:0 14px 64px}
+.crumb{font-size:13px;color:var(--sub);padding-top:14px}.crumb a{color:inherit}
+h1{font-family:var(--dot);font-weight:400;font-size:clamp(24px,5vw,38px);line-height:1.35;margin:14px 0 6px;letter-spacing:.02em}
+h1 small{display:block;font-size:.5em;color:var(--sub);font-family:var(--f)}
+.lead{margin:0 0 14px}
+.asof{display:inline-block;font-size:13px;background:var(--warn-soft);color:var(--warn);padding:2px 10px;border-radius:3px}
+h2{font-size:20px;margin:34px 0 10px;padding-left:10px;border-left:6px solid var(--led)}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin:12px 0}
+/* 掲示板 */
+.board{background:var(--board);color:var(--ledw);border-radius:10px;padding:14px 14px 10px;box-shadow:inset 0 0 0 3px #2a313c,0 6px 18px rgba(0,0,0,.25);margin:16px 0}
+.bhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px;border-bottom:1px dashed #3a4350;padding-bottom:8px;margin-bottom:6px}
+.bhead .clock{font-family:var(--dot);font-size:clamp(22px,5vw,32px);color:var(--led);letter-spacing:.06em}
+.bhead .lbl{font-size:12px;color:var(--dim)}
+.brow{display:grid;grid-template-columns:96px 1fr;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid #232a35;font-family:var(--dot)}
+.brow:last-child{border-bottom:0}
+.st{font-size:14px;text-align:center;padding:2px 4px;border:1px solid currentColor;border-radius:3px}
+.st.r{color:var(--ledr)}.st.a{color:var(--led)}.st.g{color:var(--ledg)}.st.w{color:var(--dim)}
+.bname{font-size:16px;line-height:1.45}
+.bname .sub{display:block;font-size:13px;color:#9aa6b6}
+.bempty{font-family:var(--dot);color:var(--dim);padding:12px 0}
+.peek{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;font-size:13px;color:#b8c2d0}
+.peek input{font:inherit;background:var(--board2);color:var(--ledw);border:1px solid #3a4350;border-radius:4px;padding:4px 6px}
+.peek button{font:inherit;background:transparent;color:var(--led);border:1px solid var(--led);border-radius:4px;padding:3px 10px;cursor:pointer}
+/* 選択 */
+.cat{margin:10px 0 4px;font-weight:700;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:5px 12px;font-size:14px;cursor:pointer;user-select:none}
+.chip input{accent-color:var(--accent)}
+.chip.on{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.chip .k{font-size:11px;color:var(--sub);border:1px solid var(--line);border-radius:3px;padding:0 4px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.btn{font:inherit;font-size:14px;border:1px solid var(--accent);color:var(--accent);background:transparent;border-radius:6px;padding:6px 12px;cursor:pointer;text-decoration:none}
+.btn.fill{background:var(--accent);color:#fff}
+/* 時刻表 */
+.tl{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:8px;background:var(--paper)}
+.tlin{position:relative;min-width:760px;padding:28px 10px 8px 170px}
+.tday{position:absolute;top:0;height:100%;border-left:1px solid var(--line);font-size:12px;color:var(--sub);padding-left:3px;white-space:nowrap}
+.tday.h{background:rgba(163,54,31,.05)}
+.trow{position:relative;height:34px;border-top:1px dotted var(--line)}
+.tlab{position:absolute;left:-162px;width:156px;top:3px;font-size:12.5px;line-height:1.3;overflow:hidden;max-height:32px}
+.bar{position:absolute;top:8px;height:18px;border-radius:3px;background:var(--ledr);opacity:.85}
+.bar.open{background:repeating-linear-gradient(45deg,var(--ledr) 0 6px,rgba(255,91,74,.35) 6px 12px)}
+.bar.mine{background:var(--led)}
+.nowline{position:absolute;top:22px;bottom:0;width:2px;background:var(--accent);z-index:2}
+
+.legend{font-size:13px;color:var(--sub);margin:6px 2px}
+.legend i{display:inline-block;width:18px;height:10px;border-radius:2px;margin:0 4px 0 10px;vertical-align:middle}
+/* 詳細 */
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+th{font-size:13px;color:var(--sub);font-weight:400}
+.kind{font-size:11px;border-radius:3px;padding:1px 5px;white-space:nowrap}
+.kind.o{background:var(--ok-soft)}.kind.n{background:#e7eaf3;color:#33415a}.kind.m{background:var(--warn-soft);color:var(--warn)}
+@media (prefers-color-scheme:dark){.kind.n{background:#1f2735;color:#c5d0e3}}
+.todo label{display:flex;gap:8px;align-items:flex-start;padding:6px 0;border-bottom:1px dotted var(--line)}
+.todo input{margin-top:6px;accent-color:var(--accent)}
+.todo .when{font-size:12px;color:var(--warn);display:block}
+form.add{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:8px;align-items:end}
+form.add label{font-size:13px;color:var(--sub);display:flex;flex-direction:column}
+form.add input{font:inherit;font-size:15px;padding:6px;border:1px solid var(--line);border-radius:5px;background:var(--paper);color:var(--ink)}
+@media (max-width:640px){form.add{grid-template-columns:1fr}}
+.mine-list li{margin:4px 0}
+.mine-list button{font-size:12px;margin-left:6px}
+.note{font-size:14px;color:var(--sub)}
+.warnbox{border-left:5px solid var(--warn);background:var(--warn-soft);padding:10px 14px;border-radius:4px;margin:12px 0}
+details{border-bottom:1px solid var(--line);padding:8px 0}
+summary{cursor:pointer;font-weight:700}
+ol.src{font-size:13px;padding-left:20px;word-break:break-all}
+.others a{display:block;margin:4px 0}
+footer{font-size:13px;color:var(--sub);margin-top:28px;border-top:1px solid var(--line);padding-top:12px}
+@media print{.noprint,.tools,.peek{display:none!important}body{background:#fff}.board{box-shadow:none}}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"マイナポータルは年末年始いつからいつまで止まりますか?","acceptedAnswer":{"@type":"Answer","text":"厚生労働省の12月25日の案内では、2026年12月29日0時から2027年1月4日8時30分まで(予定)計画的に停止します。この間はマイナ保険証の初回利用登録なども使えません。医療機関でのマイナ保険証による資格確認は、この件の影響はないとされています。"}},
+{"@type":"Question","name":"ゆうちょ銀行のATMは大晦日から元日にかけて使えますか?","acceptedAnswer":{"@type":"Answer","text":"ゆうちょ銀行の案内をまとめた記事では、小型ATMを除き12月31日21時から1月1日7時まで停止し、1月1日〜3日はホリデーサービス実施ATMで預け入れ・払い戻しができるとされています。駅や商業施設のATMは手数料がかかる場合があります。最終的な時刻はゆうちょ銀行の公式ページで確かめてください。"}},
+{"@type":"Question","name":"銀行アプリが止まっている間に振込はできますか?","acceptedAnswer":{"@type":"Answer","text":"アプリが止まっている間は操作できません。動いている銀行でも、他行あての振込は年末年始の休業日には予約扱いになり、相手の口座に入るのは1月4日(月)以降が一般的です。福岡銀行では他行あての即時入金は1月4日8時30分からと報じられています。急ぎの振込は12月30日(水)の銀行の営業時間内に済ませるのが確実です。"}},
+{"@type":"Question","name":"なぜ年末年始にサービスを止める会社や自治体が増えているのですか?","acceptedAnswer":{"@type":"Answer","text":"休暇中は管理者が少なく、不正アクセスがあったときの対応が遅れやすいためです。国家サイバー統括室とIPAは12月17日、不要不急のシステムを一時的に止めることも選択肢の一つとする注意喚起を出しました。福岡銀行のように新しいシステムへの移行で止める例もあります。"}},
+{"@type":"Question","name":"「サービス再開」「停止のお知らせ」というSMSやメールが届いたら?","acceptedAnswer":{"@type":"Answer","text":"本文のリンクは開かず、公式アプリや自分で登録したブックマークから確かめてください。停止や再開の話題に合わせて、ログイン情報やカード番号を入力させる偽の連絡が出ることがあります。"}}
+]}
+</script>
+</head><body>
+<div class="wrap">
+<div class="crumb noprint"><a href="../">毎日ひとつの小さな道具箱</a> / Day 72</div>
+
+<h1>年末年始 止まるネットの掲示板 2026-27<small>銀行アプリ・ATM・電気料金・マイナポータル… 使うものだけ重ねて見る</small></h1>
+<p class="lead">この年末年始は、不正アクセスへの備えやシステムの切り替えで、ネットのサービスを決まった時間だけ止めるところが続いています。使うものを選ぶと、止まる時間を1枚の時刻表に重ね、<b>いま止まっているか、あと何時間で止まるか、止まる前に済ませること</b>を出します。表にないサービスも自分で足せます。</p>
+<p><span class="asof">掲載の時刻は2026年12月29日朝に確かめた各社の発表・報道によります。予定は変わることがあります</span></p>
+
+<div class="board" aria-live="polite">
+  <div class="bhead"><span class="clock" id="clock">--/-- --:--</span><span class="lbl" id="boardlbl">選んだサービスの いまの状態</span></div>
+  <div id="rows"></div>
+  <div class="peek">
+    <span>ほかの時刻で見る</span><input type="datetime-local" id="peek" min="2026-12-28T00:00" max="2027-01-06T00:00" step="900">
+    <button type="button" id="peekNow">いまに戻す</button>
+  </div>
+</div>
+
+<h2>1. 使うものを選ぶ</h2>
+<div class="card" id="pick"></div>
+<div class="tools noprint">
+  <button class="btn" type="button" id="all">全部えらぶ</button>
+  <button class="btn" type="button" id="none">はずす</button>
+  <button class="btn" type="button" onclick="window.print()">印刷する</button>
+</div>
+
+<h2>2. 時刻表に重ねる(12/28〜1/5)</h2>
+<div class="tl"><div class="tlin" id="tl"></div></div>
+<p class="legend"><i style="background:var(--ledr)"></i>止まる時間<i style="background:repeating-linear-gradient(45deg,var(--ledr) 0 6px,rgba(255,91,74,.35) 6px 12px)"></i>止まったまま・再開未定<i style="background:var(--led)"></i>自分で足したもの<i style="background:var(--accent);width:3px"></i>いま<span style="margin-left:10px">薄い赤の背景は銀行の休業日(12/31〜1/3)</span></p>
+
+<h2>3. 止まる前に済ませること</h2>
+<div class="card todo" id="todo"></div>
+<p class="note">チェックはこの端末の中にだけ残ります。</p>
+
+<h2>4. 表にないサービスを足す</h2>
+<div class="card">
+<form class="add" id="addf">
+  <label>名前<input id="an" required maxlength="40" placeholder="例: 会社の勤怠システム"></label>
+  <label>止まり始め<input id="as" type="datetime-local" required value="2026-12-29T18:00"></label>
+  <label>戻る<input id="ae" type="datetime-local" required value="2027-01-04T09:00"></label>
+  <button class="btn fill" type="submit">足す</button>
+</form>
+<ul class="mine-list" id="mine"></ul>
+<p class="note">自分のサービスの停止時間は、そのサービスのお知らせ欄やアプリの通知で確かめて入れてください。入れたものはこの端末にだけ保存されます。</p>
+</div>
+
+<h2>5. 家族に送る</h2>
+<div class="card">
+<p class="note" style="margin-top:0">選んだサービスの止まる時間を、そのまま送れる文にします。</p>
+<textarea id="share" rows="7" style="width:100%;font:inherit;font-size:14px;padding:8px;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink)" readonly></textarea>
+<div class="tools">
+  <button class="btn fill" type="button" id="copy">文をコピー</button>
+  <a class="btn" id="line" target="_blank" rel="noopener">LINEで送る</a>
+  <a class="btn" id="xpost" target="_blank" rel="noopener">Xに投稿</a>
+</div>
+</div>
+
+<h2>6. 一覧と出どころ</h2>
+<p class="note"><span class="kind o">公式</span> 運営元の発表 <span class="kind n">報道</span> 新聞・ニュースサイト <span class="kind m">まとめ</span> 公式発表をもとにした解説記事(念のため公式で確かめてください)</p>
+<div class="card" style="overflow-x:auto"><table id="list"><thead><tr><th>サービス</th><th>止まる時間</th><th>メモ</th><th>出どころ</th></tr></thead><tbody></tbody></table></div>
+
+<div class="warnbox"><b>「停止」「再開」をうたう連絡に注意。</b>停止や再開の話題に合わせて、ログイン画面に見せかけたSMSやメールが届くことがあります。本文のリンクは開かず、公式アプリか、自分で登録したブックマークから確かめてください。東北電力も、復旧を装った連絡に注意するよう案内しています。</div>
+
+<h2>よくある質問</h2>
+<details><summary>マイナポータルは年末年始いつからいつまで止まりますか?</summary><p>厚生労働省の12月25日の案内では、2026年12月29日0時から2027年1月4日8時30分まで(予定)です。マイナ保険証の初回利用登録なども使えません。医療機関でのマイナ保険証による資格確認には、この件の影響はないとされています。止まっている間の手続きの代わり方は <a href="../day067-myna-norikae/">Day 67 の乗りかえ帳</a> にまとめています。</p></details>
+<details><summary>ゆうちょ銀行のATMは大晦日から元日にかけて使えますか?</summary><p>小型ATMを除き、12月31日21時から1月1日7時まで止まります。1月1日〜3日はホリデーサービス実施ATMで預け入れ・払い戻しができますが、駅や商業施設のATMは手数料がかかる場合があります。</p></details>
+<details><summary>銀行アプリが止まっている間に振込はできますか?</summary><p>止まっている間は操作できません。動いている銀行でも、他行あての振込は休業日には予約扱いになり、入金は1月4日(月)以降が一般的です。急ぎの振込は12月30日(水)の営業時間内に済ませるのが確実です。</p></details>
+<details><summary>なぜ年末年始にサービスを止めるところが増えているのですか?</summary><p>休暇中は管理者が少なく、不正アクセスがあったときの対応が遅れやすいからです。国家サイバー統括室とIPAは12月17日、不要不急のシステムを一時的に止めることも選択肢の一つとする注意喚起を出しました。福岡銀行のように新しいシステムへの移行で止める例や、荘内銀行・北都銀行のように1月1日の合併(フィデア銀行)に合わせて止める例もあります。</p></details>
+<details><summary>表に自分の銀行や電力会社がありません。</summary><p>この表は、時刻まで確かめられたものだけを載せています。載っていないところも、深夜や1月1日〜3日に止まることがあります。「4. 表にないサービスを足す」に、そのサービスのお知らせ欄で確かめた時刻を入れると、同じ時刻表に重ねられます。</p></details>
+
+<h2>ほかの道具</h2>
+<div class="card others">
+  <a href="../day067-myna-norikae/">Day 67 マイナポータルが止まっている間の 手続き乗りかえ帳</a>
+  <a href="../day070-myna-roei/">Day 70 マイナポータル電子申請の漏えい 自分は入りうる?</a>
+  <a href="../day069-touketsu-rusu/">Day 69 家を空ける前の 凍結じまい帳</a>
+  <a href="../day068-otoshidama-shinsatsu/">Day 68 お年玉 合計いくら・新札は何枚? 両替の段取り帳</a>
+</div>
+
+<h2>出典</h2>
+<ol class="src" id="src"></ol>
+
+<footer>このページは各社・各機関の発表と報道をまとめた情報提供で、掲載したどの会社・機関とも関係はありません。時刻は予定で、延長や変更があります。実際に使う前に、それぞれの公式のお知らせで確かめてください。<br>2026年12月29日 公開 · <a href="../">毎日ひとつの小さな道具箱</a></footer>
+</div>
+
+<script>
+(function(){
+var J='+09:00';
+function D(s){return new Date(s+J);}
+var SVC=[
+ {id:'myna',cat:'役所・行政',name:'マイナポータル(全体)',p:[['2026-12-29T00:00','2027-01-04T08:30']],k:'o',memo:'マイナ保険証の初回利用登録なども止まる。医療機関での資格確認には影響なし(厚労省)。',src:'https://www.mhlw.go.jp/stf/newpage_78404.html',sl:'厚生労働省(12/25)',todo:'マイナポータルで要る証明や通知は1月4日8時30分以降に。年内の手続きは役所の窓口か郵送で(Day 67)'},
+ {id:'etax',cat:'役所・行政',name:'e-Tax',p:[['2026-12-29T00:00','2027-01-04T08:30']],k:'m',memo:'12/29〜1/3は終日メンテナンス。1/4の再開時刻は公式の利用可能時間カレンダーで確認を(表は8時30分で仮置き)。',src:'https://curythm.com/blog/nenmatsu-nenshi-zeimusho/',sl:'解説記事(公式カレンダーをもとに)',src2:'https://www.e-tax.nta.go.jp/',sl2:'e-Tax 利用可能時間',todo:'e-Taxでの送信・電子納税は1月4日以降に'},
+ {id:'yatm',cat:'銀行・ATM',name:'ゆうちょ銀行 ATM(小型ATMを除く)',p:[['2026-12-31T21:00','2027-01-01T07:00']],k:'m',memo:'1/1〜3はホリデーサービス実施ATMで預け入れ・払い戻し可。駅・商業施設のATMは手数料がかかる場合あり。窓口は12/30まで、1/4から。',src:'https://www.jp-bank.japanpost.jp/news/2026/news_id002529.html',sl:'ゆうちょ銀行のお知らせ',src2:'https://curythm.com/blog/nenmatsu-nenshi-yucho-ginko/',sl2:'解説記事',todo:'正月に使う現金は12月31日21時より前に引き出す(ゆうちょATM)'},
+ {id:'yfuri',cat:'銀行・ATM',name:'ゆうちょ銀行 他行あて振込',p:[['2026-12-31T23:55','2027-01-01T07:00'],['2027-01-02T23:55','2027-01-03T07:00']],k:'m',memo:'休業日の他行あては相手の入金が1/4以降になるのが一般的。',src:'https://www.jp-bank.japanpost.jp/news/2026/news_id002529.html',sl:'ゆうちょ銀行のお知らせ',src2:'https://blog.pc-k.co.jp/good-living/yucho-bank-new-year-services-2026-2027/',sl2:'解説記事',todo:'急ぎの他行あて振込は12月30日(水)の営業時間内に'},
+ {id:'yapp',cat:'銀行・ATM',name:'ゆうちょ通帳アプリ・ゆうちょダイレクト(短時間)',p:[['2026-12-30T23:55','2026-12-31T00:05'],['2027-01-01T03:15','2027-01-01T03:25'],['2027-01-03T04:15','2027-01-03T04:25']],k:'m',memo:'止まるのは10分ずつ。振込はアプリのサービス時間中でも使えない時間帯あり(公式の注記)。',src:'https://www.jp-bank.japanpost.jp/aboutus/press/2026/pdf/pr26112401.pdf',sl:'ゆうちょ銀行(11/24)',src2:'https://smartscope.blog/blog/japan-post-bank-new-year-2026-2027-automated-2026/',sl2:'解説記事'},
+ {id:'ytoshin',cat:'銀行・ATM',name:'ゆうちょ 投資信託・国債の取引と照会',p:[['2027-01-01T08:00','2027-01-04T00:05']],k:'o',memo:'通帳アプリ全体ではなく、投資信託・国債の部分。',src:'https://www.jp-bank.japanpost.jp/aboutus/press/2026/pdf/pr26112401.pdf',sl:'ゆうちょ銀行(11/24)'},
+ {id:'fukugin',cat:'銀行・ATM',name:'福岡銀行 アプリ・ネットバンキング・Wallet+',p:[['2026-12-30T23:00','2027-01-04T07:00']],k:'n',memo:'新しいシステムへの移行のため。同行カードのコンビニATM・他行ATMでの取引も対象。他行あての即時入金は1/4 8:30から。',src:'https://dxmagazine.jp/news/2674uk40/',sl:'DXマガジン',todo:'福岡銀行を使う人は、正月の現金を12月30日23時より前に(コンビニATMも止まる)'},
+ {id:'shonai',cat:'銀行・ATM',name:'荘内銀行 アプリ',p:[['2026-12-30T17:00','2027-01-04T09:00']],k:'m',memo:'12/30は他行あて振込15時、ATM21時まで。1/1に北都銀行と合併しフィデア銀行になる予定。',src:'https://vegcale.com/2026/12/23/shonai-bank-nenmatsu-atm-stop/',sl:'解説記事(公式案内をもとに)',todo:'荘内銀行の他行あて振込は12月30日15時まで、ATMは21時まで'},
+ {id:'hokuto',cat:'銀行・ATM',name:'北都銀行 アプリ・ネットバンキング',p:[['2026-12-30T17:00','2027-01-04T09:00']],k:'m',memo:'荘内銀行と同じ時間帯とする一覧あり。1/1に合併予定。',src:'https://www.pryv.ai/guides/nenmatsu-nenshi-tsukaenai-ginko-app-ichiran-2027',sl:'一覧記事'},
+ {id:'shiga',cat:'銀行・ATM',name:'滋賀銀行 オンラインサービス',p:[['2026-12-31T00:00','2027-01-04T07:00']],k:'m',memo:'大晦日0時から約103時間の休止とする一覧より。終わりの時刻は計算上の目安。',src:'https://www.pryv.ai/guides/nenmatsu-nenshi-tsukaenai-ginko-app-ichiran-2027',sl:'一覧記事'},
+ {id:'shizugin',cat:'銀行・ATM',name:'静岡銀行 オンラインサービス',p:[['2027-01-01T00:00','2027-01-02T00:00']],k:'m',memo:'元日は終日休止とする一覧より。',src:'https://www.pryv.ai/guides/nenmatsu-nenshi-tsukaenai-ginko-app-ichiran-2027',sl:'一覧記事'},
+ {id:'sbineo',cat:'銀行・ATM',name:'SBIネオバンキングシステム提供の13行の銀行アプリ(宮崎銀行など)',p:[['2026-12-18T08:00',null]],k:'o',memo:'不正アクセスで12/18朝から全13行で停止。南都銀行・山口FGは安全確認のうえ再開する方針と12/22に報道。自分の銀行の公式で状況を。',src:'https://www.sbineobanking.co.jp/news/20261218',sl:'SBIネオバンキングシステム(12/18)',src2:'https://www.sbbit.jp/article/fj/189517',sl2:'FinTech Journal',todo:'アプリが止まっている銀行は、残高・入出金をATMか通帳で確かめる'},
+ {id:'tohoku',cat:'電気',name:'東北電力 電気料金・ご使用量の確認',p:[['2026-12-30T13:00','2027-01-04T09:00']],k:'o',memo:'安全確保のための予防措置。時刻は前後する場合あり。',src:'https://www8.zf1.tohoku-epco.co.jp/',sl:'東北電力',todo:'電気の明細が要るなら、12月30日13時より前に画面かPDFで保存(東北電力)'},
+ {id:'kyutd',cat:'電気',name:'九州電力送配電 電力量・料金照会サービス',p:[['2026-11-05T00:00',null]],k:'n',memo:'11/5公表の不正アクセスで停止、復旧見込みは未定と報道。九州電力(小売)の料金確認ページも年末年始は止める(共同通信)が、時刻は公式で確認を。',src:'https://www.saga-s.co.jp/articles/-/1824337',sl:'佐賀新聞',src2:'https://www.tokyo-np.co.jp/article/537803',sl2:'共同通信(東京新聞)'},
+ {id:'quo',cat:'買い物・ギフト',name:'QUOカード 公式オンラインストア',p:[['2026-12-30T20:00','2027-01-02T08:00']],k:'n',memo:'セキュリティ対策の一環。',src:'https://www.itmedia.co.jp/news/article/2612/18/2000004180/',sl:'ITmedia NEWS',todo:'QUOカードをネットで買うなら12月30日20時まで'},
+ {id:'forkwell',cat:'仕事・求人',name:'Forkwell(転職サービス)',p:[['2026-12-29T22:00','2027-01-03T09:00']],k:'n',memo:'ログイン・求人の閲覧・応募など全機能。不正アクセスが確認されたためではないとのこと。',src:'https://www.itmedia.co.jp/news/article/2612/18/2000004180/',sl:'ITmedia NEWS',todo:'応募中の求人・メッセージは12月29日22時までに確認'},
+ {id:'jica',cat:'仕事・求人',name:'JICA 求人サイト PARTNER',p:[['2026-12-28T13:00','2027-01-04T12:00']],k:'n',memo:'全面停止。',src:'https://www.itmedia.co.jp/news/article/2612/18/2000004180/',sl:'ITmedia NEWS'},
+ {id:'kaonavi',cat:'仕事・求人',name:'カオナビ(夜間のみ)',p:[['2026-12-29T22:00','2026-12-30T06:00'],['2026-12-30T22:00','2026-12-31T06:00'],['2026-12-31T22:00','2027-01-01T06:00'],['2027-01-01T22:00','2027-01-02T06:00'],['2027-01-02T22:00','2027-01-03T06:00'],['2027-01-03T22:00','2027-01-04T06:00']],k:'n',memo:'12/29〜1/3の各日22時〜翌6時。一部の機能は期間中も使える。',src:'https://www.itmedia.co.jp/news/article/2612/18/2000004180/',sl:'ITmedia NEWS'}
+];
+var CATS=['銀行・ATM','電気','役所・行政','買い物・ギフト','仕事・求人'];
+var LS='d72v1';
+var st={sel:['myna','yatm','yfuri','yapp'],mine:[],done:{}};
+try{var s=JSON.parse(localStorage.getItem(LS)||'null');if(s){st.sel=s.sel||st.sel;st.mine=s.mine||[];st.done=s.done||{};}}catch(e){}
+function save(){try{localStorage.setItem(LS,JSON.stringify(st));}catch(e){}}
+var peekAt=null;
+function now(){return peekAt||new Date();}
+var W=['日','月','火','水','木','金','土'];
+function jst(d){return new Date(d.getTime()+9*3600e3);} // UTC fields = JST
+function f(d,withDay){var j=jst(d);var m=j.getUTCMonth()+1,dd=j.getUTCDate(),h=j.getUTCHours(),mi=j.getUTCMinutes();return m+'/'+dd+(withDay?'('+W[j.getUTCDay()]+')':'')+' '+h+':'+(mi<10?'0':'')+mi;}
+function dur(ms){var h=Math.floor(ms/3600e3),m=Math.round((ms%3600e3)/60e3);if(m===60){h++;m=0;}if(h>=48)return Math.floor(h/24)+'日'+(h%24?(h%24)+'時間':'');if(h>0)return h+'時間'+(m?m+'分':'');return m+'分';}
+function items(){var a=SVC.filter(function(s){return st.sel.indexOf(s.id)>=0;});st.mine.forEach(function(m,i){a.push({id:'mine'+i,cat:'自分で足したもの',name:m.n,p:[[m.s,m.e]],mine:1});});return a;}
+function status(s,t){
+  var nextStart=null,curEnd=undefined,last=null;
+  s.p.forEach(function(r){var a=D(r[0]),b=r[1]?D(r[1]):null;
+    if(a<=t&&(!b||t<b)){curEnd=b;}
+    else if(a>t){if(!nextStart||a<nextStart)nextStart=a;}
+    if(b&&b<=t){if(!last||b>last)last=b;}
+  });
+  if(curEnd!==undefined){return curEnd?{c:'r',t:'停止中',sub:'戻るまで あと'+dur(curEnd-t)+'('+f(curEnd,1)+')'}:{c:'r',t:'停止中',sub:'再開は未定'};}
+  if(nextStart){var ms=nextStart-t;return {c:ms<24*3600e3?'a':'g',t:ms<24*3600e3?'まもなく':'通常',sub:'あと'+dur(ms)+'で停止('+f(nextStart,1)+'〜)'};}
+  return {c:'w',t:'再開',sub:last?f(last,1)+'に再開予定':'この期間の停止はなし'};
+}
+function esc(x){return String(x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function board(){
+  var t=now();document.getElementById('clock').textContent=f(t,1)+(peekAt?' の時点':'');
+  var a=items(),h='';
+  var ord={r:0,a:1,g:2,w:3};
+  a.map(function(s){return {s:s,x:status(s,t)};}).sort(function(p,q){return ord[p.x.c]-ord[q.x.c];}).forEach(function(o){
+    h+='<div class="brow"><span class="st '+o.x.c+'">'+o.x.t+'</span><span class="bname">'+esc(o.s.name)+'<span class="sub">'+o.x.sub+'</span></span></div>';});
+  document.getElementById('rows').innerHTML=h||'<div class="bempty">下の「1. 使うものを選ぶ」で選んでください</div>';
+}
+function pick(){
+  var h='';CATS.forEach(function(c){h+='<div class="cat">'+c+'</div><div class="chips">';
+    SVC.filter(function(s){return s.cat===c;}).forEach(function(s){var on=st.sel.indexOf(s.id)>=0;
+      h+='<label class="chip'+(on?' on':'')+'"><input type="checkbox" data-id="'+s.id+'"'+(on?' checked':'')+'>'+esc(s.name)+'</label>';});
+    h+='</div>';});
+  document.getElementById('pick').innerHTML=h;
+}
+var T0=D('2026-12-28T00:00').getTime(),T1=D('2027-01-05T12:00').getTime();
+function tl(){
+  var a=items(),box=document.getElementById('tl'),h='';
+  function pc(ms){return Math.max(0,Math.min(100,(ms-T0)/(T1-T0)*100));}
+  for(var d=0;d<8;d++){var ms=T0+d*86400e3;var dd=new Date(ms);var j=jst(dd);var hol=(d>=3&&d<=6);
+    h+='<div class="tday'+(hol?' h':'')+'" style="left:calc(170px + (100% - 180px)*'+(pc(ms)/100)+');width:calc((100% - 180px)*'+(1/8.5)+')">'+(j.getUTCMonth()+1)+'/'+j.getUTCDate()+'('+W[j.getUTCDay()]+')</div>';}
+  var rows='';
+  a.forEach(function(s){rows+='<div class="trow"><span class="tlab">'+esc(s.name)+'</span>';
+    s.p.forEach(function(r){var A=D(r[0]).getTime(),B=r[1]?D(r[1]).getTime():T1;if(B<T0||A>T1)return;var l=pc(A),w=Math.max(pc(B)-l,.35);
+      rows+='<span class="bar'+(r[1]?'':' open')+(s.mine?' mine':'')+'" style="left:'+l+'%;width:'+w+'%" title="'+esc(s.name)+' '+f(new Date(A))+'〜'+(r[1]?f(new Date(B)):'未定')+'"></span>';});
+    rows+='</div>';});
+  var t=now().getTime();
+  h+='<div style="position:relative">'+(rows||'<p class="note">選んだサービスがここに並びます。</p>')+(t>=T0&&t<=T1&&rows?'<div class="nowline" style="left:'+pc(t)+'%;top:-22px"></div>':'')+'</div>';
+  box.innerHTML=h;
+}
+function todo(){
+  var base=[
+    {id:'cash',t:'正月に使う現金と、お年玉の分を、ふだん使うATMが止まる前に用意する'},
+    {id:'debit',t:'1月の家賃・カード・公共料金の引き落とし日と残高を、12月30日のうちに確かめる'},
+    {id:'phish',t:'「停止」「再開」をうたうSMS・メールのリンクは開かず、公式アプリかブックマークから見る'}
+  ];
+  var a=SVC.filter(function(s){return st.sel.indexOf(s.id)>=0&&s.todo;}).map(function(s){return {id:s.id,t:s.todo,w:s.p[0]};});
+  var h='';base.concat(a).forEach(function(x){var ck=st.done[x.id]?' checked':'';
+    var when='';if(x.w){var A=D(x.w[0]);if(A>now())when='<span class="when">'+f(A,1)+'から止まる</span>';else if(x.w[1]&&D(x.w[1])>now())when='<span class="when">いま止まっている('+f(D(x.w[1]),1)+'まで)</span>';}
+    h+='<label><input type="checkbox" data-t="'+x.id+'"'+ck+'><span>'+esc(x.t)+when+'</span></label>';});
+  document.getElementById('todo').innerHTML=h;
+}
+function mine(){
+  var h='';st.mine.forEach(function(m,i){h+='<li>'+esc(m.n)+' '+f(D(m.s),1)+'〜'+f(D(m.e),1)+'<button type="button" class="btn" data-del="'+i+'">消す</button></li>';});
+  document.getElementById('mine').innerHTML=h;
+}
+function share(){
+  var a=items(),L=['年末年始に止まる時間(予定)'];
+  a.forEach(function(s){var p=s.p.map(function(r){return f(D(r[0]),1)+'〜'+(r[1]?f(D(r[1]),1):'未定');});
+    L.push('・'+s.name+' '+(p.length>2?p[0]+' ほか'+(p.length-1)+'回':p.join('、')));});
+  L.push('急ぎの振込は12/30まで。「再開」をうたうSMSのリンクは開かないで。');
+  var url=location.href.split('#')[0].split('?')[0];
+  var txt=L.join('\n');document.getElementById('share').value=txt+'\n'+url;
+  document.getElementById('line').href='https://line.me/R/share?text='+encodeURIComponent(txt+'\n'+url);
+  var short='年末年始に止まる銀行アプリ・ATM・マイナポータルなどの時間を、使うものだけ重ねて見られる掲示板';
+  document.getElementById('xpost').href='https://twitter.com/intent/tweet?text='+encodeURIComponent(short)+'&url='+encodeURIComponent(url);
+}
+function list(){
+  var h='',src=[],seen={};
+  CATS.forEach(function(c){SVC.filter(function(s){return s.cat===c;}).forEach(function(s){
+    var p=s.p.map(function(r){return f(D(r[0]),1)+'〜'+(r[1]?f(D(r[1]),1):'未定');});
+    var lab={o:'公式',n:'報道',m:'まとめ'}[s.k];
+    var links='<span class="kind '+s.k+'">'+lab+'</span> <a href="'+s.src+'" target="_blank" rel="noopener">'+esc(s.sl)+'</a>'+(s.src2?'<br><a href="'+s.src2+'" target="_blank" rel="noopener">'+esc(s.sl2)+'</a>':'');
+    h+='<tr><td>'+esc(s.name)+'</td><td>'+(p.length>2?p[0]+'<br>ほか同じ時刻で'+(p.length-1)+'回':p.join('<br>'))+'</td><td>'+esc(s.memo)+'</td><td>'+links+'</td></tr>';
+    [[s.src,s.sl],[s.src2,s.sl2]].forEach(function(x){if(x[0]&&!seen[x[0]]){seen[x[0]]=1;src.push(x);}});
+  });});
+  document.querySelector('#list tbody').innerHTML=h;
+  var extra=[['https://news.yahoo.co.jp/articles/e2fa2a699e8e07d47fdaa5a2998fe61f9d4e44e8','共同通信「年末年始サービス予防停止相次ぐ」(12/27)'],['https://www.digital.go.jp/press/20261225_01','デジタル庁(12/25)'],['https://www.nenkin.go.jp/oshirase/taisetu/jigyosho/2026/202612/121703.html','日本年金機構 年末年始における事業所向けオンラインサービスの利用停止のお知らせ']];
+  extra.forEach(function(x){if(!seen[x[0]])src.push(x);});
+  document.getElementById('src').innerHTML=src.map(function(x){return '<li><a href="'+x[0]+'" target="_blank" rel="noopener">'+esc(x[1])+'</a> '+x[0]+'</li>';}).join('');
+}
+function all(){board();tl();todo();mine();share();}
+document.getElementById('pick').addEventListener('change',function(e){var id=e.target.getAttribute('data-id');if(!id)return;var i=st.sel.indexOf(id);if(e.target.checked&&i<0)st.sel.push(id);if(!e.target.checked&&i>=0)st.sel.splice(i,1);e.target.parentNode.classList.toggle('on',e.target.checked);save();all();});
+document.getElementById('all').onclick=function(){st.sel=SVC.map(function(s){return s.id;});save();pick();all();};
+document.getElementById('none').onclick=function(){st.sel=[];save();pick();all();};
+document.getElementById('todo').addEventListener('change',function(e){var id=e.target.getAttribute('data-t');if(!id)return;st.done[id]=e.target.checked;save();});
+document.getElementById('addf').addEventListener('submit',function(e){e.preventDefault();var n=document.getElementById('an').value.trim(),s=document.getElementById('as').value,en=document.getElementById('ae').value;if(!n||!s||!en)return;if(D(en)<=D(s)){alert('「戻る」は「止まり始め」より後にしてください');return;}st.mine.push({n:n,s:s,e:en});document.getElementById('an').value='';save();all();});
+document.getElementById('mine').addEventListener('click',function(e){var i=e.target.getAttribute('data-del');if(i===null)return;st.mine.splice(+i,1);save();all();});
+document.getElementById('peek').addEventListener('change',function(e){peekAt=e.target.value?D(e.target.value):null;all();});
+document.getElementById('peekNow').onclick=function(){peekAt=null;document.getElementById('peek').value='';all();};
+document.getElementById('copy').onclick=function(){var ta=document.getElementById('share');ta.select();try{navigator.clipboard.writeText(ta.value);}catch(e){document.execCommand('copy');}this.textContent='コピーしました';var b=this;setTimeout(function(){b.textContent='文をコピー';},1600);};
+pick();list();all();
+setInterval(function(){if(!peekAt){board();}},30000);
+})();
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "59431ea6e48b47b49215d824ddbbe573"}'></script><!-- End Cloudflare Web Analytics -->
+</body></html>
