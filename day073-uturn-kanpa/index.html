@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>元日からの寒波 Uターンは前倒しか後ろ倒しか 決め帳 2027年始</title>
+<meta name="description" content="2027年の元日から強い寒気が入り、日本海側を中心に警報級の大雪や暴風の可能性が報じられています(12月29日時点)。帰省先と帰り方、帰る予定の日、仕事始めを選ぶと、12/31〜1/5の荒れやすい日を地域ごとに並べ、前倒し・予定どおり・後ろ倒しを比べ、きっぷや航空券の変更の決まりと、職場・家族への連絡文を出します。">
+<link rel="canonical" href="https://alternativestudio2021-collab.github.io/daily-launch-sites/day073-uturn-kanpa/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="元日からの寒波 Uターンは前倒しか後ろ倒しか 決め帳 2027年始">
+<meta property="og:description" content="帰省先と帰り方を選ぶと、12/31〜1/5の荒れやすい日(報道の予報のまとめ)と、前倒し・予定どおり・後ろ倒しの比べ、きっぷの変更の決まり、職場への連絡文を出します。">
+<meta property="og:url" content="https://alternativestudio2021-collab.github.io/daily-launch-sites/day073-uturn-kanpa/">
+<meta property="og:site_name" content="毎日ひとつの小さな道具箱">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap">
+<style>
+:root{
+  --sky:#0f2236; --sky2:#173350; --snow:#f4f7fb; --frost:#cfe0f0; --ink:#13202d; --sub:#566577; --line:#d6dfe8; --paper:#ffffff;
+  --l3:#3c5bd6; --l2:#7d9ae8; --l1:#c9d6f7; --rain:#9fc7b8; --none:#eef2f6;
+  --accent:#1d5fb0; --warn:#a3361f; --warn-soft:#fae3da; --ok:#2d6b46; --ok-soft:#e1f0e6;
+  --f:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif; --m:"Shippori Mincho B1","Hiragino Mincho ProN",serif;
+}
+@media (prefers-color-scheme:dark){:root{
+  --snow:#0d1520; --paper:#142030; --ink:#e6edf5; --sub:#9fb0c2; --line:#26364a; --none:#1b2838;
+  --l1:#2d3f78; --rain:#2c5246; --accent:#8fbdf2; --warn:#f2a083; --warn-soft:#3a1d14; --ok:#8fd6a8; --ok-soft:#15291b; color-scheme:dark}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--snow);color:var(--ink);font-family:var(--f);line-height:1.8;font-size:16px}
+a{color:var(--accent)}
+.hero{background:linear-gradient(170deg,var(--sky) 0%,var(--sky2) 70%,#24476b 100%);color:#eef4fb;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(#fff 1px,transparent 1.6px),radial-gradient(#fff 1px,transparent 1.4px);background-size:38px 38px,23px 23px;background-position:0 0,11px 17px;opacity:.16;pointer-events:none}
+.hero .in{max-width:960px;margin:0 auto;padding:12px 16px 26px;position:relative}
+.crumb{font-size:13px;opacity:.8}.crumb a{color:inherit}
+h1{font-family:var(--m);font-weight:800;font-size:clamp(25px,5.4vw,42px);line-height:1.35;margin:14px 0 8px;letter-spacing:.03em}
+h1 small{display:block;font-size:.46em;font-weight:600;opacity:.85;letter-spacing:.08em}
+.lead{max-width:44em;margin:0 0 10px}
+.asof{display:inline-block;font-size:13px;background:#ffffff22;border:1px solid #ffffff55;padding:2px 10px;border-radius:30px}
+.wrap{max-width:960px;margin:0 auto;padding:0 14px 64px}
+h2{font-family:var(--m);font-size:22px;margin:36px 0 10px;display:flex;gap:10px;align-items:baseline}
+h2 .n{font-size:14px;color:#fff;background:var(--l3);border-radius:50%;width:26px;height:26px;display:inline-grid;place-items:center;flex:0 0 26px;font-family:var(--f)}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+.note{font-size:14px;color:var(--sub)}
+.warnbox{background:var(--warn-soft);border-left:5px solid var(--warn);padding:10px 14px;border-radius:6px;font-size:14.5px;margin:12px 0}
+/* form */
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+label.f{display:block;font-size:13px;color:var(--sub);font-weight:700}
+select,input[type=date]{width:100%;font:inherit;font-size:16px;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);margin-top:4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chips label{border:1px solid var(--line);border-radius:30px;padding:5px 12px;cursor:pointer;font-size:14.5px;background:var(--paper)}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips label:has(input:checked){background:var(--sky2);color:#fff;border-color:var(--sky2)}
+.chips label:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+/* strip */
+.strip{overflow-x:auto;margin:10px 0}
+table.band{border-collapse:separate;border-spacing:3px;min-width:640px;width:100%;font-size:13.5px}
+.band th{font-weight:700;text-align:left;padding:4px 6px;white-space:nowrap}
+.band thead th{text-align:center;font-size:13px}
+.band thead th b{display:block;font-size:16px;font-family:var(--m)}
+.band td{border-radius:6px;padding:6px 6px;text-align:center;line-height:1.4;vertical-align:middle;min-width:84px;cursor:default}
+.band td.v3{background:var(--l3);color:#fff;font-weight:700}
+.band td.v2{background:var(--l2);color:#0b1830}
+.band td.v1{background:var(--l1);color:var(--ink)}
+.band td.vr{background:var(--rain);color:#0c2a20}
+.band td.v0{background:var(--none);color:var(--sub)}
+.band tr.me th{color:var(--accent)}
+.band tr.me td{outline:3px solid var(--warn);outline-offset:-1px}
+.band td.plan{box-shadow:inset 0 0 0 3px #ffd24a}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;color:var(--sub)}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:4px}
+/* compare */
+.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.opt{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 16px;position:relative}
+.opt h3{margin:0 0 4px;font-size:17px}
+.opt .day{font-family:var(--m);font-size:22px}
+.opt .lv{display:inline-block;font-size:12.5px;padding:1px 9px;border-radius:30px;margin-left:6px;vertical-align:3px}
+.opt ul{margin:8px 0 0;padding-left:1.2em;font-size:14.5px}
+.opt.best{border:2px solid var(--ok)}
+.opt.best::after{content:"荒れにくい側";position:absolute;top:-11px;right:12px;background:var(--ok);color:#fff;font-size:12px;padding:1px 10px;border-radius:30px}
+.rules h3{font-size:16px;margin:14px 0 4px}
+.rules ul{margin:4px 0;padding-left:1.2em}
+.timeline{list-style:none;padding:0;margin:0;border-left:3px solid var(--l2);margin-left:8px}
+.timeline li{position:relative;padding:4px 0 10px 18px}
+.timeline li::before{content:"";position:absolute;left:-9px;top:11px;width:13px;height:13px;border-radius:50%;background:var(--paper);border:3px solid var(--l3)}
+.timeline li b{display:block}
+.timeline li.done{opacity:.55}
+textarea{width:100%;min-height:120px;font:inherit;font-size:15px;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+button,.btn{font:inherit;font-size:14.5px;padding:8px 14px;border-radius:8px;border:1px solid var(--sky2);background:var(--sky2);color:#fff;cursor:pointer;text-decoration:none;display:inline-block}
+button.ghost,.btn.ghost{background:transparent;color:var(--accent);border-color:var(--line)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs [aria-selected=true]{background:var(--sky2);color:#fff;border-color:var(--sky2)}
+details{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:8px 0}
+summary{cursor:pointer;font-weight:700}
+.src li{font-size:13.5px;margin:3px 0;word-break:break-all}
+.src .k{display:inline-block;font-size:11.5px;border:1px solid var(--line);border-radius:4px;padding:0 5px;margin-right:4px;color:var(--sub)}
+.rel a{display:block;padding:8px 12px;border:1px solid var(--line);border-radius:8px;margin:6px 0;background:var(--paper);text-decoration:none}
+footer{font-size:13px;color:var(--sub);margin-top:36px;border-top:1px solid var(--line);padding-top:12px}
+@media print{.hero{background:none;color:#000}.hero::before{display:none}.btns,.share,.rel{display:none}}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"2027年の元日からの寒波で、Uターンはいつが荒れそうですか?","acceptedAnswer":{"@type":"Answer","text":"2026年12月29日時点の日本気象協会(tenki.jp)などの予報では、大みそかは広く雨、元日から冬型が強まり全国的に荒れた天気になり、日本海側を中心に警報級の大雪や暴風の可能性があるとされています。元日は京都府北部・兵庫県北部・長野県北部、2日は北海道や新潟、北陸4県を含む8道県で警報級の大雪の可能性が報じられ、新潟や山形、会津は3日も大雪の可能性があります。予報は変わるため、気象庁の早期注意情報と各地の気象台の発表で確かめてください。"}},
+{"@type":"Question","name":"雪で飛行機が止まりそうなとき、前もって便を変えられますか?","acceptedAnswer":{"@type":"Answer","text":"JALは、悪天候で運航に影響が見込まれる便について、手数料なしで変更や払い戻しを受け付けると運航情報ページで案内しています(変更は搭乗日から30日以内、手数料なしは1回目)。ANAも悪天候が理由の変更・払い戻しの案内ページを設けています。対象かどうかは各社の運航情報で、便ごとに確かめます。LCCは会社ごとの決まりです。"}},
+{"@type":"Question","name":"新幹線の指定席は、雪の予報を見て日にちを変えられますか?","acceptedAnswer":{"@type":"Answer","text":"JRの指定席は、きっぷを受け取る前・列車の発車前なら、原則1回は手数料なしで日にちや列車を変えられます(えきねっとの案内)。発車時刻を過ぎた指定席特急券は変更も払い戻しもできないので、前倒し・後ろ倒しを決めたら発車前に手続きします。運休になった場合は手数料なしで払い戻されます。"}},
+{"@type":"Question","name":"仕事始めに間に合わないかもしれないとき、いつ職場に伝えればよいですか?","acceptedAnswer":{"@type":"Answer","text":"帰る予定の日の前日までに、帰る日の候補と、遅れたときの連絡手段を伝えておくと、当日に慌てずに済みます。このページの連絡文の欄で、帰省先・帰り方・予定日から下書きを作れます。休みの扱い(有給・在宅勤務など)は勤め先の決まりで確かめてください。"}}
+]}
+</script>
+</head><body>
+<header class="hero"><div class="in">
+<div class="crumb"><a href="../">毎日ひとつの小さな道具箱</a> › Day 73</div>
+<h1><small>元日からの寒波 2027年始</small>Uターンは前倒しか、後ろ倒しか。決め帳</h1>
+<p class="lead">元日から強い寒気が入り、日本海側を中心に警報級の大雪や暴風の可能性が報じられています。帰省先と帰り方、帰る予定の日を選ぶと、荒れやすい日を地域ごとに並べ、<b>前倒し・予定どおり・後ろ倒し</b>を比べて、きっぷの変更の決まりと連絡文の下書きを出します。</p>
+<span class="asof" id="asof">予報のまとめ: 2026年12月29日〜30日朝の報道時点</span>
+</div></header>
+
+<div class="wrap">
+<div class="warnbox">このページは天気を予報するものではありません。日本気象協会(tenki.jp)・ウェザーニュース・各地の放送局が12月29日に出した予報記事の要約を、日付と地域の表にまとめたものです。予報は変わります。決める前に、<a href="https://www.jma.go.jp/bosai/probability/" rel="noopener">気象庁の早期注意情報(警報級の可能性)</a>と、各地の気象台の発表で必ず確かめてください。</div>
+
+<h2><span class="n">1</span>帰省先と帰り方を選ぶ</h2>
+<div class="card">
+<div class="form">
+<div><label class="f" for="reg">帰省先(いまいる所・通る所)</label>
+<select id="reg"></select></div>
+<div><label class="f" for="plan">帰る予定の日</label>
+<select id="plan"></select></div>
+<div><label class="f" for="work">仕事・学校の始まる日</label>
+<select id="work"></select></div>
+</div>
+<div style="margin-top:12px"><span class="f" style="font-size:13px;color:var(--sub);font-weight:700">帰り方</span>
+<div class="chips" id="modes" role="radiogroup" aria-label="帰り方">
+<label><input type="radio" name="mode" value="air" checked>飛行機</label>
+<label><input type="radio" name="mode" value="rail">新幹線・特急</label>
+<label><input type="radio" name="mode" value="car">車</label>
+<label><input type="radio" name="mode" value="bus">高速バス</label>
+</div></div>
+<p class="note" style="margin:10px 0 0">選んだ内容はこの端末にだけ保存します。</p>
+</div>
+
+<h2><span class="n">2</span>12/31〜1/5 荒れやすい日の帯</h2>
+<p class="note">色は報道された予報の言い回しを4段に分けたものです。マスを押すと、その根拠の記事が出ます。黄色の枠が帰る予定の日、赤い枠があなたの帰省先です。</p>
+<div class="legend"><span><i style="background:var(--l3)"></i>警報級の大雪・暴風の可能性と報道</span><span><i style="background:var(--l2)"></i>大雪・ふぶき・荒天の予想</span><span><i style="background:var(--l1)"></i>雪・強い冷え込み</span><span><i style="background:var(--rain)"></i>雨</span><span><i style="background:var(--none)"></i>目立った記述なし・見通し未確定</span></div>
+<div class="strip"><table class="band" id="band"></table></div>
+<div class="card" id="why" aria-live="polite"><span class="note">マスを押すと根拠が出ます。</span></div>
+
+<h2><span class="n">3</span>前倒し・予定どおり・後ろ倒し</h2>
+<div class="cmp" id="cmp"></div>
+<p class="note">「荒れにくい側」は帯の色が薄い日を選んでいるだけです。列車・道路・空港の状況は当日の運行情報で決まります。</p>
+
+<h2><span class="n">4</span>きっぷ・航空券・道路の決まり</h2>
+<div class="card rules" id="rules"></div>
+
+<h2><span class="n">5</span>決めどきの段取り</h2>
+<div class="card"><ol class="timeline" id="tl"></ol></div>
+
+<h2><span class="n">6</span>職場・家族への連絡文</h2>
+<div class="card">
+<div class="tabs" role="tablist">
+<button type="button" class="ghost" data-msg="work" aria-selected="true">職場へ</button>
+<button type="button" class="ghost" data-msg="family">家族へ</button>
+<button type="button" class="ghost" data-msg="host">帰省先(実家)へ</button>
+</div>
+<textarea id="msg" aria-label="連絡文の下書き" style="margin-top:8px"></textarea>
+<div class="btns"><button type="button" id="copy">コピー</button><a class="btn ghost" id="line" href="#" target="_blank" rel="noopener">LINEで送る</a></div>
+<p class="note">下書きです。休みの扱い(有給・在宅勤務・振替)は勤め先の決まりで確かめてください。有給の置き方は <a href="../day059-renkyu-2027/">Day 59 有給のつなぎ方</a> に。</p>
+</div>
+<!-- PR枠(楽天トラベル:後ろ倒しで延泊する人向けの宿検索)。A8の楽天アフィリエイト公式コード受領後に、ここへ「PR」表記つきで1つだけ置く。owner_actions rakuten-travel-day034 / rakuten-travel-day059 -->
+
+<h2><span class="n">7</span>よくある質問</h2>
+<details><summary>いつ決めればいい?</summary><p>前々日に気象庁の早期注意情報(警報級の可能性)で「高」「中」が出ているか、前日の夕方に大雪・暴風の警報や注意報、鉄道会社の計画運休の発表が出ているかが目安です。新幹線の指定席は発車前なら1回は無料で変えられるので、迷ったら前日夜までに決めて手続きします。</p></details>
+<details><summary>飛行機は前もって変えられる?</summary><p>JALは、悪天候で運航に影響が見込まれる便を運航情報ページで示し、その便は手数料なしで変更・払い戻しを受け付けると案内しています(変更は搭乗日から30日以内、手数料なしは1回目)。ANAも悪天候が理由の変更・払い戻しの案内を出します。自分の便が対象かは、各社の運航情報で便ごとに確かめます。</p></details>
+<details><summary>車で帰る。どこを見ればいい?</summary><p>NEXCO各社は、除雪が追いつかない大雪が予想されるとき、区間と開始時刻を前もって決めて通行止めにする「予防的通行止め」を行います。その発表と、国土交通省や各地方整備局の「出控え」の呼びかけを確かめます。冬用タイヤ・チェーン、毛布・水・食べ物、燃料の満タンは <a href="../day037-yuki-tachiojo/">Day 37 雪道の立ち往生 積み込み帳</a> に。</p></details>
+<details><summary>すでに止まってしまったら?</summary><p>欠航・運休・大幅な遅れが出たあとの動き方(振替・払い戻し・宿と食事)は <a href="../day053-kekko-dandori/">Day 53 欠航・遅延したら その場の段取り帳</a> に。悪天候が原因の場合、宿や食事の費用は多くの場合自分で払うことになります。</p></details>
+
+<div class="btns share" style="margin-top:16px">
+<a class="btn" id="shx" target="_blank" rel="noopener" href="#">Xで共有</a>
+<a class="btn ghost" id="shl" target="_blank" rel="noopener" href="#">LINEで共有</a>
+<button type="button" class="ghost" onclick="print()">印刷</button>
+</div>
+
+<h2>あわせて使う</h2>
+<div class="rel">
+<a href="../day053-kekko-dandori/">Day 53 欠航・遅延したら その場の段取り帳 国内線</a>
+<a href="../day037-yuki-tachiojo/">Day 37 雪道の立ち往生 車の積み込み帳</a>
+<a href="../day069-touketsu-rusu/">Day 69 家を空ける前の 凍結じまい帳(延泊で家を空ける日が延びるとき)</a>
+<a href="../day072-tomaru-keijiban/">Day 72 年末年始 止まるネットの掲示板</a>
+</div>
+
+<h2>出典</h2>
+<ol class="src" id="src"></ol>
+<footer>公開: 2026年12月30日。予報の部分は12月29日〜30日朝の報道を要約したもので、気象庁の発表に代わるものではありません。きっぷ・航空券の決まりは各社の公表にもとづく概要で、運賃の種類によって違います。最新の条件は各社の公式ページで確かめてください。<br><a href="../">毎日ひとつの小さな道具箱</a></footer>
+</div>
+
+<script>
+(()=>{
+const DAYS=[["12/31","木","大みそか"],["1/1","金","元日"],["1/2","土",""],["1/3","日",""],["1/4","月",""],["1/5","火",""]];
+// 出典
+const S={
+ y:{t:"元日から全国的に冬の嵐 警報級の暴風や大雪の恐れ 強烈寒波がUターンを直撃(日本気象協会 tenki.jp、2026/12/29)",u:"https://tenki.jp/forecaster/t_yoshida/2026/12/29/41821.html",k:"予報記事"},
+ d:{t:"31日は広く雨 1月1日から日本海側を中心に大雪 Uターンに影響 2週間天気予報(tenki.jp、2026/12/29)",u:"https://tenki.jp/forecaster/deskpart/2026/12/29/41813.html",k:"予報記事"},
+ k:{t:"近畿の年末年始 元日は北部で大雪やふぶきのおそれ 2日・3日も厳しい寒さに(tenki.jp、2026/12/29)",u:"https://tenki.jp/forecaster/m_shimofuku/2026/12/29/41817.html",k:"予報記事"},
+ m:{t:"【警報級の大雪】元日は京都・兵庫・長野、2日(土)は北海道・新潟など8道県で警報級の大雪のおそれ(MBC南日本放送、Yahoo!ニュース)",u:"https://news.yahoo.co.jp/articles/39071fefabab8663866cf6202af6a03ffd0a08f8",k:"報道"},
+ s:{t:"長野県北部 1月1日頃は「警報級の大雪」の可能性 2日以降もまとまった雪(SBC信越放送、Yahoo!ニュース)",u:"https://news.yahoo.co.jp/articles/a25368ba1919e648de7a270fd8e1d3e5092e47b1",k:"報道"},
+ b:{t:"年末年始の天気 東京の最高気温は元日15度、2日は10度 仙台は9度から1度に 3日も新潟などで警報級の大雪の可能性(BSN新潟放送、12/29午後更新)",u:"https://topics.smt.docomo.ne.jp/article/bsn/region/bsn-3189452",k:"報道"},
+ w:{t:"週間天気予報 大晦日〜元日は全国的に荒天 2日(土)から大雪(ウェザーニュース)",u:"https://weathernews.jp/news/202612/290191/",k:"予報記事"},
+ h:{t:"今日30日 北海道〜北陸で積雪や路面凍結に注意 帰省ラッシュに雪の影響(tenki.jp、Yahoo!ニュース)",u:"https://news.yahoo.co.jp/articles/0049a59ecaca9388ae5918f931c0353644e0ff43",k:"報道"},
+ jma:{t:"気象庁 早期注意情報(警報級の可能性)",u:"https://www.jma.go.jp/bosai/probability/",k:"公式"},
+ jal:{t:"JAL 天候による運航への影響(国内線)",u:"https://www.jal.co.jp/jp/ja/other/weather_info_dom/",k:"公式"},
+ jal2:{t:"JAL 運航に影響がある場合の予約変更・払い戻し(国内線)",u:"https://www.jal.co.jp/jp/ja/dom/change/irregular/webguidance/",k:"公式"},
+ ana:{t:"ANA 悪天候などが理由の変更",u:"https://rps.ana.co.jp/sPDA/jmps/mow/mow/guide/dms/fli_refund_4_2.php",k:"公式"},
+ eki:{t:"えきねっと 変更・払いもどし",u:"https://www.eki-net.com/top/jrticket/guide/henkou/haraimodoshi.html",k:"公式"},
+ nx:{t:"NEXCO中日本 予防的通行止め",u:"https://www.c-nexco.co.jp/special/yobouteki/",k:"公式"},
+ jaf:{t:"大雪予測時の「予防的通行止め」情報をNEXCO中日本が直接配信(JAF Mate、2025/12/26)",u:"https://jafmate.jp/car/traffic_topics_20251226_1198490.html",k:"報道"},
+ kkr:{t:"国土交通省 近畿地方整備局 大雪時の通行止めと出控えの呼びかけ(2026年1月の例)",u:"https://www.kkr.mlit.go.jp/news/road/topics/2025/c9us5e000008zmy6-att/202601220500_tsuukoudome.pdf",k:"公式"}
+};
+// 地域 × 日: [段階, 説明, 出典]
+const R=[
+ {id:"hok",n:"北海道",c:[[1,"30日は北海道〜北陸で積雪・路面凍結に注意。31日の記述は少ない。","h"],[2,"元日から冬型が強まり、全国的に荒れた天気。北海道から雪。","y"],[3,"2日は北海道・新潟など8道県で警報級の大雪の可能性。","m"],[2,"強い寒気が続き、雪が続く見込み。","d"],[0,"見通しの幅が大きい。","d"],[0,"見通しの幅が大きい。","d"]]},
+ {id:"tnj",n:"東北の日本海側(青森・秋田・山形)",c:[[1,"30日は積雪・路面凍結に注意。","h"],[2,"元日から日本海側を中心に大雪。暴風の可能性。","d"],[3,"2日は8道県で警報級の大雪の可能性。山形は2日・3日とも大雪の可能性が報じられる。","m"],[3,"山形・会津・新潟は3日も警報級の大雪の可能性。","b"],[1,"寒気が残る。","d"],[0,"見通しの幅が大きい。","d"]]},
+ {id:"tnt",n:"東北の太平洋側(岩手・宮城・福島中通り)",c:[[0,"目立った記述なし。","d"],[2,"元日は全国的に冬の嵐。暴風に注意。","y"],[1,"仙台の最高気温は9度(元日)から1度(2日)へ。","b"],[1,"厳しい寒さ。","b"],[0,"見通しの幅が大きい。","d"],[0,"見通しの幅が大きい。","d"]]},
+ {id:"aiz",n:"新潟・会津",c:[[1,"30日は積雪・路面凍結に注意。","h"],[2,"元日から日本海側を中心に大雪。","d"],[3,"2日は北海道・新潟など8道県で警報級の大雪の可能性。","m"],[3,"3日も新潟などで警報級の大雪の可能性。","b"],[1,"雪の影響が長引くおそれ。","d"],[0,"見通しの幅が大きい。","d"]]},
+ {id:"hkr",n:"北陸(富山・石川・福井)",c:[[1,"30日は北海道〜北陸で積雪・路面凍結に注意。","h"],[2,"元日から日本海側を中心に大雪。","d"],[3,"2日は北陸4県を含む8道県で警報級の大雪の可能性。","m"],[2,"雪の影響が長引くおそれ。","d"],[1,"寒気が残る。","d"],[0,"見通しの幅が大きい。","d"]]},
+ {id:"ngn",n:"長野県北部",c:[[4,"31日は広く雨の予想。","d"],[3,"1月1日ごろ警報級の大雪の可能性。","s"],[2,"2日以降もまとまった雪の見込み。","s"],[2,"2日以降もまとまった雪の見込み。","s"],[1,"寒気が残る。","d"],[0,"見通しの幅が大きい。","d"]]},
+ {id:"kkn",n:"近畿北部(京都府北部・兵庫県北部)",c:[[4,"31日は近畿で広く雨。","k"],[3,"元日は京都府北部・兵庫県北部で警報級の大雪の可能性。北部で大雪やふぶき。","m"],[2,"2日・3日も厳しい寒さ。北部で雪。","k"],[1,"厳しい寒さ。","k"],[0,"見通しの幅が大きい。","d"],[0,"見通しの幅が大きい。","d"]]},
+ {id:"sin",n:"山陰・九州北部",c:[[4,"31日は広く雨。","d"],[2,"元日は強い寒気が入り、北海道から九州北部にかけて雪。警報級の大雪の可能性も。","y"],[1,"寒気が残る。","d"],[0,"目立った記述なし。","d"],[0,"見通しの幅が大きい。","d"],[0,"見通しの幅が大きい。","d"]]},
+ {id:"pac",n:"関東・東海・近畿南部など太平洋側",c:[[4,"31日は広く雨。","d"],[1,"東京は元日の最高気温15度と季節外れの暖かさ。全国的に風が強まる。","b"],[1,"東京の最高気温は10度に下がる。","b"],[0,"目立った記述なし。","d"],[0,"見通しの幅が大きい。","d"],[0,"見通しの幅が大きい。","d"]]}
+];
+const LV={3:["v3","警報級の可能性"],2:["v2","大雪・荒天"],1:["v1","雪・冷え込み"],4:["vr","雨"],0:["v0","記述なし"]};
+const RISK=v=>v===4?0.5:v===0?0.6:v; // 雨・記述なしは比べるときは軽め(記述なしは未確定を含む)
+const $=id=>document.getElementById(id);
+const KEY="day073-uturn";
+let st={reg:"hkr",plan:"2",work:"4",mode:"air"};
+try{Object.assign(st,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}
+// selects
+$("reg").innerHTML=R.map(r=>`<option value="${r.id}">${r.n}</option>`).join("");
+$("plan").innerHTML=DAYS.map((d,i)=>`<option value="${i}">${d[0]}(${d[1]})${d[2]?" "+d[2]:""}</option>`).join("");
+$("work").innerHTML=DAYS.map((d,i)=>i<2?"":`<option value="${i}">${d[0]}(${d[1]})</option>`).join("")+`<option value="9">1/6以降・決まっていない</option>`;
+$("reg").value=st.reg;$("plan").value=st.plan;$("work").value=st.work;
+document.querySelector(`input[name=mode][value=${st.mode}]`).checked=true;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+["reg","plan","work"].forEach(k=>$(k).addEventListener("change",e=>{st[k]=e.target.value;save();render()}));
+document.querySelectorAll("input[name=mode]").forEach(el=>el.addEventListener("change",e=>{st.mode=e.target.value;save();render()}));
+const dl=i=>i>=DAYS.length?"1/6以降":`${DAYS[i][0]}(${DAYS[i][1]})`;
+function band(){
+  const p=+st.plan;
+  let h="<thead><tr><th></th>"+DAYS.map(d=>`<th><b>${d[0]}</b>${d[1]}${d[2]?" "+d[2]:""}</th>`).join("")+"</tr></thead><tbody>";
+  R.forEach(r=>{
+    h+=`<tr class="${r.id===st.reg?"me":""}"><th scope="row">${r.n}</th>`+r.c.map((c,i)=>`<td class="${LV[c[0]][0]}${i===p&&r.id===st.reg?" plan":""}" tabindex="0" data-r="${r.id}" data-i="${i}">${LV[c[0]][1]}</td>`).join("")+"</tr>";
+  });
+  $("band").innerHTML=h+"</tbody>";
+}
+function why(rid,i){
+  const r=R.find(x=>x.id===rid),c=r.c[i],s=S[c[2]];
+  $("why").innerHTML=`<b>${r.n} / ${dl(i)}: ${LV[c[0]][1]}</b><br>${c[1]}<br><span class="note">根拠: <a href="${s.u}" rel="noopener" target="_blank">${s.t}</a></span>`;
+}
+$("band").addEventListener("click",e=>{const t=e.target.closest("td");if(t)why(t.dataset.r,+t.dataset.i)});
+$("band").addEventListener("keydown",e=>{if(e.key==="Enter"){const t=e.target.closest("td");if(t)why(t.dataset.r,+t.dataset.i)}});
+function opts(){
+  const r=R.find(x=>x.id===st.reg),p=+st.plan,w=+st.work;
+  const lvOf=i=>i<DAYS.length?r.c[i][0]:0;
+  // 前倒し: 予定より前で一番荒れにくい日 / 後ろ倒し: 予定より後で一番荒れにくい日
+  let pre=null,post=null;
+  for(let i=p-1;i>=0;i--){if(pre===null||RISK(lvOf(i))<RISK(lvOf(pre)))pre=i}
+  for(let i=p+1;i<DAYS.length;i++){if(post===null||RISK(lvOf(i))<RISK(lvOf(post)))post=i}
+  const cards=[];
+  const workNote=i=>{
+    if(w===9)return "仕事始めは未定・1/6以降。";
+    if(i<w)return `仕事始め(${dl(w)})の${w-i===1?"前日":(w-i)+"日前"}に着く。`;
+    if(i===w)return `仕事始め当日の移動。午前の始業には間に合わない可能性。`;
+    return `仕事始め(${dl(w)})より${i-w}日遅れる。休みの扱いを職場と相談。`;
+  };
+  const mk=(k,title,i,extra)=>{
+    if(i===null)return `<div class="opt"><h3>${title}</h3><p class="note">${k==="pre"?"予定日より前の候補がありません。":"予定日より後ろの候補は表の範囲外です。1/6以降は気象庁の2週間気温予報などで。"}</p></div>`;
+    const v=lvOf(i),L=LV[v];
+    return {k,i,v,html:`<h3>${title}</h3><div class="day">${dl(i)}<span class="lv ${L[0]}">${L[1]}</span></div><ul><li>${r.c[i][1]}</li><li>${workNote(i)}</li>${extra(i).map(x=>`<li>${x}</li>`).join("")}</ul>`};
+  };
+  const stay=i=>{const d=i-p;return d>0?[`帰省先で${d}泊多く泊まる(宿・実家の都合を確認)。`]:d<0?[`帰省が${-d}日短くなる。`]:[]};
+  const list=[mk("pre","前倒し",pre,stay),mk("now","予定どおり",p,()=>[]),mk("post","後ろ倒し",post,stay)];
+  const real=list.filter(x=>typeof x==="object");
+  const min=Math.min(...real.map(x=>RISK(x.v)));
+  const bestOne=real.filter(x=>RISK(x.v)===min).length<real.length?real.find(x=>RISK(x.v)===min):null;
+  $("cmp").innerHTML=list.map(x=>typeof x==="string"?x:`<div class="opt${bestOne&&x===bestOne?" best":""}">${x.html}</div>`).join("");
+}
+const RULES={
+ air:`<h3>飛行機</h3><ul>
+<li><b>JAL</b>は、悪天候で運航に影響が見込まれる便を運航情報ページで示し、その便は<b>手数料なしで変更・払い戻し</b>を受け付けると案内しています。変更は搭乗日から30日以内、手数料なしは1回目のみ(<a href="${S.jal.u}" target="_blank" rel="noopener">JAL 運航情報</a>・<a href="${S.jal2.u}" target="_blank" rel="noopener">変更・払い戻し</a>)。</li>
+<li><b>ANA</b>も悪天候が理由の変更・払い戻しの案内を設けています。対象便・変えられる期間は公式ページで(<a href="${S.ana.u}" target="_blank" rel="noopener">ANA</a>)。</li>
+<li>LCCは会社ごとの決まりで、無料の変更が限られることがあります。予約したサイトの運航情報を確かめます。</li>
+<li>対象便に入っていない段階で自分から変えると、運賃の種類によって手数料や差額がかかります。</li></ul>`,
+ rail:`<h3>新幹線・特急</h3><ul>
+<li>指定席は、<b>発車前なら原則1回は手数料なしで</b>日にちや列車を変えられます。2回目からは払い戻して買い直し(<a href="${S.eki.u}" target="_blank" rel="noopener">えきねっと</a>)。</li>
+<li>指定された列車の<b>発車時刻を過ぎると</b>、その指定席特急券は変更も払い戻しもできません。前倒し・後ろ倒しは発車前に手続きします。</li>
+<li>運休になったときは手数料なしで払い戻し。大雪の予報では、前日に<b>計画運休</b>や本数の削減が発表されることがあります。</li>
+<li>えきねっと・スマートEXなど予約サービスごとに、変更できる時刻や方法が違います。</li></ul>`,
+ car:`<h3>車</h3><ul>
+<li>NEXCO各社は、除雪が追いつかない大雪が予想されるとき、区間と開始時刻を前もって決めて通行止めにする<b>予防的通行止め</b>を行います(<a href="${S.nx.u}" target="_blank" rel="noopener">NEXCO中日本</a>)。NEXCO中日本は予告の配信の受信登録も案内しています(<a href="${S.jaf.u}" target="_blank" rel="noopener">JAF Mate</a>)。</li>
+<li>大雪のときは国土交通省・地方整備局から<b>出控え</b>の呼びかけが出ることがあります。やむを得ず出るなら冬用タイヤ・チェーン、食べ物・水・毛布(<a href="${S.kkr.u}" target="_blank" rel="noopener">2026年1月の例</a>)。</li>
+<li>通行止めの「前」に抜けるつもりの前倒しは、渋滞と雪の降り始めが重なりやすい。出る時刻は通行止めの予告と照らします。積み込みは <a href="../day037-yuki-tachiojo/">Day 37</a>。</li></ul>`,
+ bus:`<h3>高速バス</h3><ul>
+<li>高速道路の通行止めで運休・大幅な遅れになりやすい乗り物です。運休なら払い戻し。前もっての変更・取り消しの手数料は会社・予約サイトごとの決まりです。</li>
+<li>運休の判断は当日や前日夜に出ることが多いので、新幹線・特急に切り替える場合の空席も合わせて見ておきます。</li>
+<li>通行止めの予告は <a href="${S.nx.u}" target="_blank" rel="noopener">NEXCOの予防的通行止め</a> の発表で確かめます。</li></ul>`
+};
+function rules(){$("rules").innerHTML=RULES[st.mode]+`<p class="note" style="margin:8px 0 0">悪天候が原因の欠航・運休では、宿泊や食事の費用は多くの場合自分で払います。止まったあとの段取りは <a href="../day053-kekko-dandori/">Day 53</a>。</p>`}
+function tl(){
+  const p=+st.plan;
+  const at=n=>p-n<0?null:p-n;
+  const it=[
+   [at(2),"2日前","気象庁の早期注意情報(警報級の可能性)で、帰省先と通る地域に「高」「中」が出ているかを見る。"],
+   [at(1),"前日の昼〜夕方","各地の気象台の大雪・暴風の注意報・警報、鉄道の計画運休、NEXCOの予防的通行止めの予告、航空会社の運航情報(影響が見込まれる便)を確かめる。"],
+   [at(1),"前日の夜まで",st.mode==="rail"?"変えるなら指定席の変更(発車前・1回は無料)を済ませる。":st.mode==="air"?"対象便に入っていれば、手数料なしの変更・払い戻しを済ませる。":"出る時刻を決める。通行止めの予告と重なるなら日を変える。"],
+   [at(1),"前日の夜","職場・家族・実家に、帰る日の候補と連絡の手段を伝える(下の連絡文)。"],
+   [p,"当日の朝","運行情報・道路情報をもう一度見てから出る。止まったら Day 53 へ。"]
+  ];
+  $("tl").innerHTML=it.map(x=>`<li><b>${x[0]===null?"(予定日より前)":dl(x[0])} ${x[1]}</b>${x[2]}</li>`).join("");
+}
+let msgKind="work";
+const MODE={air:"飛行機",rail:"新幹線",car:"車",bus:"高速バス"};
+function msg(){
+  const r=R.find(x=>x.id===st.reg),p=+st.plan,w=+st.work;
+  const lv=LV[r.c[p][0]][1];
+  let t="";
+  if(msgKind==="work")t=`お疲れさまです。年始の件でご連絡です。\n${r.n}の帰省先から${dl(p)}に${MODE[st.mode]}で戻る予定ですが、元日からの寒波で、この日は「${lv}」と報じられています。\n${w===9?"":`${dl(w)}の始業に間に合わない可能性があります。`}前日までに天気と運行状況を見て、帰る日を決めて改めてご連絡します。\n遅れる場合の扱い(休暇・在宅など)について、ご相談させてください。`;
+  if(msgKind==="family")t=`帰りの件。${dl(p)}に${MODE[st.mode]}で帰る予定だけど、元日から寒波で、${r.n}は${dl(p)}が「${lv}」の予報。\n前日の夕方に天気と運行情報を見て、前倒しか後ろ倒しか決めるね。決めたらすぐ連絡する。`;
+  if(msgKind==="host")t=`年始に帰る日のことで相談です。${dl(p)}に帰るつもりだったけれど、寒波で荒れそうなので、日を変えるかもしれません。\n後ろにずらす場合はもう1〜2泊させてもらえると助かります。前日の夕方までに決めて伝えます。`;
+  $("msg").value=t;
+  $("line").href="https://line.me/R/share?text="+encodeURIComponent(t);
+}
+document.querySelectorAll("[data-msg]").forEach(b=>b.addEventListener("click",()=>{msgKind=b.dataset.msg;document.querySelectorAll("[data-msg]").forEach(x=>x.setAttribute("aria-selected",x===b));msg()}));
+$("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("msg").value);$("copy").textContent="コピーしました"}catch(e){$("msg").select();document.execCommand("copy")}setTimeout(()=>$("copy").textContent="コピー",1600)});
+function render(){band();opts();rules();tl();msg()}
+render();
+// 共有
+const U=location.origin+location.pathname,T="元日からの寒波 Uターンは前倒しか後ろ倒しか 決め帳 2027年始";
+$("shx").href="https://twitter.com/intent/tweet?text="+encodeURIComponent(T)+"&url="+encodeURIComponent(U);
+$("shl").href="https://line.me/R/share?text="+encodeURIComponent(T+" "+U);
+// 出典
+$("src").innerHTML=Object.values(S).map(s=>`<li><span class="k">${s.k}</span><a href="${s.u}" target="_blank" rel="noopener">${s.t}</a></li>`).join("");
+})();
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "59431ea6e48b47b49215d824ddbbe573"}'></script><!-- End Cloudflare Web Analytics -->
+</body></html>
