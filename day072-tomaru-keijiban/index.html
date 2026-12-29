@@ -113,7 +113,7 @@ footer{font-size:13px;color:var(--sub);margin-top:28px;border-top:1px solid var(
 
 <h1>年末年始 止まるネットの掲示板 2026-27<small>銀行アプリ・ATM・電気料金・マイナポータル… 使うものだけ重ねて見る</small></h1>
 <p class="lead">この年末年始は、不正アクセスへの備えやシステムの切り替えで、ネットのサービスを決まった時間だけ止めるところが続いています。使うものを選ぶと、止まる時間を1枚の時刻表に重ね、<b>いま止まっているか、あと何時間で止まるか、止まる前に済ませること</b>を出します。表にないサービスも自分で足せます。</p>
-<p><span class="asof">掲載の時刻は2026年12月29日朝に確かめた各社の発表・報道によります。予定は変わることがあります</span></p>
+<p><span class="asof">掲載の時刻は2026年12月29日夕方に確かめた各社の発表・報道によります。予定は変わることがあります</span></p>
 
 <div class="board" aria-live="polite">
   <div class="bhead"><span class="clock" id="clock">--/-- --:--</span><span class="lbl" id="boardlbl">選んだサービスの いまの状態</span></div>
@@ -197,6 +197,7 @@ function D(s){return new Date(s+J);}
 var SVC=[
  {id:'myna',cat:'役所・行政',name:'マイナポータル(全体)',p:[['2026-12-29T00:00','2027-01-04T08:30']],k:'o',memo:'マイナ保険証の初回利用登録なども止まる。医療機関での資格確認には影響なし(厚労省)。',src:'https://www.mhlw.go.jp/stf/newpage_78404.html',sl:'厚生労働省(12/25)',todo:'マイナポータルで要る証明や通知は1月4日8時30分以降に。年内の手続きは役所の窓口か郵送で(Day 67)'},
  {id:'etax',cat:'役所・行政',name:'e-Tax',p:[['2026-12-29T00:00','2027-01-04T08:30']],k:'m',memo:'12/29〜1/3は終日メンテナンス。1/4の再開時刻は公式の利用可能時間カレンダーで確認を(表は8時30分で仮置き)。',src:'https://curythm.com/blog/nenmatsu-nenshi-zeimusho/',sl:'解説記事(公式カレンダーをもとに)',src2:'https://www.e-tax.nta.go.jp/',sl2:'e-Tax 利用可能時間',todo:'e-Taxでの送信・電子納税は1月4日以降に'},
+ {id:'nenkin',cat:'役所・行政',name:'ねんきんネット(マイナポータル経由のログイン・電子申請)',p:[['2026-12-23T00:00',null]],k:'o',memo:'マイナポータルの不正アクセス対応で、マイナポータルを通す機能と電子申請が使えない。復旧時期は未定(日本年金機構 12/25)。12/29〜1/4朝はマイナポータル全体も止まる。ねんきんネットのユーザIDで入る場合は公式で確認を。',src:'https://www.nenkin.go.jp/oshirase/taisetu/kojin/2026/202612/1225.html',sl:'日本年金機構(12/25)',src2:'https://www.nenkin.go.jp/oshirase/taisetu/kojin/2026/202612/122303.html',sl2:'日本年金機構(12/23)',todo:'年金の手続きは年明けの開所日(1月4日)以降に年金事務所の窓口か郵送で'},
  {id:'yatm',cat:'銀行・ATM',name:'ゆうちょ銀行 ATM(小型ATMを除く)',p:[['2026-12-31T21:00','2027-01-01T07:00']],k:'m',memo:'1/1〜3はホリデーサービス実施ATMで預け入れ・払い戻し可。駅・商業施設のATMは手数料がかかる場合あり。窓口は12/30まで、1/4から。',src:'https://www.jp-bank.japanpost.jp/news/2026/news_id002529.html',sl:'ゆうちょ銀行のお知らせ',src2:'https://curythm.com/blog/nenmatsu-nenshi-yucho-ginko/',sl2:'解説記事',todo:'正月に使う現金は12月31日21時より前に引き出す(ゆうちょATM)'},
  {id:'yfuri',cat:'銀行・ATM',name:'ゆうちょ銀行 他行あて振込',p:[['2026-12-31T23:55','2027-01-01T07:00'],['2027-01-02T23:55','2027-01-03T07:00']],k:'m',memo:'休業日の他行あては相手の入金が1/4以降になるのが一般的。',src:'https://www.jp-bank.japanpost.jp/news/2026/news_id002529.html',sl:'ゆうちょ銀行のお知らせ',src2:'https://blog.pc-k.co.jp/good-living/yucho-bank-new-year-services-2026-2027/',sl2:'解説記事',todo:'急ぎの他行あて振込は12月30日(水)の営業時間内に'},
  {id:'yapp',cat:'銀行・ATM',name:'ゆうちょ通帳アプリ・ゆうちょダイレクト(短時間)',p:[['2026-12-30T23:55','2026-12-31T00:05'],['2027-01-01T03:15','2027-01-01T03:25'],['2027-01-03T04:15','2027-01-03T04:25']],k:'m',memo:'止まるのは10分ずつ。振込はアプリのサービス時間中でも使えない時間帯あり(公式の注記)。',src:'https://www.jp-bank.japanpost.jp/aboutus/press/2026/pdf/pr26112401.pdf',sl:'ゆうちょ銀行(11/24)',src2:'https://smartscope.blog/blog/japan-post-bank-new-year-2026-2027-automated-2026/',sl2:'解説記事'},
