@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>iDeCoと退職金 どちらを先に受け取る? 受け取り順の年表けいさん 2027</title>
+<meta name="description" content="iDeCo(企業型DCを含む)の一時金と会社の退職金を、同じ年・iDeCoが先・退職金が先のどれで受け取ると税がいくらになるかを比べる計算帳。2026年1月から、iDeCoを先に受け取った場合に控除が調整される期間が5年から10年に延びた(解説記事による)点、退職金が先なら19年の点を年表に重ねて表示します。入力は送信しません。">
+<link rel="canonical" href="https://alternativestudio2021-collab.github.io/daily-launch-sites/day074-uketori-jun/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="iDeCoと退職金 どちらを先に受け取る? 受け取り順の年表けいさん 2027">
+<meta property="og:description" content="勤続年数・退職金・iDeCoの加入年数と一時金を入れると、受け取る順と年ごとに退職所得控除と税の目安を並べ、10年・19年の調整がかかるかを年表で示します。">
+<meta property="og:url" content="https://alternativestudio2021-collab.github.io/daily-launch-sites/day074-uketori-jun/">
+<meta property="og:site_name" content="毎日ひとつの小さな道具箱">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPMincho:wght@400;700&family=BIZ+UDPGothic:wght@400;700&display=swap">
+<style>
+:root{
+  --paper:#f5f0e4; --card:#fffdf7; --ink:#1f2a24; --sub:#5e675f; --line:#d9d1bd; --rule:#b9ae93;
+  --pine:#235c46; --pine-soft:#dcebe3; --shu:#b8452b; --shu-soft:#f7e0d7; --gold:#a07a1c; --gold-soft:#f4ead0;
+  --m:"BIZ UDPMincho","Hiragino Mincho ProN",serif; --g:"BIZ UDPGothic","Hiragino Sans","Noto Sans JP",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root{
+  --paper:#16191a; --card:#1f2423; --ink:#e9e4d6; --sub:#a9ad9f; --line:#353b37; --rule:#4a5148;
+  --pine:#8fd0b2; --pine-soft:#1d3329; --shu:#f0a088; --shu-soft:#3b221b; --gold:#e0bf6a; --gold-soft:#332b17; color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--g);line-height:1.75;font-size:16px}
+.wrap{max-width:920px;margin:0 auto;padding:0 16px 60px}
+header.top{border-bottom:3px double var(--rule);padding:28px 0 18px;margin-bottom:18px}
+.kicker{font-size:13px;letter-spacing:.12em;color:var(--pine);font-weight:700}
+h1{font-family:var(--m);font-size:clamp(25px,5.4vw,40px);line-height:1.35;margin:6px 0 10px;font-weight:700}
+h1 .q{color:var(--shu)}
+.lead{margin:0;color:var(--sub);font-size:15px}
+.band{background:var(--gold-soft);border-left:5px solid var(--gold);padding:10px 14px;border-radius:4px;font-size:14px;margin:14px 0}
+section{margin:30px 0}
+h2{font-family:var(--m);font-size:22px;margin:0 0 12px;display:flex;gap:10px;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:6px}
+h2 .n{font-family:var(--g);font-size:13px;color:#fff;background:var(--pine);padding:1px 8px;border-radius:2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+fieldset{border:1px solid var(--line);border-radius:8px;padding:10px 14px 14px;margin:0;background:var(--card)}
+legend{font-family:var(--m);font-weight:700;padding:0 6px}
+legend.t{color:var(--pine)} legend.i{color:var(--shu)}
+label{display:block;font-size:14px;margin-top:10px;color:var(--sub)}
+input,select{width:100%;font:inherit;font-size:17px;padding:8px 10px;border:1px solid var(--rule);border-radius:6px;background:var(--paper);color:var(--ink)}
+input:focus,select:focus{outline:3px solid var(--gold);outline-offset:1px}
+.unit{display:flex;align-items:center;gap:6px}.unit span{white-space:nowrap;font-size:14px;color:var(--sub)}
+.hint{font-size:12.5px;color:var(--sub);margin:4px 0 0}
+.tl{margin-top:16px;overflow-x:auto}
+.tl svg{display:block;min-width:620px;width:100%;height:auto}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--sub);margin-top:6px}
+.legend i{display:inline-block;width:14px;height:10px;margin-right:4px;vertical-align:middle;border-radius:2px}
+.verdict{font-family:var(--m);font-size:19px;margin:14px 0 4px}
+.verdict b{color:var(--shu)}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:right;vertical-align:top}
+th:first-child,td:first-child{text-align:left}
+thead th{font-size:13px;color:var(--sub);font-weight:700;border-bottom:2px solid var(--rule)}
+tr.best td{background:var(--pine-soft)}
+tr.ng td{color:var(--sub);text-decoration:line-through}
+.tag{display:inline-block;font-size:12px;padding:0 6px;border-radius:3px;margin-left:4px;text-decoration:none}
+.tag.adj{background:var(--shu-soft);color:var(--shu)}.tag.ok{background:var(--pine-soft);color:var(--pine)}.tag.ngt{background:var(--line);color:var(--sub)}
+.scroll{overflow-x:auto}
+.detail{font-size:13.5px;color:var(--sub);margin-top:10px;white-space:pre-line}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+button,.btn{font:inherit;font-size:14px;padding:8px 14px;border-radius:6px;border:1px solid var(--pine);background:var(--pine);color:#fff;cursor:pointer;text-decoration:none}
+button.sub,.btn.sub{background:transparent;color:var(--pine)}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.rule{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--pine);border-radius:6px;padding:12px 14px;font-size:14.5px}
+.rule.r2{border-top-color:var(--shu)}.rule.r3{border-top-color:var(--gold)}
+.rule h3{font-family:var(--m);margin:0 0 6px;font-size:17px}
+.big{font-family:var(--m);font-size:30px;color:var(--shu);line-height:1.2}
+details{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:10px 14px;margin:8px 0}
+summary{cursor:pointer;font-weight:700}
+.pr{background:var(--card);border:1px dashed var(--rule);border-radius:6px;padding:12px 14px;font-size:15px}
+.pr .tag{background:var(--gold);color:#fff;margin:0 8px 0 0}
+ol.src{font-size:13px;color:var(--sub);padding-left:22px;word-break:break-all}
+.note{font-size:13px;color:var(--sub)}
+footer{border-top:3px double var(--rule);margin-top:40px;padding-top:14px;font-size:13px;color:var(--sub)}
+a{color:var(--pine)}
+.chk li{margin:4px 0}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"iDeCoと退職金を同じ年に受け取るとどうなりますか","acceptedAnswer":{"@type":"Answer","text":"同じ年に受け取ると、2つを合計した金額から、重なっていない期間も含めた全体の期間で計算した退職所得控除を1回だけ差し引きます。勤続年数とiDeCoの加入期間がほぼ重なる人は、控除が増えにくく、別の年に分けた場合より税が多くなることがあります。"}},
+{"@type":"Question","name":"2026年から何が変わりましたか(10年ルール)","acceptedAnswer":{"@type":"Answer","text":"解説記事では、2025年度の税制改正により、iDeCoなどの一時金を先に受け取り、その後に退職金を受け取る場合、退職金の年の前年以前9年以内(以前は4年以内)にiDeCoを受け取っていると、重なる期間の控除が調整されると説明されています。2026年1月1日以後に受け取る退職金から適用とされています。暦年で数えるため、2026年にiDeCoを受け取ったなら、2036年以降の退職金で調整がなくなる計算です。"}},
+{"@type":"Question","name":"退職金を先に受け取ってからiDeCoを受け取る場合は","acceptedAnswer":{"@type":"Answer","text":"iDeCoの年の前年以前19年以内に退職金を受け取っていると、重なる期間の控除が調整されると解説されています(2022年4月から14年→19年)。iDeCoの一時金は75歳までに受け取る必要があるため、60歳で退職した人が19年以上あけるのは難しく、多くの場合は調整がかかります。"}},
+{"@type":"Question","name":"このページの計算どおりに税金が決まりますか","acceptedAnswer":{"@type":"Answer","text":"いいえ。勤続5年以下の場合の特例、障害による退職の加算、先に受け取った額が控除額より少ないときの期間の数え方、年金での受け取りなどは単純化しています。結果は受け取り方を考えるための目安で、実際の手続きの前に勤務先・iDeCoの運営管理機関・税務署か税理士に確かめてください。"}}
+]}
+</script>
+</head><body>
+<div class="wrap">
+<header class="top">
+<div class="kicker">毎日ひとつの小さな道具箱 Day 074 ・ 2026年12月31日</div>
+<h1>iDeCoと退職金 <span class="q">どちらを先に</span>受け取る?<br>受け取り順の年表けいさん</h1>
+<p class="lead">勤続年数・退職金、iDeCo(企業型DCの一時金も同じ扱い)の加入年数と一時金を入れると、「同じ年」「iDeCoが先」「退職金が先」で、退職所得控除と税の目安がどう変わるかを並べます。2026年1月から延びた「10年」と、退職金が先のときの「19年」を年表に重ねて見せます。</p>
+<div class="band"><b>2026年12月31日時点の内容です。</b>10年・19年の数え方は、FP・証券会社・税理士の解説記事どうしで照らし合わせたもので、国税庁の原文はこの作成環境から開けていません。数字は受け取り方を考えるための目安で、税の個別の判断はしません。入力した金額はこの端末の中だけで計算し、送信しません。</div>
+</header>
+
+<section id="input">
+<h2><span class="n">01</span>あなたの数字を入れる</h2>
+<div class="grid">
+<fieldset><legend class="t">会社の退職金</legend>
+<label for="tYears">勤続年数</label><div class="unit"><input id="tYears" type="number" min="1" max="60" step="1" value="38" inputmode="numeric"><span>年</span></div>
+<p class="hint">1年に満たない端数は切り上げて1年に数えます。</p>
+<label for="tAmt">退職金(一時金で受け取る額)</label><div class="unit"><input id="tAmt" type="number" min="0" step="10" value="2000" inputmode="numeric"><span>万円</span></div>
+<label for="tYear">受け取る年</label><div class="unit"><input id="tYear" type="number" min="2026" max="2075" step="1" value="2031" inputmode="numeric"><span>年</span></div>
+<label for="tAge">その年の12月31日の年齢</label><div class="unit"><input id="tAge" type="number" min="50" max="75" step="1" value="60" inputmode="numeric"><span>歳</span></div>
+</fieldset>
+<fieldset><legend class="i">iDeCo(企業型DCの一時金も)</legend>
+<label for="iYears">掛金を払った年数(加入期間)</label><div class="unit"><input id="iYears" type="number" min="1" max="50" step="1" value="20" inputmode="numeric"><span>年</span></div>
+<label for="iAmt">一時金で受け取る額</label><div class="unit"><input id="iAmt" type="number" min="0" step="10" value="800" inputmode="numeric"><span>万円</span></div>
+<label for="iYear">いま考えている受け取り年</label><div class="unit"><input id="iYear" type="number" min="2026" max="2075" step="1" value="2031" inputmode="numeric"><span>年</span></div>
+<label for="ovl">勤続期間と重なる年数</label><div class="unit"><input id="ovl" type="number" min="0" max="50" step="1" value="20" inputmode="numeric"><span>年</span></div>
+<p class="hint">会社員の間ずっとiDeCoに入っていたなら加入期間と同じ。退職後に入った期間は除きます(1年未満は切り捨て)。</p>
+</fieldset>
+</div>
+<div class="btns"><button type="button" id="ex1" class="sub">例:60歳退職・iDeCo20年</button><button type="button" id="ex2" class="sub">例:iDeCoを先に・65歳まで勤める</button><button type="button" id="ex3" class="sub">例:iDeCoの額が小さい</button></div>
+</section>
+
+<section id="result">
+<h2><span class="n">02</span>受け取り順ごとの税の目安</h2>
+<div class="card">
+<div class="tl" id="tl" aria-label="受け取りの年表"></div>
+<div class="legend"><span><i style="background:var(--pine)"></i>退職金</span><span><i style="background:var(--shu)"></i>iDeCo一時金</span><span><i style="background:var(--shu-soft);border:1px solid var(--shu)"></i>退職金のあとに受け取ると調整される期間(19年)</span><span><i style="background:var(--gold-soft);border:1px solid var(--gold)"></i>iDeCoのあとに退職金を受け取ると調整される期間(10年)</span></div>
+<p class="verdict" id="verdict"></p>
+<div class="scroll"><table id="tbl"><thead><tr><th>受け取り方</th><th>退職金の控除</th><th>iDeCoの控除</th><th>所得税+復興・防衛</th><th>住民税</th><th>税の合計</th><th>手取り</th></tr></thead><tbody></tbody></table></div>
+<p class="detail" id="detail"></p>
+<div class="btns"><button type="button" id="copy">結果をコピー</button><button type="button" id="print" class="sub">印刷</button></div>
+<p class="note">所得税は退職所得の速算表で計算し、復興特別所得税と防衛特別所得税(2027年から1%、復興は1.1%に下がり合計2.1%は同じ)を加えています。住民税は退職所得の10%。100円未満切り捨て。iDeCoは原則60〜75歳の間に受け取ります(加入期間が10年未満だと受け取り開始が遅くなることがあります)。</p>
+</div>
+</section>
+
+<section id="rules">
+<h2><span class="n">03</span>年表で見る3つの決まり</h2>
+<div class="rules">
+<div class="rule"><h3>同じ年に受け取る</h3><p>2つを足した額から、全体の期間(重ならない部分も含む)の控除を<b>1回だけ</b>引く。勤続期間の中にiDeCoの加入期間がすっぽり入る人は、iDeCoの分の控除はほぼ増えません。</p></div>
+<div class="rule r3"><h3>iDeCoが先 → 退職金</h3><div class="big">10年</div><p>退職金の年の<b>前年以前9年以内</b>にiDeCoを受け取っていると、重なる期間の控除を退職金の側で差し引く(2026年1月から。以前は4年以内=いわゆる5年ルール)。暦年で数えるので、2026年に受け取ったら2036年以降の退職金は調整なし。</p></div>
+<div class="rule r2"><h3>退職金が先 → iDeCo</h3><div class="big">19年</div><p>iDeCoの年の<b>前年以前19年以内</b>に退職金を受け取っていると、重なる期間の控除をiDeCoの側で差し引く(2022年4月から。以前は14年)。iDeCoは75歳までに受け取るので、60歳退職なら19年あけるのはほぼ無理です。</p></div>
+</div>
+<details><summary>退職所得控除の早見(勤続・加入年数ごと)</summary>
+<div class="scroll"><table id="kojoTbl"><thead><tr><th>年数</th><th>控除額</th><th>年数</th><th>控除額</th></tr></thead><tbody></tbody></table></div>
+<p class="note">20年以下は40万円×年数(最低80万円)、20年を超えると800万円+70万円×(年数−20年)。障害が原因の退職は100万円加算(このページでは入れていません)。</p>
+</details>
+<details><summary>計算を単純にしている点</summary>
+<ul class="chk">
+<li>先に受け取った額がその控除額より少ないときは、控除を使い切っていない分だけ重なる期間が短く数えられます。このページは「受け取った額に見合う年数」で近似しています。</li>
+<li>勤続5年以下の退職金(短期退職手当等・特定役員)は2分の1にならない部分があります。このページでは扱いません。</li>
+<li>年金で受け取る場合(公的年金等の雑所得、他の年金と合算)は計算していません。</li>
+<li>調整後の控除が80万円を下回る場合の扱いは、国税庁の計算方法で確かめてください。</li>
+</ul>
+</details>
+</section>
+
+<section id="todo">
+<h2><span class="n">04</span>受け取る前に確かめること</h2>
+<ol class="chk">
+<li>勤務先の退職金規程で、一時金か年金か、併用できるか、支給が退職の翌年になることがあるか。</li>
+<li>iDeCoの運営管理機関で、加入期間(掛金を払った月数)と、一時金・年金・併用の選び方、請求の時期。</li>
+<li>企業型DCがある人は、企業型DCとiDeCoを同じ年に受け取るか(どちらも「iDeCo側」として合算します)。</li>
+<li>退職所得の受給に関する申告書を出すこと。出さないと20.42%で源泉徴収され、確定申告で精算が必要になります。</li>
+<li>受け取りを遅らせる間の運用・口座管理手数料と、受け取り年齢の上限(75歳)。</li>
+</ol>
+</section>
+
+<section id="fp">
+<h2><span class="n">05</span>家計全体で相談したいとき</h2>
+<p style="margin:0 0 10px;font-size:15px">受け取り方は、退職後の生活費、年金を受け取り始める年、住宅ローンの残りによっても変わります。家計全体で考えたいときは、相談先を使う方法もあります。</p>
+<div class="pr"><span class="tag">PR</span>
+<a href="https://px.a8.net/svt/ejp?a8mat=4BEFL6+1U34XE+4GN2+1NJK7M" rel="nofollow">老後資金・資産形成をFPに無料相談！厳選プロが丁寧サポート【ガーデン】</a>
+<img border="0" width="1" height="1" src="https://www15.a8.net/0.gif?a8mat=4BEFL6+1U34XE+4GN2+1NJK7M" alt="">
+<p style="margin:8px 0 0;font-size:13px;color:var(--sub)">広告リンクです。申し込みがあると、このサイトに紹介料が入ることがあります。このページの計算は広告主と関係なく作っています。税額の最終的な確認は税務署・税理士へ。</p>
+</div>
+</section>
+
+<section id="faq">
+<h2><span class="n">06</span>よくある質問</h2>
+<details><summary>同じ年に受け取るとどうなりますか</summary><p>2つを合計した金額から、全体の期間で計算した控除を1回だけ引きます。勤続期間とiDeCoの加入期間がほぼ重なる人は控除がほとんど増えず、別の年に分けた場合より税が多くなることがあります。</p></details>
+<details><summary>2026年から何が変わりましたか</summary><p>iDeCoなどを先に受け取り、その後に退職金を受け取る場合、調整される範囲が「前年以前4年以内」から「前年以前9年以内」に広がったと解説されています。2026年1月1日以後に受け取る退職金から適用とされています。境目に当たる人は、受け取りの年を決める前に確かめてください。</p></details>
+<details><summary>退職金が先なら、iDeCoはいつでもいいですか</summary><p>19年以内なら重なる期間の控除が差し引かれます。ただしiDeCoの額が小さく、退職金で控除を使い切っていない場合は、調整後も税がほとんどかからないことがあります。年表の計算で比べてください。</p></details>
+<details><summary>このページの計算どおりに税金が決まりますか</summary><p>いいえ。特例や期間の数え方を単純化した目安です。手続きの前に、勤務先・運営管理機関・税務署か税理士に確かめてください。</p></details>
+</section>
+
+<section id="share">
+<h2><span class="n">07</span>家族に送る</h2>
+<div class="card"><p id="shareText" style="margin:0">iDeCoと退職金、同じ年に受け取るか、ずらすかで税が変わるそう。2026年から「iDeCoが先なら10年」に延びたので、受け取る年を決める前に年表で比べられるページ。https://alternativestudio2021-collab.github.io/daily-launch-sites/day074-uketori-jun/</p>
+<div class="btns"><a class="btn" id="line" target="_blank" rel="noopener">LINEで送る</a><a class="btn sub" id="xpost" target="_blank" rel="noopener">Xに投稿</a><button type="button" class="sub" id="copyShare">文をコピー</button></div>
+<p class="note">送られるのはこの文とURLだけで、入力した金額は含まれません。</p></div>
+<p class="note">あわせて使える道具:<a href="../day065-kawarime-koyomi/">2027年 わが家の変わり目暦</a> ・ <a href="../day071-kodomo-nisa-otoshidama/">お年玉をこどもNISAに</a> ・ <a href="../day062-taiko-shiwake/">税制改正大綱2027 仕分け帳</a> ・ <a href="../">一覧</a></p>
+</section>
+
+<section id="sources">
+<h2><span class="n">08</span>出典</h2>
+<ol class="src">
+<li><a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2732.htm">国税庁 タックスアンサー No.2732 退職手当等を受けたとき(所得税)</a>(この環境からは本文未確認)</li>
+<li><a href="https://www.nta.go.jp/about/organization/tokyo/bunshokaito/gensenshotoku/240322/01.htm">国税庁 東京国税局 文書回答事例(退職手当等の勤続期間の調整)</a>(本文未確認)</li>
+<li><a href="https://www.mhlw.go.jp/content/12500000/001726957.pdf">厚生労働省 iDeCo等の制度改正の資料</a></li>
+<li><a href="https://finance.limo.media/articles/443">LIMO 【退職金とiDeCo】2026年の「10年ルール」で税負担増?</a></li>
+<li><a href="https://www.soico.jp/no1/news/securities/5813">ナンバーワン 退職金とiDeCoの受け取り方は?税金を減らす順序を解説【2026年】</a></li>
+<li><a href="https://www.soico.jp/no1/news/securities/5713">ナンバーワン iDeCoと退職金はどちらを先に受け取る?税制改正対応の最適戦略</a></li>
+<li><a href="https://www.daiwa.jp/lp_dc/ideco/column/article_344/">大和証券 ライフプランコラム vol.344 退職金を先、iDeCoを後の場合</a></li>
+<li><a href="https://money-career.com/article/691">iDeCoの退職所得控除の19年ルールとは?</a></li>
+<li><a href="https://money-lifehack.com/article/6517">iDeCoの賢い受け取り方は?一時金・年金の違いと「10年ルール」の注意点</a></li>
+<li><a href="https://www.zeiri4.com/c_1076/q_169812/">税理士ドットコム 退職金が控除額に満たない場合の扱い(相談事例)</a></li>
+<li><a href="https://sogyotecho.jp/low-revision-2027/">創業手帳 2027年 法改正一覧(防衛特別所得税・復興特別所得税)</a></li>
+</ol>
+</section>
+
+<footer>このページは「毎日ひとつの小さな道具箱」の1本です。国税庁・厚生労働省・金融機関とは関係ありません。税・投資の助言ではなく、受け取り方を考えるための計算の目安です。作成 2026年12月31日。</footer>
+</div>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const yen=v=>Math.round(v).toLocaleString('ja-JP')+'円';
+const man=v=>(Math.round(v/1000)/10).toLocaleString('ja-JP',{maximumFractionDigits:1})+'万円';
+function kojo(y){y=Math.max(0,Math.ceil(y)); if(y===0)return 0; if(y<=20)return Math.max(400000*y,800000); return 8000000+700000*(y-20);}
+function usedYears(amount){ // 受け取った額に見合う年数(切り捨て)
+  if(amount<=8000000) return Math.floor(amount/400000);
+  return 20+Math.floor((amount-8000000)/700000);
+}
+function incomeTax(t){
+  const b=[[1950000,.05,0],[3300000,.10,97500],[6950000,.20,427500],[9000000,.23,636000],[18000000,.33,1536000],[40000000,.40,2796000],[Infinity,.45,4796000]];
+  for(const [lim,r,d] of b){ if(t<lim) return Math.max(0,t*r-d); }
+}
+function taxOn(income,k){
+  const taxable=Math.floor(Math.max(0,income-k)/2/1000)*1000;
+  const it=Math.floor(incomeTax(taxable)*1.021/100)*100;
+  const rt=Math.floor(taxable*0.10/100)*100;
+  return {taxable,it,rt};
+}
+function read(){
+  const n=(id,d)=>{const v=parseFloat($(id).value);return isFinite(v)?v:d;};
+  const tYears=Math.max(1,n('tYears',1)),iYears=Math.max(1,n('iYears',1));
+  let ovl=Math.max(0,Math.floor(n('ovl',0))); ovl=Math.min(ovl,Math.ceil(tYears),Math.ceil(iYears));
+  return {tYears,tAmt:Math.max(0,n('tAmt',0))*10000,tYear:Math.round(n('tYear',2031)),tAge:Math.round(n('tAge',60)),
+    iYears,iAmt:Math.max(0,n('iAmt',0))*10000,iYear:Math.round(n('iYear',2031)),ovl};
+}
+function scenario(p,iYear,label){
+  const age=p.tAge+(iYear-p.tYear);
+  const out={label,iYear,age,ok:age>=60&&age<=75,adj:''};
+  if(iYear===p.tYear){
+    const total=Math.ceil(p.tYears)+Math.ceil(p.iYears)-p.ovl;
+    const k=kojo(total); const t=taxOn(p.tAmt+p.iAmt,k);
+    Object.assign(out,{kT:k,kI:null,it:t.it,rt:t.rt,note:'合算して控除1回(期間'+total+'年)',same:true});
+  }else if(iYear<p.tYear){
+    const kI=kojo(p.iYears); const a=taxOn(p.iAmt,kI);
+    let kT=kojo(p.tYears); let over=0;
+    if(p.tYear-iYear<=9 && p.ovl>0){
+      over=p.iAmt<kI?Math.min(p.ovl,usedYears(p.iAmt)):p.ovl;
+      if(over>0){kT=Math.max(0,kT-kojo(over)); out.adj='10年';}
+    }
+    const b=taxOn(p.tAmt,kT);
+    Object.assign(out,{kT,kI,it:a.it+b.it,rt:a.rt+b.rt,note:out.adj?'退職金の控除から重なる'+over+'年分を差し引き':'調整なし(10年以上あいている)'});
+  }else{
+    const kT=kojo(p.tYears); const a=taxOn(p.tAmt,kT);
+    let kI=kojo(p.iYears); let over=0;
+    if(iYear-p.tYear<=19 && p.ovl>0){
+      over=p.tAmt<kT?Math.min(p.ovl,usedYears(p.tAmt)):p.ovl;
+      if(over>0){kI=Math.max(0,kI-kojo(over)); out.adj='19年';}
+    }
+    const b=taxOn(p.iAmt,kI);
+    Object.assign(out,{kT,kI,it:a.it+b.it,rt:a.rt+b.rt,note:out.adj?'iDeCoの控除から重なる'+over+'年分を差し引き':'調整なし(20年以上あいている)'});
+  }
+  out.tax=out.it+out.rt; out.net=p.tAmt+p.iAmt-out.tax; return out;
+}
+let last=null;
+function render(){
+  const p=read();
+  const cand=[];
+  const seen=new Set();
+  const add=(y,l)=>{if(seen.has(y))return;seen.add(y);cand.push(scenario(p,y,l));};
+  add(p.iYear,'いま考えている年(iDeCo '+p.iYear+'年)');
+  add(p.tYear,'同じ年に受け取る('+p.tYear+'年)');
+  add(p.tYear-10,'iDeCoを10年前に('+(p.tYear-10)+'年)');
+  add(p.tYear+1,'iDeCoを退職金の翌年に('+(p.tYear+1)+'年)');
+  add(p.tYear+20,'iDeCoを20年後に('+(p.tYear+20)+'年)');
+  const valid=cand.filter(c=>c.ok);
+  const best=valid.length?valid.reduce((a,b)=>b.tax<a.tax?b:a):null;
+  const tb=document.querySelector('#tbl tbody'); tb.innerHTML='';
+  cand.forEach(c=>{
+    const tr=document.createElement('tr');
+    if(!c.ok) tr.className='ng'; else if(best&&c===best) tr.className='best';
+    const tag=!c.ok?'<span class="tag ngt">'+c.age+'歳で受け取れない</span>':(c.adj?'<span class="tag adj">'+c.adj+'の調整</span>':(c.same?'':'<span class="tag ok">調整なし</span>'));
+    tr.innerHTML='<td>'+c.label+tag+'<br><span class="note">iDeCo受け取り時 '+c.age+'歳・'+c.note+'</span></td><td>'+man(c.kT)+'</td><td>'+(c.kI===null?'(合算)':man(c.kI))+'</td><td>'+yen(c.it)+'</td><td>'+yen(c.rt)+'</td><td><b>'+yen(c.tax)+'</b></td><td>'+man(c.net)+'</td>';
+    tb.appendChild(tr);
+  });
+  const cur=cand[0];
+  let v='';
+  if(best){
+    const diff=cur.ok?cur.tax-best.tax:null;
+    if(best===cur) v='いま考えている年は、比べた中で<b>税がいちばん少ない</b>組み合わせです(税の合計 '+yen(cur.tax)+')。';
+    else if(diff!==null) v='「'+best.label+'」にすると、いま考えている年より税が<b>'+yen(diff)+'少ない</b>目安です。';
+    else v='いま考えている年はiDeCoを受け取れない年齢です。比べた中では「'+best.label+'」の税がいちばん少ない目安です。';
+  } else v='比べた年はどれもiDeCoを受け取れる年齢(60〜75歳)から外れています。年齢と年を見直してください。';
+  $('verdict').innerHTML=v;
+  const tAlone=taxOn(p.tAmt,kojo(p.tYears)), iAlone=taxOn(p.iAmt,kojo(p.iYears));
+  $('detail').textContent='それぞれ単独で計算した場合:退職金 控除'+man(kojo(p.tYears))+'・税'+yen(tAlone.it+tAlone.rt)+' / iDeCo 控除'+man(kojo(p.iYears))+'・税'+yen(iAlone.it+iAlone.rt)+'(調整がまったくかからない理想の形の目安)。'+
+    (p.iAmt<kojo(p.iYears)?'\niDeCoの額が控除額より小さいため、iDeCoが先なら退職金側で差し引く年数は '+Math.min(p.ovl,usedYears(p.iAmt))+'年 と近似しています。':'')+
+    (p.tYears<=5?'\n勤続5年以下は2分の1にならない部分があり、この計算より税が多くなることがあります。':'');
+  drawTL(p,cand,best);
+  last={p,cand,best};
+}
+function drawTL(p,cand,best){
+  const ys=[p.tYear,p.iYear,p.tYear-10,p.tYear+20];
+  const y0=Math.min(...ys)-1, y1=Math.max(...ys)+1;
+  const W=900,H=150,L=40,R=20; const sx=y=>L+(y-y0)/(y1-y0)*(W-L-R);
+  const css=getComputedStyle(document.documentElement);
+  const c=k=>css.getPropertyValue(k).trim();
+  let s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="退職金とiDeCoの受け取り年の年表">';
+  // 10年窓(退職金の前9年)
+  s+='<rect x="'+sx(p.tYear-9)+'" y="34" width="'+(sx(p.tYear)-sx(p.tYear-9))+'" height="34" fill="'+c('--gold-soft')+'" stroke="'+c('--gold')+'"/>';
+  s+='<text x="'+sx(p.tYear-9)+'" y="28" font-size="12" fill="'+c('--gold')+'">ここでiDeCoを受け取ると退職金の控除を調整(前9年)</text>';
+  // 19年窓(退職金の後19年)
+  s+='<rect x="'+sx(p.tYear)+'" y="78" width="'+(sx(p.tYear+19)-sx(p.tYear))+'" height="34" fill="'+c('--shu-soft')+'" stroke="'+c('--shu')+'"/>';
+  s+='<text x="'+(sx(p.tYear)+6)+'" y="128" font-size="12" fill="'+c('--shu')+'">ここでiDeCoを受け取るとiDeCoの控除を調整(後19年)</text>';
+  // 目盛り
+  s+='<line x1="'+L+'" y1="74" x2="'+(W-R)+'" y2="74" stroke="'+c('--rule')+'"/>';
+  for(let y=y0;y<=y1;y++){const x=sx(y);const major=(y%5===0);s+='<line x1="'+x+'" y1="'+(major?66:70)+'" x2="'+x+'" y2="78" stroke="'+c('--rule')+'"/>';if(major)s+='<text x="'+x+'" y="146" font-size="11" text-anchor="middle" fill="'+c('--sub')+'">'+y+'</text>';}
+  // 75歳の線
+  const y75=p.tYear+(75-p.tAge); if(y75>=y0&&y75<=y1){const x=sx(y75);s+='<line x1="'+x+'" y1="20" x2="'+x+'" y2="120" stroke="'+c('--sub')+'" stroke-dasharray="4 3"/><text x="'+(x-4)+'" y="16" font-size="11" text-anchor="end" fill="'+c('--sub')+'">75歳(iDeCoの期限)</text>';}
+  // 退職金
+  const xt=sx(p.tYear); s+='<line x1="'+xt+'" y1="20" x2="'+xt+'" y2="120" stroke="'+c('--pine')+'" stroke-width="3"/><text x="'+xt+'" y="140" font-size="12" text-anchor="middle" fill="'+c('--pine')+'" font-weight="700">退職金 '+p.tYear+'</text>';
+  // iDeCo 候補
+  cand.forEach((k,i)=>{ if(k.iYear<y0||k.iYear>y1)return; const x=sx(k.iYear); const isCur=i===0; const isBest=best&&k===best;
+    s+='<circle cx="'+x+'" cy="74" r="'+(isCur?9:6)+'" fill="'+(k.ok?c('--shu'):c('--line'))+'" stroke="'+(isBest?c('--pine'):c('--card'))+'" stroke-width="'+(isBest?3:2)+'"/>';
+    if(isCur) s+='<text x="'+x+'" y="56" font-size="12" text-anchor="middle" fill="'+c('--shu')+'" font-weight="700">iDeCo '+k.iYear+'</text>';
+  });
+  s+='</svg>'; $('tl').innerHTML=s;
+}
+function resultText(){
+  if(!last) return '';
+  const {p,cand}=last;
+  let t='iDeCoと退職金の受け取り順(目安)\n退職金 '+man(p.tAmt)+'・勤続'+p.tYears+'年・'+p.tYear+'年 / iDeCo '+man(p.iAmt)+'・加入'+p.iYears+'年・重なり'+p.ovl+'年\n';
+  cand.forEach(c=>{t+='- '+c.label+':'+(c.ok?'税 '+yen(c.tax)+(c.adj?'('+c.adj+'の調整)':''):'受け取れない年齢')+'\n';});
+  return t+'https://alternativestudio2021-collab.github.io/daily-launch-sites/day074-uketori-jun/';
+}
+function copy(text,btn){navigator.clipboard&&navigator.clipboard.writeText(text).then(()=>{const o=btn.textContent;btn.textContent='コピーしました';setTimeout(()=>btn.textContent=o,1500);});}
+$('copy').onclick=e=>copy(resultText(),e.target);
+$('print').onclick=()=>window.print();
+$('copyShare').onclick=e=>copy($('shareText').textContent,e.target);
+const st=encodeURIComponent($('shareText').textContent);
+$('line').href='https://line.me/R/msg/text/?'+st; $('xpost').href='https://twitter.com/intent/tweet?text='+st;
+const set=(o)=>{for(const k in o)$(k).value=o[k];render();};
+$('ex1').onclick=()=>set({tYears:38,tAmt:2000,tYear:2031,tAge:60,iYears:20,iAmt:800,iYear:2031,ovl:20});
+$('ex2').onclick=()=>set({tYears:43,tAmt:2200,tYear:2036,tAge:65,iYears:15,iAmt:900,iYear:2031,ovl:15});
+$('ex3').onclick=()=>set({tYears:35,tAmt:1800,tYear:2031,tAge:60,iYears:20,iAmt:300,iYear:2031,ovl:20});
+document.querySelectorAll('input').forEach(i=>i.addEventListener('input',render));
+// 早見表
+const kb=document.querySelector('#kojoTbl tbody'); const yrs=[5,10,15,20,25,30,35,38,40,42,45];
+for(let i=0;i<yrs.length;i+=2){const a=yrs[i],b=yrs[i+1];const tr=document.createElement('tr');tr.innerHTML='<td>'+a+'年</td><td>'+man(kojo(a))+'</td><td>'+(b?b+'年':'')+'</td><td>'+(b?man(kojo(b)):'')+'</td>';kb.appendChild(tr);}
+render();
+window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',render);
+})();
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "59431ea6e48b47b49215d824ddbbe573"}'></script><!-- End Cloudflare Web Analytics -->
+</body></html>
