@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>遅延・運休・欠航の証明 取り置き帳 寒波の年始 2027</title>
+<meta name="description" content="元日からの寒波で電車が遅れた・運休した・飛行機が欠航したときの「証明」を、いつまでにどこで取っておけばいいかを並べます。乗った日と交通機関を入れると、各社のWeb掲載期間から取り置きの期限と残り日数を出し、証明が出ない場合(車の通行止め・全面運休)の残し方と、期限前に保存を思い出すカレンダー(.ics)を作れます。">
+<link rel="canonical" href="https://alternativestudio2021-collab.github.io/daily-launch-sites/day075-chien-shomei/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="遅延・運休・欠航の証明 取り置き帳 寒波の年始 2027">
+<meta property="og:description" content="乗った日と交通機関を入れると、遅延証明・欠航証明をWebで取れる期限と残り日数、証明が出ないときの残し方、思い出し用カレンダーを出します。">
+<meta property="og:url" content="https://alternativestudio2021-collab.github.io/daily-launch-sites/day075-chien-shomei/">
+<meta property="og:site_name" content="毎日ひとつの小さな道具箱">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=BIZ+UDPGothic:wght@400;700&family=Courier+Prime:wght@700&display=swap">
+<style>
+:root{
+  --desk:#e9e2d3; --card:#f7f0de; --card2:#efe5cb; --ink:#2b2418; --sub:#6b604c; --line:#cdbf9f;
+  --red:#b8322a; --red-soft:#f3d8d1; --green:#2f6a4a; --green-soft:#d9ead9; --blue:#2a4f86; --amber:#9a6a12; --amber-soft:#f5e6c4;
+  --f:"BIZ UDPGothic","Hiragino Sans","Noto Sans JP",sans-serif; --h:"Dela Gothic One","Hiragino Sans",sans-serif; --m:"Courier Prime",ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){:root{
+  --desk:#1a1712; --card:#25211a; --card2:#2d281f; --ink:#efe7d6; --sub:#b3a78f; --line:#4a4130;
+  --red:#ef8a7c; --red-soft:#3d1d18; --green:#8fd0a8; --green-soft:#1a2d22; --blue:#9dbbea; --amber:#e5b860; --amber-soft:#3a2c10; color-scheme:dark}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--desk);color:var(--ink);font-family:var(--f);line-height:1.8;font-size:16px}
+a{color:var(--blue)}
+.wrap{max-width:880px;margin:0 auto;padding:20px 16px 56px}
+.crumb{font-size:13px;color:var(--sub)}
+.crumb a{color:var(--sub)}
+.ticket{position:relative;background:var(--card);border:1px solid var(--line);border-radius:6px;margin-top:14px;padding:28px 24px 24px 24px;overflow:hidden}
+.ticket::before{content:"";position:absolute;left:0;right:0;top:0;height:10px;background:repeating-linear-gradient(90deg,var(--red) 0 22px,transparent 22px 30px)}
+.ticket .no{font-family:var(--m);font-size:13px;color:var(--sub);letter-spacing:.12em}
+h1{font-family:var(--h);font-weight:400;font-size:clamp(26px,5.4vw,42px);line-height:1.3;margin:6px 0 10px;text-wrap:balance}
+h1 small{display:block;font-size:.48em;color:var(--red);margin-top:4px;letter-spacing:.04em}
+.lead{margin:0;color:var(--sub);max-width:46em}
+.stamp{position:absolute;right:18px;top:26px;width:92px;height:92px;border:3px solid var(--red);border-radius:50%;color:var(--red);display:grid;place-items:center;text-align:center;font-family:var(--m);font-size:12px;line-height:1.25;transform:rotate(-12deg);opacity:.85}
+.stamp b{font-size:17px;display:block}
+@media (max-width:620px){.stamp{position:static;transform:rotate(-6deg);margin:10px 0 0 auto}}
+.note{margin-top:16px;background:var(--amber-soft);border-left:5px solid var(--amber);padding:10px 14px;border-radius:4px;font-size:14.5px}
+h2{font-family:var(--h);font-weight:400;font-size:22px;margin:40px 0 10px;display:flex;gap:10px;align-items:baseline}
+h2 .n{font-family:var(--m);font-size:15px;color:var(--red);border:2px solid var(--red);border-radius:4px;padding:0 6px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:18px}
+.rows{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:150px 1fr 140px 40px;gap:8px;align-items:end;padding:10px;background:var(--card2);border:1px dashed var(--line);border-radius:4px}
+@media (max-width:640px){.row{grid-template-columns:1fr 1fr}.row .mode{grid-column:1/-1}.row .del{justify-self:end}}
+label{display:grid;gap:2px;font-size:13px;color:var(--sub)}
+input,select,button{font:inherit;color:inherit}
+input[type=date],select{padding:7px 8px;border:1px solid var(--line);border-radius:4px;background:var(--card);min-height:40px;width:100%}
+button{cursor:pointer;border-radius:4px;border:1px solid var(--ink);background:var(--card);padding:8px 14px;min-height:40px}
+button.main{background:var(--red);color:#fff;border-color:var(--red);font-weight:700}
+@media (prefers-color-scheme:dark){button.main{color:#1a1712}}
+.del{border-color:var(--line);color:var(--sub);padding:6px;width:40px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.today{font-size:13px;color:var(--sub);margin-top:10px}
+.out{display:grid;gap:14px;margin-top:16px}
+.slip{display:grid;grid-template-columns:120px 1fr;background:var(--card);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.slip .left{background:var(--card2);border-right:2px dashed var(--line);padding:14px 10px;text-align:center;display:grid;align-content:center;gap:2px}
+.slip .days{font-family:var(--m);font-size:34px;line-height:1;color:var(--ink)}
+.slip .unit{font-size:12px;color:var(--sub)}
+.slip.urgent .days{color:var(--red)}
+.slip.gone .days{color:var(--sub);text-decoration:line-through}
+.slip .right{padding:14px 16px}
+.slip h3{margin:0 0 4px;font-size:17px}
+.tag{display:inline-block;font-size:12px;border-radius:99px;padding:0 8px;margin-right:6px;border:1px solid}
+.tag.ok{color:var(--green);border-color:var(--green);background:var(--green-soft)}
+.tag.chk{color:var(--amber);border-color:var(--amber);background:var(--amber-soft)}
+.tag.no{color:var(--red);border-color:var(--red);background:var(--red-soft)}
+.slip ul{margin:6px 0 0;padding-left:1.2em;font-size:14.5px}
+.slip .src{font-size:12.5px;color:var(--sub);margin-top:6px}
+@media (max-width:520px){.slip{grid-template-columns:1fr}.slip .left{border-right:0;border-bottom:2px dashed var(--line);grid-auto-flow:column;justify-content:start;gap:10px;align-items:baseline}}
+table{width:100%;border-collapse:collapse;font-size:14.5px;background:var(--card)}
+th,td{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+th{background:var(--card2);font-weight:700}
+.tbl{overflow-x:auto}
+.check{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.check li{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:10px 12px 10px 40px;position:relative}
+.check li::before{content:"";position:absolute;left:12px;top:14px;width:16px;height:16px;border:2px solid var(--ink);border-radius:2px}
+details{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:10px 14px;margin-bottom:8px}
+summary{cursor:pointer;font-weight:700}
+.memo{width:100%;min-height:150px;font:inherit;font-size:14px;padding:10px;border:1px solid var(--line);border-radius:4px;background:var(--card);color:inherit}
+.links{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.links a{display:block;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:10px 12px;text-decoration:none;color:inherit}
+.links a b{display:block;color:var(--blue)}
+.src-list{font-size:13px;color:var(--sub);padding-left:1.2em}
+footer{font-size:13px;color:var(--sub);margin-top:36px;border-top:1px solid var(--line);padding-top:12px}
+@media print{body{background:#fff}.btns,.row .del,.share,#add{display:none}.ticket::before{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"遅延証明書は何日前の分まで取れますか?","acceptedAnswer":{"@type":"Answer","text":"会社ごとに違います。公式の案内では、東京メトロは過去35日分、東急は発生日を含め1か月、JR九州(在来線)は過去30日分、JALの国内線の欠航・遅延証明書は搭乗後1年間です。JR東日本は過去45日分と案内されていると解説記事が伝えています。期限が近い会社から先に保存してください。"}},
+{"@type":"Question","name":"駅で紙の遅延証明書はもらえますか?","acceptedAnswer":{"@type":"Answer","text":"Webで出している区間では紙をやめた会社が増えています。東京メトロは2026年4月から原則Webのみ、JR九州は2026年12月1日からWebで出せる区間の紙を取りやめました。Webのページを開いてスクリーンショットかPDFで保存するのが確実です。"}},
+{"@type":"Question","name":"列車が丸ごと運休した日は遅延証明書が出ますか?","acceptedAnswer":{"@type":"Answer","text":"遅延証明書は遅れた時間帯を示すもので、計画運休や終日の運休を別の形で案内する会社もあります。運休の告知ページ、運行情報の画面を日時が分かる形で保存し、証明の出し方は各社の窓口や公式ページで確かめてください。"}},
+{"@type":"Question","name":"車で帰る途中に高速道路が通行止めになったら、証明はありますか?","acceptedAnswer":{"@type":"Answer","text":"鉄道や航空のような証明書は一般にありません。通行止めの区間と時刻が出ている道路情報の画面、カーナビや地図アプリの記録、立ち寄った場所のレシートなどを日時つきで残し、職場には通行止めの区間と時刻を添えて伝えるのが現実的です。"}},
+{"@type":"Question","name":"遅延証明書があれば遅刻の扱いにならないのですか?","acceptedAnswer":{"@type":"Answer","text":"遅れをどう扱うかは勤め先や学校の決まりによります。証明書は列車や便が遅れた事実を示すもので、本人が乗っていたことまでは示さないものが多いため、乗った区間と時刻のメモ、交通系ICの利用履歴なども一緒に残しておくと説明しやすくなります。"}}
+]}
+</script>
+</head>
+<body>
+<div class="wrap">
+<div class="crumb"><a href="../">毎日ひとつの小さな道具箱</a> › 075</div>
+
+<section class="ticket">
+  <div class="no">No. 075 ・ 2027.1.1 ・ 寒波の年始</div>
+  <h1>遅延・運休・欠航の証明 取り置き帳<small>電車・飛行機・車で、あとから「証明して」と言われる前に</small></h1>
+  <p class="lead">乗った日と交通機関を入れると、各社のWebに証明が載っている期限と残り日数を出し、いま保存しておくものを並べます。証明が出ない場面(車の通行止め・終日の運休)の残し方と、期限前に思い出すためのカレンダーも作れます。</p>
+  <div class="stamp" aria-hidden="true"><div><b>保存</b>期限前に<br>取り置き</div></div>
+  <div class="note"><b>いまの状況(2026年12月31日時点の報道)</b> 元日から3日ごろにかけて北海道〜九州の日本海側で大雪・暴風のおそれがあり、寒気は5日ごろまで残る見込みです。JR北海道は12月31日〜1月3日に特急の計画運休と札幌圏の間引き運転を発表し、石川・福井でも2〜3日の警報級の大雪とUターンへの影響が伝えられています。仕事始めの1月4日(月)の前後に、遅れの証明を出すよう求められる人が出そうです。<br><span style="font-size:13px">出典: <a href="https://tenki.jp/forecaster/t_yoshida/2026/12/31/41848.html">tenki.jp 12/31</a> ・ <a href="https://news.yahoo.co.jp/articles/35b9dda7b1725a59f25d65cc0dd708debb4f7760">HBC(JR北海道の計画運休)</a> ・ <a href="https://www.fukuishimbun.co.jp/articles/-/2785456">福井新聞</a> ・ <a href="https://www.fukuishimbun.co.jp/articles/-/2785422">福井新聞(石川)</a></span></div>
+</section>
+
+<h2><span class="n">01</span>乗った日と交通機関</h2>
+<div class="panel">
+  <div class="rows" id="rows"></div>
+  <div class="btns">
+    <button type="button" id="add">＋ 1件ふやす</button>
+    <button type="button" class="main" id="calc">期限を出す</button>
+  </div>
+  <div class="today" id="todayLine"></div>
+</div>
+
+<h2><span class="n">02</span>取り置きの期限</h2>
+<div class="out" id="out"><p style="color:var(--sub);margin:0">上で「期限を出す」を押すと、ここに1件ずつ並びます。</p></div>
+<div class="btns share" id="shareBtns" hidden>
+  <button type="button" id="ics">期限の3日前を知らせるカレンダー(.ics)</button>
+  <button type="button" id="copy">メモをコピー</button>
+  <button type="button" onclick="window.print()">印刷</button>
+</div>
+
+<h2><span class="n">03</span>職場・学校に出す前のメモ</h2>
+<div class="panel">
+  <p style="margin:0 0 8px;font-size:14.5px;color:var(--sub)">証明書は「列車や便が遅れた」ことを示すもので、あなたが乗っていたことまでは示さないものが多いです。乗った区間と時刻を一緒に書いておくと話が早く済みます。上の入力から下書きを作ります(端末の中だけで作り、どこにも送りません)。</p>
+  <textarea class="memo" id="memo" aria-label="提出用メモ"></textarea>
+</div>
+
+<h2><span class="n">04</span>会社ごとの載っている期間(公表の確認状況つき)</h2>
+<div class="tbl"><table>
+<thead><tr><th>会社</th><th>Webに載る期間</th><th>出る条件・注意</th><th>確認</th></tr></thead>
+<tbody>
+<tr><td>東京メトロ</td><td>過去35日分</td><td>2026年4月から紙の配布を原則やめ、Webとアプリのみ</td><td><span class="tag ok">公式</span></td></tr>
+<tr><td>東急</td><td>発生日を含め1か月</td><td>公式サイトの遅延証明書ページ</td><td><span class="tag ok">公式</span></td></tr>
+<tr><td>JR九州</td><td>過去30日分</td><td>在来線の普通・快速・区間快速。新幹線・特急は含まない。2026年12月1日からWebで出せる区間は紙を取りやめ</td><td><span class="tag ok">公式</span></td></tr>
+<tr><td>JAL(国内線)</td><td>搭乗後1年間</td><td>欠航・30分以上の出発遅延・到着地変更・引き返しの便。30分未満は空港・市内カウンターなどで発行。他社運航のコードシェア便は対象外</td><td><span class="tag ok">公式</span></td></tr>
+<tr><td>ANA</td><td>公式で確認</td><td>ANAウェブサイトから欠航・遅延・臨時着陸の証明書を自分で発行できる案内あり(国際線の案内で確認)。国内線の期限は公式で</td><td><span class="tag chk">一部のみ</span></td></tr>
+<tr><td>JR東日本</td><td>過去45日分とされる</td><td>5分以上の遅れで5分単位と解説記事が伝える。公式ページで確かめて</td><td><span class="tag chk">解説記事</span></td></tr>
+<tr><td>JR北海道・JR東海・JR西日本・私鉄・バス</td><td>会社ごとに違う</td><td>「会社名 遅延証明書」で公式ページを開き、載っている期間を確かめる</td><td><span class="tag chk">各社で</span></td></tr>
+<tr><td>車(高速・一般道)</td><td>証明書はない</td><td>通行止めの区間と時刻が分かる画面、地図アプリの記録などを残す</td><td><span class="tag no">なし</span></td></tr>
+</tbody></table></div>
+<p style="font-size:13px;color:var(--sub)">「過去○日分」の数え方(当日を含むか)は会社の書き方がまちまちです。このページでは1日早めに期限を出しています。</p>
+
+<h2><span class="n">05</span>今日やっておくこと</h2>
+<ul class="check">
+<li>遅れた日の証明のページを開き、<b>スクリーンショットかPDFで保存</b>する(画面の日付・路線・時間帯が入るように)</li>
+<li>乗った駅・区間・おおよその時刻をメモする。交通系ICカードの利用履歴は駅の券売機やアプリで見られることがある</li>
+<li>終日の運休・計画運休なら、会社の<b>運休のお知らせ</b>のページも日付つきで保存する</li>
+<li>飛行機は便名と搭乗日を控え、航空会社の証明書ページで便を検索して保存する(他社運航の便は運航会社のページで)</li>
+<li>車なら、通行止めの区間と時刻が出た道路情報の画面を保存する。給油やサービスエリアのレシートも日時の裏づけになる</li>
+<li>職場・学校の決まり(遅れの届け方、証明の出し方)を確かめ、出す相手に今日のうちに一言送っておく</li>
+</ul>
+
+<h2><span class="n">06</span>よくある質問</h2>
+<details><summary>遅延証明書は何日前の分まで取れますか?</summary><p>会社ごとに違います。公式の案内では、東京メトロは過去35日分、東急は発生日を含め1か月、JR九州(在来線)は過去30日分、JALの国内線の欠航・遅延証明書は搭乗後1年間です。JR東日本は過去45日分と案内されていると解説記事が伝えています。期限が近い会社から先に保存してください。</p></details>
+<details><summary>駅で紙の遅延証明書はもらえますか?</summary><p>Webで出している区間では紙をやめた会社が増えています。東京メトロは2026年4月から原則Webのみ、JR九州は2026年12月1日からWebで出せる区間の紙を取りやめました。Webのページを開いてスクリーンショットかPDFで保存するのが確実です。</p></details>
+<details><summary>列車が丸ごと運休した日は遅延証明書が出ますか?</summary><p>遅延証明書は遅れた時間帯を示すもので、計画運休や終日の運休を別の形で案内する会社もあります。運休の告知ページ、運行情報の画面を日時が分かる形で保存し、証明の出し方は各社の窓口や公式ページで確かめてください。</p></details>
+<details><summary>車で帰る途中に高速道路が通行止めになったら、証明はありますか?</summary><p>鉄道や航空のような証明書は一般にありません。通行止めの区間と時刻が出ている道路情報の画面、カーナビや地図アプリの記録、立ち寄った場所のレシートなどを日時つきで残し、職場には通行止めの区間と時刻を添えて伝えるのが現実的です。</p></details>
+<details><summary>遅延証明書があれば遅刻の扱いにならないのですか?</summary><p>遅れをどう扱うかは勤め先や学校の決まりによります。証明書は列車や便が遅れた事実を示すもので、本人が乗っていたことまでは示さないものが多いため、乗った区間と時刻のメモ、交通系ICの利用履歴なども一緒に残しておくと説明しやすくなります。</p></details>
+
+<h2><span class="n">07</span>寒波の年始に、あわせて使える道具</h2>
+<div class="links">
+<a href="../day073-uturn-kanpa/"><b>073 Uターンは前倒しか後ろ倒しか 決め帳</b>帰る日を決める前に。荒れやすい日と、きっぷの変更の決まり、職場への連絡文</a>
+<a href="../day053-kekko-dandori/"><b>053 欠航・遅延したら その場の段取り帳</b>空港で止まったときの、振替・払い戻し・宿の順番</a>
+<a href="../day069-touketsu-rusu/"><b>069 家を空ける前の 凍結じまい帳</b>留守の家の水道管を凍らせないために</a>
+</div>
+
+<h2><span class="n">08</span>出典</h2>
+<ol class="src-list">
+<li><a href="https://ssl.tokyometro.jp/support/faq_answer?lang=ja&faqno=OpenFAQ-000106">東京メトロ よくある質問(遅延証明書は過去35日分)</a></li>
+<li><a href="https://www.tokyometro.jp/info/files/delay_certificate_web.pdf">東京メトロ 遅延証明書配布方法の変更(原則紙発行の廃止) 2026年3月24日</a></li>
+<li><a href="https://www.tokyu.co.jp/railway/delay/">東急電鉄 遅延証明書(掲出期間は発生日を含め1ヶ月)</a></li>
+<li><a href="https://www.jrkyushu.co.jp/railway/delay/">JR九州 遅延証明書(履歴 過去30日分)</a></li>
+<li><a href="https://www.jrkyushu.co.jp/pdf/20261026_Transitioning_delay_certificates_to_a_web_based_format.pdf">JR九州 遅延証明書のWEB化について 2026年10月26日</a></li>
+<li><a href="https://www.jal.co.jp/jp/ja/dom/receipt/irregular_f_certificate.html">JAL国内線 欠航・遅延証明書</a></li>
+<li><a href="https://faq-jp.jal.co.jp/ja/s/article/jdsp000000R0000000010457dom">JAL よくあるご質問(Webサイトからの欠航・遅延証明書の発行)</a></li>
+<li><a href="https://www.ana.co.jp/ja/jp/guide/boarding-procedures/support/international/">ANA 国際線 欠航/遅延/臨時着陸証明書発行のご案内</a></li>
+<li><a href="https://dousuru.net/travel/%E9%9B%BB%E8%BB%8A-%E9%81%85%E5%BB%B6%E8%A8%BC%E6%98%8E%E6%9B%B8-%E3%82%B9%E3%83%9E%E3%83%9B-%E7%BF%8C%E6%97%A5-%E4%BC%9A%E7%A4%BE-%E6%8F%90%E5%87%BA/">解説記事: JR東日本の遅延証明書 過去45日分の案内</a></li>
+<li><a href="https://mobareco.jp/a42755/">解説記事: 電車の遅延証明書をスマホでもらう方法(JR各社)</a></li>
+<li><a href="https://tenki.jp/forecaster/t_yoshida/2026/12/31/41848.html">tenki.jp 新春寒波がUターンを直撃 2026年12月31日</a></li>
+<li><a href="https://news.yahoo.co.jp/articles/35b9dda7b1725a59f25d65cc0dd708debb4f7760">HBCニュース JR北海道 12月31日〜1月3日の計画運休・間引き運転</a></li>
+<li><a href="https://www.fukuishimbun.co.jp/articles/-/2785456">福井新聞 福井県は1月2日から大雪おそれ</a></li>
+</ol>
+
+<footer>公開: 2027年1月1日。各社の掲載期間は公式ページと解説記事(上の出典)をもとにした2027年1月1日時点のまとめで、変わることがあります。証明の扱いは勤め先・学校の決まりによります。入力した内容はこの端末の中だけで計算し、どこにも送りません。<br><a href="../">毎日ひとつの小さな道具箱</a></footer>
+</div>
+
+<script>
+(function(){
+const MODES={
+ metro:{name:"東京メトロ",kind:"rail",days:35,unit:"d",conf:"ok",where:"東京メトロ公式サイトかアプリ「東京メトロmy!」の遅延証明書",url:"https://ssl.tokyometro.jp/support/faq_answer?lang=ja&faqno=OpenFAQ-000106",note:"紙の配布は2026年4月から原則なし"},
+ tokyu:{name:"東急",kind:"rail",months:1,unit:"m",conf:"ok",where:"東急公式サイトの遅延証明書ページ",url:"https://www.tokyu.co.jp/railway/delay/",note:"発生日を含め1か月"},
+ jrq:{name:"JR九州(在来線)",kind:"rail",days:30,unit:"d",conf:"ok",where:"JR九州公式サイトの遅延証明書ページ",url:"https://www.jrkyushu.co.jp/railway/delay/",note:"普通・快速・区間快速が対象。新幹線・特急は窓口などで確かめる"},
+ jre:{name:"JR東日本",kind:"rail",days:45,unit:"d",conf:"chk",where:"JR東日本公式サイトの遅延証明書ページ",url:"https://www.google.com/search?q=JR%E6%9D%B1%E6%97%A5%E6%9C%AC+%E9%81%85%E5%BB%B6%E8%A8%BC%E6%98%8E%E6%9B%B8",note:"過去45日分は解説記事による。公式ページで期間を確かめて"},
+ jal:{name:"JAL(国内線)",kind:"air",years:1,unit:"y",conf:"ok",where:"JAL国内線「欠航・遅延証明書」のページで便を検索",url:"https://www.jal.co.jp/jp/ja/dom/receipt/irregular_f_certificate.html",note:"欠航・30分以上の出発遅延・到着地変更・引き返しの便。30分未満は空港・市内カウンターなど"},
+ ana:{name:"ANA",kind:"air",conf:"chk",where:"ANAウェブサイトの欠航/遅延/臨時着陸証明書の発行ページ",url:"https://www.ana.co.jp/ja/jp/guide/boarding-procedures/support/international/",note:"国内線の期限は公式で確かめる。他社運航の便は運航会社へ"},
+ jrother:{name:"JR北海道・JR東海・JR西日本など",kind:"rail",conf:"chk",where:"各社公式サイトの遅延証明書ページ",url:"https://www.google.com/search?q=JR+%E9%81%85%E5%BB%B6%E8%A8%BC%E6%98%8E%E6%9B%B8+%E5%85%AC%E5%BC%8F",note:"期間は会社ごとに違う。計画運休の日はお知らせのページも保存"},
+ private:{name:"そのほかの私鉄・地下鉄",kind:"rail",conf:"chk",where:"会社の公式サイトの遅延証明書ページ",url:"https://www.google.com/search?q=%E9%81%85%E5%BB%B6%E8%A8%BC%E6%98%8E%E6%9B%B8+%E5%85%AC%E5%BC%8F",note:"期間が1週間ほどの会社もあると言われる。早めに"},
+ bus:{name:"高速バス・路線バス",kind:"bus",conf:"chk",where:"バス会社の窓口・問い合わせ先",url:"",note:"Webで出していない会社が多い。運行情報の画面と、乗車券・領収書を保存"},
+ car:{name:"自家用車(高速道路・一般道)",kind:"car",conf:"no",where:"証明書はない",url:"",note:"通行止めの区間と時刻が出た道路情報の画面、地図アプリの記録、レシートを日時つきで"}
+};
+const STATES={late:"遅れた",stop:"運休・欠航した",both:"遅れて、一部運休"};
+const rowsEl=document.getElementById('rows');
+function todayJST(){const n=new Date(Date.now()+9*3600e3);return new Date(Date.UTC(n.getUTCFullYear(),n.getUTCMonth(),n.getUTCDate()));}
+function iso(d){return d.toISOString().slice(0,10);}
+function fmt(d){const w="日月火水木金土"[d.getUTCDay()];return `${d.getUTCFullYear()}年${d.getUTCMonth()+1}月${d.getUTCDate()}日(${w})`;}
+function addRow(date,mode,state){
+  const r=document.createElement('div');r.className='row';
+  r.innerHTML=`<label>乗った日<input type="date" class="d" value="${date||''}"></label>
+  <label class="mode">交通機関<select class="m">${Object.entries(MODES).map(([k,v])=>`<option value="${k}">${v.name}</option>`).join('')}</select></label>
+  <label>どうなった<select class="s">${Object.entries(STATES).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select></label>
+  <button type="button" class="del" aria-label="この行を消す">×</button>`;
+  if(mode) r.querySelector('.m').value=mode;
+  if(state) r.querySelector('.s').value=state;
+  r.querySelector('.del').onclick=()=>{r.remove();};
+  rowsEl.appendChild(r);
+}
+const t0=todayJST();
+const def=new Date(Math.max(t0.getTime(),Date.UTC(2027,0,4)));
+addRow(iso(def),'jre','late');
+document.getElementById('add').onclick=()=>addRow(iso(t0),'metro','late');
+document.getElementById('todayLine').textContent='きょう: '+fmt(t0)+'(日本時間)';
+let last=[];
+function deadline(m,d){
+  if(m.unit==='d'){const x=new Date(d);x.setUTCDate(x.getUTCDate()+m.days-2);return x;}
+  if(m.unit==='m'){const x=new Date(d);x.setUTCMonth(x.getUTCMonth()+m.months);x.setUTCDate(x.getUTCDate()-2);return x;}
+  if(m.unit==='y'){const x=new Date(d);x.setUTCFullYear(x.getUTCFullYear()+m.years);x.setUTCDate(x.getUTCDate()-1);return x;}
+  return null;
+}
+function calc(){
+  const out=document.getElementById('out');out.innerHTML='';last=[];
+  const rows=[...rowsEl.querySelectorAll('.row')];
+  if(!rows.length){out.innerHTML='<p style="margin:0;color:var(--sub)">1件以上入れてください。</p>';return;}
+  const items=rows.map(r=>{const v=r.querySelector('.d').value;return {d:v?new Date(v+'T00:00:00Z'):null,k:r.querySelector('.m').value,s:r.querySelector('.s').value};}).filter(x=>x.d);
+  items.forEach(it=>{const m=MODES[it.k];it.m=m;it.dl=deadline(m,it.d);it.left=it.dl?Math.round((it.dl-t0)/864e5):null;});
+  items.sort((a,b)=>(a.left??9999)-(b.left??9999));
+  items.forEach(it=>{
+    const m=it.m;const future=it.d>t0;
+    const el=document.createElement('div');
+    let cls='slip',big='?',unit='期限は公式で';
+    if(m.kind==='car'){big='—';unit='証明書なし';}
+    else if(it.dl){ if(it.left<0){cls+=' gone';big=String(-it.left);unit='日 過ぎた(目安)';} else {big=String(it.left);unit='日のこり';if(it.left<=7)cls+=' urgent';}}
+    el.className=cls;
+    const tag=m.conf==='ok'?'<span class="tag ok">公式の案内</span>':m.conf==='chk'?'<span class="tag chk">公式で確認</span>':'<span class="tag no">証明書なし</span>';
+    const todo=[];
+    if(future) todo.push('まだ先の日です。当日か翌日に開いて保存するのが確実です');
+    if(m.kind==='rail'){todo.push(`${m.where}で、${fmt(it.d)}・乗った路線・時間帯を選んで画面を保存`); if(it.s!=='late') todo.push('運休・計画運休のお知らせのページも日付つきで保存');}
+    if(m.kind==='air'){todo.push(`${m.where}。便名と搭乗日 ${fmt(it.d)} で探して保存`);}
+    if(m.kind==='bus'){todo.push('運行情報(運休・遅れ)の画面を日時つきで保存し、窓口に証明が出せるか聞く');todo.push('乗車券・予約のメール・領収書を残す');}
+    if(m.kind==='car'){todo.push('通行止めの区間と時刻が出た道路情報の画面を保存');todo.push('地図アプリの移動履歴や、給油・サービスエリアのレシートを残す');}
+    todo.push('乗った区間と時刻をメモ(下の欄に下書きが入ります)');
+    el.innerHTML=`<div class="left"><div class="days">${big}</div><div class="unit">${unit}</div></div>
+      <div class="right"><h3>${m.name} ・ ${fmt(it.d)} ${STATES[it.s]}</h3>
+      <div>${tag}${it.dl?`<span style="font-size:14px">保存の期限の目安: <b>${fmt(it.dl)}</b></span>`:''}</div>
+      <ul>${todo.map(x=>`<li>${x}</li>`).join('')}</ul>
+      <div class="src">${m.note}${m.url?` ・ <a href="${m.url}" rel="noopener">${m.url.includes('google.com')?'公式ページを探す':'公式の案内'}</a>`:''}</div></div>`;
+    out.appendChild(el);last.push(it);
+  });
+  document.getElementById('shareBtns').hidden=false;
+  const memo=['【交通の遅れについて】'];
+  items.forEach(it=>{const k=it.m.kind;
+    if(k==='car') memo.push(`・${fmt(it.d)} 車で移動中、○○道の○○〜○○間の通行止め(○時○分ごろから)で到着が遅れました。通行止めの区間と時刻の画面を保存しています。`);
+    else if(k==='air') memo.push(`・${fmt(it.d)} ${it.m.name}の○○便(○○→○○)が${STATES[it.s]}ため、到着が遅れました。${it.m.name}の証明の画面を保存しています。`);
+    else memo.push(`・${fmt(it.d)} ${it.m.name}の${k==='bus'?'バス':'列車'}が${STATES[it.s]}ため、到着が遅れました(乗った区間: ○○→○○、○時○分ごろ)。運行の記録の画面を保存しています。`);});
+  memo.push('','必要な書式があれば教えてください。');
+  document.getElementById('memo').value=memo.join('\n');
+}
+document.getElementById('calc').onclick=calc;
+document.getElementById('copy').onclick=()=>{const t=document.getElementById('memo').value;navigator.clipboard&&navigator.clipboard.writeText(t).then(()=>{document.getElementById('copy').textContent='コピーしました';});};
+document.getElementById('ics').onclick=()=>{
+  const ev=last.filter(x=>x.dl&&x.left>=0);
+  if(!ev.length){alert('期限がわかっている件がありません(公式で確認の件は、カレンダーに入れられません)。');return;}
+  const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//daily-launch-sites//day075//JA','CALSCALE:GREGORIAN'];
+  ev.forEach((x,i)=>{let r=new Date(x.dl);r.setUTCDate(r.getUTCDate()-3);if(r<t0)r=new Date(t0);
+    const ds=iso(r).replace(/-/g,'');const de=new Date(r);de.setUTCDate(de.getUTCDate()+1);
+    L.push('BEGIN:VEVENT',`UID:day075-${i}-${ds}@daily-launch-sites`,`DTSTAMP:${new Date().toISOString().replace(/[-:]/g,'').slice(0,15)}Z`,`DTSTART;VALUE=DATE:${ds}`,`DTEND;VALUE=DATE:${iso(de).replace(/-/g,'')}`,`SUMMARY:${x.m.name}の証明を保存(${fmt(x.d)}分・期限の目安${fmt(x.dl)})`,`DESCRIPTION:${x.m.where}`,'END:VEVENT');});
+  L.push('END:VCALENDAR');
+  const b=new Blob([L.join('\r\n')],{type:'text/calendar'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='shomei-kigen.ics';a.click();
+};
+})();
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "59431ea6e48b47b49215d824ddbbe573"}'></script><!-- End Cloudflare Web Analytics -->
+</body></html>
