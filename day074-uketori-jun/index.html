@@ -82,6 +82,7 @@ a{color:var(--pine)}
 {"@type":"Question","name":"iDeCoと退職金を同じ年に受け取るとどうなりますか","acceptedAnswer":{"@type":"Answer","text":"同じ年に受け取ると、2つを合計した金額から、重なっていない期間も含めた全体の期間で計算した退職所得控除を1回だけ差し引きます。勤続年数とiDeCoの加入期間がほぼ重なる人は、控除が増えにくく、別の年に分けた場合より税が多くなることがあります。"}},
 {"@type":"Question","name":"2026年から何が変わりましたか(10年ルール)","acceptedAnswer":{"@type":"Answer","text":"解説記事では、2025年度の税制改正により、iDeCoなどの一時金を先に受け取り、その後に退職金を受け取る場合、退職金の年の前年以前9年以内(以前は4年以内)にiDeCoを受け取っていると、重なる期間の控除が調整されると説明されています。2026年1月1日以後に受け取る退職金から適用とされています。暦年で数えるため、2026年にiDeCoを受け取ったなら、2036年以降の退職金で調整がなくなる計算です。"}},
 {"@type":"Question","name":"退職金を先に受け取ってからiDeCoを受け取る場合は","acceptedAnswer":{"@type":"Answer","text":"iDeCoの年の前年以前19年以内に退職金を受け取っていると、重なる期間の控除が調整されると解説されています(2022年4月から14年→19年)。iDeCoの一時金は75歳までに受け取る必要があるため、60歳で退職した人が19年以上あけるのは難しく、多くの場合は調整がかかります。"}},
+{"@type":"Question","name":"受け取るときに出す書類はありますか","acceptedAnswer":{"@type":"Answer","text":"退職金・iDeCoの一時金のどちらも、支払う側(勤務先・運営管理機関)に「退職所得の受給に関する申告書」を出します。出さないと支払額の20.42%が源泉徴収され、確定申告で精算することになります。"}},
 {"@type":"Question","name":"このページの計算どおりに税金が決まりますか","acceptedAnswer":{"@type":"Answer","text":"いいえ。勤続5年以下の場合の特例、障害による退職の加算、先に受け取った額が控除額より少ないときの期間の数え方、年金での受け取りなどは単純化しています。結果は受け取り方を考えるための目安で、実際の手続きの前に勤務先・iDeCoの運営管理機関・税務署か税理士に確かめてください。"}}
 ]}
 </script>
@@ -144,7 +145,7 @@ a{color:var(--pine)}
 <li>先に受け取った額がその控除額より少ないときは、控除を使い切っていない分だけ重なる期間が短く数えられます。このページは「受け取った額に見合う年数」で近似しています。</li>
 <li>勤続5年以下の退職金(短期退職手当等・特定役員)は2分の1にならない部分があります。このページでは扱いません。</li>
 <li>年金で受け取る場合(公的年金等の雑所得、他の年金と合算)は計算していません。</li>
-<li>調整後の控除が80万円を下回る場合の扱いは、国税庁の計算方法で確かめてください。</li>
+<li>重なる期間の分として差し引く額は「40万円×重なる年数」(20年を超える部分は70万円)で計算し、最低80万円の決まりは使っていません。調整後の控除が80万円を下回る場合の扱いは、国税庁の計算方法で確かめてください。</li>
 </ul>
 </details>
 </section>
@@ -175,6 +176,7 @@ a{color:var(--pine)}
 <details><summary>同じ年に受け取るとどうなりますか</summary><p>2つを合計した金額から、全体の期間で計算した控除を1回だけ引きます。勤続期間とiDeCoの加入期間がほぼ重なる人は控除がほとんど増えず、別の年に分けた場合より税が多くなることがあります。</p></details>
 <details><summary>2026年から何が変わりましたか</summary><p>iDeCoなどを先に受け取り、その後に退職金を受け取る場合、調整される範囲が「前年以前4年以内」から「前年以前9年以内」に広がったと解説されています。2026年1月1日以後に受け取る退職金から適用とされています。境目に当たる人は、受け取りの年を決める前に確かめてください。</p></details>
 <details><summary>退職金が先なら、iDeCoはいつでもいいですか</summary><p>19年以内なら重なる期間の控除が差し引かれます。ただしiDeCoの額が小さく、退職金で控除を使い切っていない場合は、調整後も税がほとんどかからないことがあります。年表の計算で比べてください。</p></details>
+<details><summary>受け取るときに出す書類はありますか</summary><p>退職金・iDeCoの一時金のどちらも、支払う側(勤務先・運営管理機関)に「退職所得の受給に関する申告書」を出します。出さないと支払額の20.42%が源泉徴収され、確定申告で精算することになります。先に別の一時金を受け取っているときは、その源泉徴収票の写しを求められることがあります。</p></details>
 <details><summary>このページの計算どおりに税金が決まりますか</summary><p>いいえ。特例や期間の数え方を単純化した目安です。手続きの前に、勤務先・運営管理機関・税務署か税理士に確かめてください。</p></details>
 </section>
 
@@ -211,6 +213,7 @@ const $=id=>document.getElementById(id);
 const yen=v=>Math.round(v).toLocaleString('ja-JP')+'円';
 const man=v=>(Math.round(v/1000)/10).toLocaleString('ja-JP',{maximumFractionDigits:1})+'万円';
 function kojo(y){y=Math.max(0,Math.ceil(y)); if(y===0)return 0; if(y<=20)return Math.max(400000*y,800000); return 8000000+700000*(y-20);}
+function kojoRaw(y){y=Math.max(0,Math.floor(y)); return y<=20?400000*y:8000000+700000*(y-20);} // 重なる期間の分(最低80万円は使わない)
 function usedYears(amount){ // 受け取った額に見合う年数(切り捨て)
   if(amount<=8000000) return Math.floor(amount/400000);
   return 20+Math.floor((amount-8000000)/700000);
@@ -244,7 +247,7 @@ function scenario(p,iYear,label){
     let kT=kojo(p.tYears); let over=0;
     if(p.tYear-iYear<=9 && p.ovl>0){
       over=p.iAmt<kI?Math.min(p.ovl,usedYears(p.iAmt)):p.ovl;
-      if(over>0){kT=Math.max(0,kT-kojo(over)); out.adj='10年';}
+      if(over>0){kT=Math.max(0,kT-kojoRaw(over)); out.adj='10年';}
     }
     const b=taxOn(p.tAmt,kT);
     Object.assign(out,{kT,kI,it:a.it+b.it,rt:a.rt+b.rt,note:out.adj?'退職金の控除から重なる'+over+'年分を差し引き':'調整なし(10年以上あいている)'});
@@ -253,7 +256,7 @@ function scenario(p,iYear,label){
     let kI=kojo(p.iYears); let over=0;
     if(iYear-p.tYear<=19 && p.ovl>0){
       over=p.tAmt<kT?Math.min(p.ovl,usedYears(p.tAmt)):p.ovl;
-      if(over>0){kI=Math.max(0,kI-kojo(over)); out.adj='19年';}
+      if(over>0){kI=Math.max(0,kI-kojoRaw(over)); out.adj='19年';}
     }
     const b=taxOn(p.iAmt,kI);
     Object.assign(out,{kT,kI,it:a.it+b.it,rt:a.rt+b.rt,note:out.adj?'iDeCoの控除から重なる'+over+'年分を差し引き':'調整なし(20年以上あいている)'});
