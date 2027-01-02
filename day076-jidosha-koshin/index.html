@@ -200,7 +200,7 @@ footer{text-align:center;color:var(--sub);font-size:13px;margin-top:40px}
     <tr><td>損保ジャパン</td><td>2027年1月</td><td>平均5%程度の引き上げ。車両保険の自己負担額の選び方の変更(3万円の廃止)、1年契約は満期日の14日前に自動継続する特約をセット</td></tr>
     <tr><td>東京海上ダイレクト(&amp;e)</td><td>2027年1月1日以降に始まる契約</td><td>改定のお知らせを公表。継続のインターネット割引(一括払い)が4,500円から、継続1回目8,000円・2回目以降4,000円へ。平均の改定率は非公表</td></tr>
     <tr><td>東京海上日動</td><td>2026年10月</td><td>平均約6.5%の引き上げと報道。2027年の追加の改定は見当たらない</td></tr>
-    <tr><td>三井住友海上・あいおいニッセイ同和損保</td><td>2027年4月(検討)</td><td>両社の合併に合わせて約6%の引き上げを検討と報道。正式な決定は確認できていない</td></tr>
+    <tr><td>三井住友海上・あいおいニッセイ同和損保</td><td>2027年4月(検討)</td><td>両社は2027年4月1日に合併の予定(認可などが条件)。それに合わせて平均約6%の引き上げを検討と報道。1月2日時点で、改定率の正式な発表は見当たらない</td></tr>
     <tr><td>参考純率(目安)</td><td>2027年1月以降の契約</td><td>平均+14.4%。契約例(45歳・26歳以上補償・20等級・無事故)で、普通・小型乗用車は車両保険あり+17.2%・なし+16.4%、軽四輪乗用車はあり+17.5%・なし+15.8%</td></tr>
   </table></div>
   <p class="note">正式な改定率と条件は、各社の「改定のご案内」と手元の更新案内が正です。このページは保険の勧誘や、特定の商品をすすめるものではありません。</p>
@@ -211,6 +211,11 @@ footer{text-align:center;color:var(--sub);font-size:13px;margin-top:40px}
   <details><summary>どの契約から新しい料率になりますか?</summary><p>参考純率の改定は、保険期間が2027年1月1日以降に始まる契約を前提にしています。各社がいつから反映するかは会社ごとです。2026年中に満期が来て更新した人は、次の更新(2027年の後半など)で影響が出ることがあります。</p></details>
   <details><summary>損保ジャパンの1年契約は、何もしないとどうなりますか?</summary><p>満期日の14日前に自動で継続する特約がセットされると報じられています。他社へ移る、補償を変えるなら、その日より前に代理店か会社へ連絡しておくと手戻りがありません。</p></details>
   <details><summary>自賠責保険の値上げとは別ですか?</summary><p>別です。自賠責保険(強制保険)は車検のときに払う保険で、2026年11月に平均約6.2%の引き上げが報じられています。このページが扱うのは、任意で入る自動車保険の更新です。</p></details>
+
+  <h2>家族や職場の人に知らせる</h2>
+  <p id="shareText" class="note" style="font-size:15px">1月から満期の自動車保険は、目安の料率が過去最大の平均14.4%上がったあとの更新。今の保険料と更新案内の金額を入れると、上がった額と満期までの段取りが出るページ。https://alternativestudio2021-collab.github.io/daily-launch-sites/day076-jidosha-koshin/</p>
+  <div class="btns"><button class="sub-btn" id="sLine">LINEで送る</button><button class="sub-btn" id="sX">Xに投稿</button><button class="sub-btn" id="sCopy">文をコピー</button></div>
+  <p class="note">送られるのはこの文とURLだけで、入力した金額は含まれません。</p>
 
   <h2>あわせて使える道具</h2>
   <div class="more">
@@ -303,6 +308,10 @@ function calc(){
   $('out').hidden=false;$('out').scrollIntoView({behavior:'smooth',block:'start'});
 }
 $('calc').onclick=calc;
+const stx=encodeURIComponent($('shareText').textContent);
+$('sLine').onclick=()=>window.open('https://line.me/R/msg/text/?'+stx,'_blank','noopener');
+$('sX').onclick=()=>window.open('https://twitter.com/intent/tweet?text='+stx,'_blank','noopener');
+$('sCopy').onclick=()=>{if(navigator.clipboard)navigator.clipboard.writeText($('shareText').textContent).then(()=>{$('sCopy').textContent='コピーしました';});};
 $('copy').onclick=()=>{const t=$('memo').value;if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>{$('copy').textContent='コピーしました';});};
 $('ics').onclick=()=>{
   const t0=today();const ev=steps.filter(s=>s.d>=t0);
